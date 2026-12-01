@@ -207,7 +207,71 @@
          aria-live="polite"></p>
 
     </form>
+<!-- RETURNING CLIENT -->
 
+<div class="returning-client">
+
+  <h3>Returning client?</h3>
+
+  <p>
+    Already registered with South Sound Massage?
+    Enter your email address to receive a new
+    personal booking link.
+  </p>
+
+  <form id="returningClientForm">
+
+    <!-- Honeypot protection -->
+
+    <div class="hp-field" aria-hidden="true">
+
+      <label for="returningWebsite">Website</label>
+
+      <input
+        id="returningWebsite"
+        name="website"
+        type="text"
+        autocomplete="off"
+        tabindex="-1"
+      />
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="returningEmail">
+        Your registered email address
+      </label>
+
+      <input
+        id="returningEmail"
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="120"
+        required
+      />
+
+    </div>
+
+    <button
+      id="returningSubmitBtn"
+      type="submit">
+
+      Send me a booking link
+
+    </button>
+
+    <p
+      id="returningStatus"
+      class="ss-status"
+      role="status"
+      aria-live="polite">
+    </p>
+
+  </form>
+
+</div>
   </section>
 
 
@@ -387,7 +451,7 @@
 <!-- WEBSITE SCRIPTS -->
 
 <script src="assets/JS/sheets-form.js"></script>
-
+<script src="assets/JS/returning-client.js"></script>
 <script src="assets/JS/cookie-consent.js"></script>
 
 <script src="https://kit.fontawesome.com/cd08493386.js"
