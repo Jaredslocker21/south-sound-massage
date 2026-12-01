@@ -32,15 +32,12 @@ let selectedTime = null;
 
 // Temporary demonstration times.
 // Google Calendar will supply real availability later.
-const demoTimes = [
-    "09:00",
-    "10:30",
-    "12:00",
-    "13:30",
-    "15:00",
-    "16:30",
-    "18:00"
-];
+
+GoogleCalendarAPI.getAvailability(
+    bookingToken,
+    dateKey(selectedDate),
+    selectedDuration
+);
 
 function renderCalendar() {
     calendarDays.innerHTML = "";
