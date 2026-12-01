@@ -1,100 +1,135 @@
 /**
  * SOUTH SOUND MASSAGE
- * Returning client booking requests
+ * Returning customer booking link
  */
 
 "use strict";
 
-(() => {
-
-    const API_URL =
-        "https://script.google.com/macros/s/AKfycbwLBAsqouVVV08l79aKxUJMWz0X1tCxKonPdtMqG_XMgyIblfzxhvfNDvdHgnh093ylvA/exec";
+document.addEventListener("DOMContentLoaded", () => {
 
     const form = document.getElementById("returningClientForm");
     const emailInput = document.getElementById("returningEmail");
     const submitButton = document.getElementById("returningSubmitBtn");
-    const status = document.getElementById("returningStatus");
+    const statusElement = document.getElementById("returningStatus");
 
-    if (!form || !emailInput || !submitButton || !status) {
+    if (!form || !emailInput || !submitButton || !statusElement) {
         return;
     }
 
-    let submitting = false;
+    const ENDPOINT =
+        "https://script.google.com/macros/s/AKfycbwLBAsqouVVV08l79aKxUJMWz0X1tCxKonPdtMqG_XMgyIblfzxhvfNDvdHgnh093ylvA/exec";
+
+    const COOLDOWN_MS = 60000;
+
+    let isSending = false;
+    let lastSentAt = 0;
+
+    function setStatus(message, success = false) {
+
+        statusElement.textContent = message;
+
+        statusElement.classList.toggle("is-ok", success);
+        statusElement.classList.toggle("is-bad", !success);
+
+    }
 
     form.addEventListener("submit", async (event) => {
 
         event.preventDefault();
 
-        if (submitting) return;
+        if (isSending) return;
 
-        const email = emailInput.value.trim();
+        if (Date.now() - lastSentAt < COOLDOWN_MS) {
 
-        if (!email || !emailInput.checkValidity()) {
-
-            status.textContent =
-                "Please enter a valid email address.";
+            setStatus("Please wait one minute before requesting another link.");
 
             return;
         }
 
-        submitting = true;
+        const formData = new FormData(form);
+
+        const email = String(
+            formData.get("email") || ""
+        ).trim();
+
+        const website = String(
+            formData.get("website") || ""
+        ).trim();
+
+        if (website) return;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+
+        if (!emailRegex.test(email)) {
+
+            setStatus("Please enter a valid email address.");
+
+            return;
+        }
+
+        isSending = true;
+
         submitButton.disabled = true;
 
         submitButton.textContent = "Sending...";
 
-        status.textContent = "";
+        setStatus("Requesting your booking link...", true);
 
-        const controller = new AbortController();
+        const payload = new URLSearchParams();
 
-        const timeout = setTimeout(() => {
-            controller.abort();
-        }, 45000);
+        payload.append("action", "request_booking_link");
+        payload.append("email", email);
+        payload.append("website", website);
+        payload.append("source", "returning-client");
 
         try {
 
-            const response = await fetch(API_URL, {
-
+            const response = await fetch(ENDPOINT, {
                 method: "POST",
-
-                body: new URLSearchParams({
-                    action: "returning_client",
-                    email: email,
-                    website: form.elements.website.value
-                }),
-
+                body: payload,
                 redirect: "follow",
-
-                credentials: "omit",
-
-                signal: controller.signal
-
+                credentials: "omit"
             });
 
             if (!response.ok) {
-                throw new Error("Request failed.");
+
+                throw new Error(
+                    "HTTP " + response.status
+                );
             }
 
             const result = await response.json();
 
-            if (!result.ok) {
-                throw new Error("Request failed.");
+            if (result.ok !== true) {
+
+                throw new Error(
+                    result.error || "Request failed."
+                );
             }
 
-            status.textContent =
-                "If your email address is registered with South Sound Massage, you will receive a new personal booking link shortly.";
+            lastSentAt = Date.now();
+
+            setStatus(
+                "If your email address is registered, you will receive a personal booking link shortly.",
+                true
+            );
 
             form.reset();
 
         } catch (error) {
 
-            status.textContent =
-                "Unable to complete your request. Please try again later.";
+            console.error(
+                "Returning customer request failed:",
+                error
+            );
+
+            setStatus(
+                "Unable to complete your request. Please try again later."
+            );
 
         } finally {
 
-            clearTimeout(timeout);
-
-            submitting = false;
+            isSending = false;
 
             submitButton.disabled = false;
 
@@ -105,4 +140,4 @@
 
     });
 
-})();
+});
