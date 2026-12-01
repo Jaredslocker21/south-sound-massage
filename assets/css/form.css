@@ -206,4 +206,62 @@
   overflow: hidden !important;
 }
 
+/* =====================================
+   RETURNING CLIENT
+===================================== */
+
+.returning-client {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #dddddd;
+}
+
+.returning-client h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.returning-client p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.returning-client .form-group {
+    margin-bottom: 16px;
+}
+
+.returning-client input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#returningSubmitBtn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #222222;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#returningSubmitBtn:hover {
+    background: #444444;
+}
+
+#returningSubmitBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#returningStatus {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 
