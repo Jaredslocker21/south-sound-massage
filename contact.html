@@ -1,477 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <meta name="description" content="Massage therapy in Lund. Medical and sports massage focused on pain relief, mobility, and recovery." />
-
   <meta name="keywords" content="massage therapy, lund, massage, sports massage, medical massage" />
 
   <title>Contact | South Sound Massage</title>
 
-  <!-- Main Styles -->
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/form.css" />
   <link rel="stylesheet" href="assets/css/cookie-consent.css" />
 
-  <!-- Bootstrap -->
   <link rel="stylesheet"
         href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-        crossorigin="anonymous">
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+        crossorigin="anonymous" />
 
   <link rel="icon" type="image/x-icon" href="assets/icon/favicon.ico" />
-
 </head>
 
 <body>
 
-<!-- WEBSITE HEADER -->
+  <!-- WEBSITE HEADER -->
 
-<header>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
 
-  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <button class="navbar-toggler"
+              type="button"
+              data-toggle="collapse"
+              data-target="#navbarNav"
+              aria-controls="navbarNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation">
 
-    <button class="navbar-toggler" type="button"
-            data-toggle="collapse"
-            data-target="#navbarNav"
-            aria-controls="navbarNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
 
-      <span class="navbar-toggler-icon"></span>
+      </button>
 
-    </button>
+      <div class="collapse navbar-collapse justify-content-center"
+           id="navbarNav">
 
-    <div class="collapse navbar-collapse justify-content-center"
-         id="navbarNav">
+        <ul class="navbar-nav">
 
-      <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link custom-font-size"
+               href="index.html">Home</a>
+          </li>
 
-        <li class="nav-item">
-          <a class="nav-link custom-font-size"
-             href="index.html">Home</a>
+          <li class="nav-item">
+            <a class="nav-link custom-font-size"
+               href="massage-therapy.html">Massage Therapy</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link custom-font-size"
+               href="treatments-header.html">Treatments</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link custom-font-size"
+               href="about.html">About</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link custom-font-size active"
+               href="contact.html"
+               aria-current="page">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HEADER IMAGE -->
+
+  <div id="form-top-image">
+    <img src="assets/images/form-images/muscles-orenessresize.jpeg"
+         alt="Man experiencing muscle soreness" />
+  </div>
+
+  <main class="ss-page">
+
+    <section class="ss-form">
+
+      <!-- RETURNING CLIENT -->
+
+      <div class="returning-client" id="returning-client">
+
+        <h3>Returning client?</h3>
+
+        <p>
+          Already registered with South Sound Massage?
+          Enter your email address to receive a new personal booking link.
+        </p>
+
+        <form id="returningClientForm">
+
+          <div class="hp-field" aria-hidden="true">
+
+            <label for="returningWebsite">Website</label>
+
+            <input id="returningWebsite"
+                   name="website"
+                   type="text"
+                   autocomplete="off"
+                   tabindex="-1" />
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="returningEmail">
+              Your registered email address
+            </label>
+
+            <input id="returningEmail"
+                   name="email"
+                   type="email"
+                   autocomplete="email"
+                   maxlength="120"
+                   required />
+
+          </div>
+
+          <button id="returningSubmitBtn" type="submit">
+            Send me a booking link
+          </button>
+
+          <p id="returningStatus"
+             class="ss-status"
+             role="status"
+             aria-live="polite"></p>
+
+        </form>
+
+      </div>
+
+      <!-- NEW CLIENT REGISTRATION -->
+
+      <h2>Request a booking</h2>
+
+      <p>Send a quick note and I’ll get back to you.</p>
+
+      <form id="ssBookingForm">
+
+        <div class="hp-field" aria-hidden="true">
+
+          <label for="website">Website</label>
+
+          <input id="website"
+                 name="website"
+                 type="text"
+                 autocomplete="off"
+                 tabindex="-1" />
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="name">Name</label>
+
+          <input id="name"
+                 name="name"
+                 type="text"
+                 required
+                 maxlength="80" />
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="email">Email</label>
+
+          <input id="email"
+                 name="email"
+                 type="email"
+                 required
+                 maxlength="120" />
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="phone">Phone</label>
+
+          <input id="phone"
+                 name="phone"
+                 type="tel"
+                 maxlength="40" />
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="message">Message</label>
+
+          <textarea id="message"
+                    name="message"
+                    required
+                    maxlength="2000"></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="company">Company (optional)</label>
+
+          <input id="company"
+                 name="company"
+                 type="text"
+                 maxlength="120" />
+
+        </div>
+
+        <button id="ssSubmitBtn" type="submit">Send</button>
+
+        <p id="ssStatus"
+           class="ss-status"
+           role="status"
+           aria-live="polite"></p>
+
+      </form>
+
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+
+    <section class="ss-contact-card"
+             aria-label="Contact information">
+
+      <h3>Contact Information</h3>
+
+      <ul>
+
+        <li>
+          <strong>Phone:</strong>
+          <a href="tel:+46762518572">+46 76 251 85 72</a>
         </li>
 
-        <li class="nav-item">
-          <a class="nav-link custom-font-size"
-             href="massage-therapy.html">Massage Therapy</a>
+        <li>
+          <strong>Email:</strong>
+          <a href="mailto:se.southsoundmassage@gmail.com">
+            se.southsoundmassage@gmail.com
+          </a>
         </li>
 
-        <li class="nav-item">
-          <a class="nav-link custom-font-size"
-             href="treatments-header.html">Treatments</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link custom-font-size"
-             href="about.html">About</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link custom-font-size active"
-             href="contact.html">Contact</a>
+        <li>
+          <strong>Location:</strong> Lund / Skåne
         </li>
 
       </ul>
 
-    </div>
+      <section class="mapouter">
 
-  </nav>
+        <div class="gmap_canvas">
 
-</header>
+          <div class="cookie-blocked">
 
+            <h5>Service Area Map</h5>
 
-<!-- HEADER IMAGE -->
+            <p>
+              This map is provided by Google.
+              Please accept cookies to load it.
+            </p>
 
-<div id="form-top-image">
+            <button type="button"
+                    class="btn btn-dark btn-sm js-accept-thirdparty">
+              Accept &amp; Load
+            </button>
 
-  <img src="assets/images/form-images/muscles-orenessresize.jpeg"
-       alt="Man experiencing muscle soreness">
+          </div>
 
-</div>
+          <iframe
+            data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2246.747484178213!2d13.216029651624044!3d55.72814042468888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4653963879205bd9%3A0xee489b9575a5721!2sStiftsv%C3%A4gen%206%2C%20226%2057%20Lund!5e0!3m2!1sen!2sse"
+            width="600"
+            height="300"
+            style="border:0; display:none;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map to South Sound Massage">
+          </iframe>
 
+        </div>
 
-<!-- MAIN CONTENT -->
+      </section>
 
-<main class="ss-page">
+    </section>
 
-  <!-- REGISTRATION FORM -->
+  </main>
 
-  <section class="ss-form">
+  <!-- WEBSITE FOOTER -->
 
-    <h2>Request a booking</h2>
+  <footer>
 
-    <p>Send a quick note and I’ll get back to you.</p>
-
-    <form id="ssBookingForm">
-
-      <!-- Honeypot protection -->
-
-      <div class="hp-field" aria-hidden="true">
-
-        <label for="website">Website</label>
-
-        <input id="website"
-               name="website"
-               type="text"
-               autocomplete="off"
-               tabindex="-1" />
-
-      </div>
-
-
-      <!-- NAME -->
-
-      <div class="form-group">
-
-        <label for="name">Name</label>
-
-        <input id="name"
-               name="name"
-               type="text"
-               required
-               maxlength="80">
-
-      </div>
-
-
-      <!-- EMAIL -->
-
-      <div class="form-group">
-
-        <label for="email">Email</label>
-
-        <input id="email"
-               name="email"
-               type="email"
-               required
-               maxlength="120">
-
-      </div>
-
-
-      <!-- PHONE -->
-
-      <div class="form-group">
-
-        <label for="phone">Phone</label>
-
-        <input id="phone"
-               name="phone"
-               type="tel"
-               maxlength="40">
-
-      </div>
-
-
-      <!-- MESSAGE -->
-
-      <div class="form-group">
-
-        <label for="message">Message</label>
-
-        <textarea id="message"
-                  name="message"
-                  required
-                  maxlength="2000"></textarea>
-
-      </div>
-
-
-      <!-- COMPANY -->
-
-      <div class="form-group">
-
-        <label for="company">Company (optional)</label>
-
-        <input id="company"
-               name="company"
-               type="text"
-               maxlength="120">
-
-      </div>
-
-
-      <!-- SUBMIT -->
-
-      <button id="ssSubmitBtn" type="submit">
-        Send
-      </button>
-
-      <p id="ssStatus"
-         class="ss-status"
-         role="status"
-         aria-live="polite"></p>
-
-    </form>
-<!-- RETURNING CLIENT -->
-
-<div class="returning-client">
-
-  <h3>Returning client?</h3>
-
-  <p>
-    Already registered with South Sound Massage?
-    Enter your email address to receive a new
-    personal booking link.
-  </p>
-
-  <form id="returningClientForm">
-
-    <!-- Honeypot protection -->
-
-    <div class="hp-field" aria-hidden="true">
-
-      <label for="returningWebsite">Website</label>
-
-      <input
-        id="returningWebsite"
-        name="website"
-        type="text"
-        autocomplete="off"
-        tabindex="-1"
-      />
-
-    </div>
-
-    <div class="form-group">
-
-      <label for="returningEmail">
-        Your registered email address
-      </label>
-
-      <input
-        id="returningEmail"
-        name="email"
-        type="email"
-        autocomplete="email"
-        maxlength="120"
-        required
-      />
-
-    </div>
-
-    <button
-      id="returningSubmitBtn"
-      type="submit">
-
-      Send me a booking link
-
-    </button>
-
-    <p
-      id="returningStatus"
-      class="ss-status"
-      role="status"
-      aria-live="polite">
-    </p>
-
-  </form>
-
-</div>
-  </section>
-
-
-  <!-- CONTACT INFORMATION -->
-
-  <section class="ss-contact-card"
-           aria-label="Contact information">
-
-    <h3>Contact Information</h3>
-
-    <ul>
+    <ul class="social-network-icons">
 
       <li>
-        <strong>Phone:</strong>
-        <a href="tel:+46762518572">
-          +46 76 251 85 72
+        <a href="https://www.facebook.com/SouthSoundMassage"
+           target="_blank"
+           rel="noopener"
+           aria-label="Visit our Facebook page">
+          <i class="fa-brands fa-facebook-square"></i>
         </a>
       </li>
 
       <li>
-        <strong>Email:</strong>
-        <a href="mailto:se.southsoundmassage@gmail.com">
-          se.southsoundmassage@gmail.com
+        <a href="index.html"
+           aria-label="To the main page.">
+          <i class="fa-solid fa-house"></i>
         </a>
-      </li>
-
-      <li>
-        <strong>Location:</strong>
-        Lund / Skåne
       </li>
 
     </ul>
 
+    <div id="copyright">
+      <p>
+        Massage Therapy is proven to improve your life.
+        copyright: 2022 JMC Trademark
+      </p>
+    </div>
 
-    <!-- GOOGLE MAP -->
+  </footer>
 
-    <section class="mapouter">
+  <!-- COOKIE CONSENT BAR -->
 
-      <div class="gmap_canvas">
+  <div id="cookie-bar"
+       class="cookie-bar"
+       role="dialog"
+       aria-live="polite"
+       aria-label="Cookie consent"
+       style="display:none;">
 
-        <!-- Map consent placeholder -->
+    <div class="cookie-bar__text">
 
-        <div class="cookie-blocked">
+      <strong>Cookies &amp; Privacy</strong>
 
-          <h5>Service Area Map</h5>
+      <span>
+        This website uses optional third-party cookies
+        for embedded Google Maps.
+        No analytics, no marketing.
+        <a href="cookie-policy.html">Cookie Policy</a>
+      </span>
 
-          <p>
-            This map is provided by Google.
-            Please accept cookies to load it.
-          </p>
+    </div>
 
-          <button type="button"
-                  class="btn btn-dark btn-sm js-accept-thirdparty">
+    <div class="cookie-bar__actions">
 
-            Accept &amp; Load
+      <button id="cookie-decline"
+              class="btn btn-outline-secondary btn-sm"
+              type="button">
+        Decline
+      </button>
 
-          </button>
+      <button id="cookie-accept"
+              class="btn btn-dark btn-sm"
+              type="button">
+        Accept
+      </button>
 
-        </div>
-
-
-        <!-- Google Maps iframe -->
-
-        <iframe
-          data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2246.747484178213!2d13.216029651624044!3d55.72814042468888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4653963879205bd9%3A0xee489b9575a5721!2sStiftsv%C3%A4gen%206%2C%20226%2057%20Lund!5e0!3m2!1sen!2sse"
-          width="600"
-          height="300"
-          style="border:0; display:none;"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Map to South Sound Massage">
-
-        </iframe>
-
-      </div>
-
-    </section>
-
-  </section>
-
-</main>
-
-
-<!-- WEBSITE FOOTER -->
-
-<footer>
-
-  <ul class="social-network-icons">
-
-    <li>
-
-      <a href="https://www.facebook.com/SouthSoundMassage"
-         target="_blank"
-         rel="noopener"
-         aria-label="Visit our Facebook page">
-
-        <i class="fa-brands fa-facebook-square"></i>
-
-      </a>
-
-    </li>
-
-    <li>
-
-      <a href="index.html"
-         aria-label="To the main page.">
-
-        <i class="fa-solid fa-house"></i>
-
-      </a>
-
-    </li>
-
-  </ul>
-
-  <div id="copyright">
-
-    <p>
-      Massage Therapy is proven to improve your life.
-      copyright: 2022 JMC Trademark
-    </p>
+    </div>
 
   </div>
 
-</footer>
+  <!-- WEBSITE SCRIPTS -->
 
+  <script src="assets/JS/sheets-form.js"></script>
 
-<!-- COOKIE CONSENT BAR -->
+  <script src="assets/JS/returning-client.js"></script>
 
-<div id="cookie-bar"
-     class="cookie-bar"
-     role="dialog"
-     aria-live="polite"
-     aria-label="Cookie consent"
-     style="display:none;">
+  <script src="assets/JS/cookie-consent.js"></script>
 
-  <div class="cookie-bar__text">
+  <script src="https://kit.fontawesome.com/cd08493386.js"
+          crossorigin="anonymous"></script>
 
-    <strong>Cookies &amp; Privacy</strong>
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+          integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+          crossorigin="anonymous"></script>
 
-    <span>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+          integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+          crossorigin="anonymous"></script>
 
-      This website uses optional third-party cookies
-      for embedded Google Maps.
-
-      No analytics, no marketing.
-
-      <a href="cookie-policy.html">Cookie Policy</a>
-
-    </span>
-
-  </div>
-
-  <div class="cookie-bar__actions">
-
-    <button id="cookie-decline"
-            class="btn btn-outline-secondary btn-sm"
-            type="button">
-
-      Decline
-
-    </button>
-
-    <button id="cookie-accept"
-            class="btn btn-dark btn-sm"
-            type="button">
-
-      Accept
-
-    </button>
-
-  </div>
-
-</div>
-
-
-<!-- WEBSITE SCRIPTS -->
-
-<script src="assets/JS/sheets-form.js"></script>
-<script src="assets/JS/returning-client.js"></script>
-<script src="assets/JS/cookie-consent.js"></script>
-
-<script src="https://kit.fontawesome.com/cd08493386.js"
-        crossorigin="anonymous"></script>
-
-
-<!-- BOOTSTRAP DEPENDENCIES -->
-
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/e9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-        crossorigin="anonymous"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
-        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-        crossorigin="anonymous"></script>
-
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-        crossorigin="anonymous"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+          integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+          crossorigin="anonymous"></script>
 
 </body>
-
 </html>

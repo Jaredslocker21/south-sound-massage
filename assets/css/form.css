@@ -264,4 +264,6 @@
     line-height: 1.5;
 }
 
-
+.ss-status:empty {
+    display: none;
+}
