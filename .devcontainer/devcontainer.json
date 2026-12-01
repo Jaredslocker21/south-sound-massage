@@ -7,14 +7,15 @@
     "forwardPorts": [8000, 5173],
     "portsAttributes": {
         "8000": {
-            "label": "Website",
-            "onAutoForward": "silent"
+            "label": "South Sound Massage",
+            "onAutoForward": "openBrowser"
         },
         "5173": {
             "label": "Vite",
             "onAutoForward": "silent"
         }
     },
+    "postStartCommand": "nohup python3 -m http.server 8000 --bind 0.0.0.0 > /tmp/website.log 2>&1 &",
     "customizations": {
         "vscode": {
             "extensions": [

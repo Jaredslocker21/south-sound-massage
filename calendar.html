@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+        content="Book your massage appointment at South Sound Massage in Lund." />
+
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta name="referrer" content="no-referrer" />
+
+    <title>Booking | South Sound Massage</title>
+
+    <!-- Bootstrap -->
+
+    <link
+        rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+        crossorigin="anonymous"
+    />
+
+    <!-- Website Styles -->
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <link rel="stylesheet" href="assets/css/calendar.css" />
+
+    <!-- Favicon -->
+
+    <link rel="icon"
+        type="image/x-icon"
+        href="assets/icon/favicon.ico" />
+
+</head>
+
+<body>
+
+    <!-- WEBSITE HEADER -->
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center"
+                id="navbarNav">
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link custom-font-size"
+                            href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link custom-font-size"
+                            href="massage-therapy.html">Massage Therapy</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link custom-font-size"
+                            href="treatments-header.html">Treatments</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link custom-font-size"
+                            href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link custom-font-size"
+                            href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </nav>
+
+        <h1 id="logo">South Sound Massage</h1>
+
+        <hr />
+
+    </header>
+
+    <!-- BOOKING PAGE -->
+
+    <main class="booking-container">
+
+        <div class="booking-header">
+
+            <p class="booking-kicker">
+                Swedish Medical Massage · Lund
+            </p>
+
+            <h2>Book Your Appointment</h2>
+
+            <p>
+                Select your appointment duration,
+                preferred date and available time.
+            </p>
+
+            <p>
+                Your booking is preliminary until confirmed.
+            </p>
+
+        </div>
+
+        <!-- BOOKING LINK STATUS -->
+
+        <div id="link-status"
+            class="booking-notice"
+            role="status"
+            aria-live="polite"
+            hidden>
+        </div>
+
+        <div id="booking-interface">
+
+            <!-- DURATION -->
+
+            <section class="duration-panel">
+
+                <h3>Appointment duration</h3>
+
+                <div id="duration-options"
+                    class="duration-options">
+
+                    <button type="button"
+                        class="duration-button"
+                        data-duration="30"
+                        aria-pressed="false">
+                        30 min
+                    </button>
+
+                    <button type="button"
+                        class="duration-button"
+                        data-duration="45"
+                        aria-pressed="false">
+                        45 min
+                    </button>
+
+                    <button type="button"
+                        class="duration-button selected"
+                        data-duration="60"
+                        aria-pressed="true">
+                        60 min
+                    </button>
+
+                    <button type="button"
+                        class="duration-button"
+                        data-duration="90"
+                        aria-pressed="false">
+                        90 min
+                    </button>
+
+                </div>
+
+            </section>
+
+            <div class="booking-layout">
+
+                <!-- CALENDAR -->
+
+                <section class="calendar"
+                    aria-label="Appointment calendar">
+
+                    <div class="calendar-navigation">
+
+                        <button id="prev-month"
+                            type="button"
+                            aria-label="Previous month">
+
+                            &#10094;
+
+                        </button>
+
+                        <h3 id="month-year"></h3>
+
+                        <button id="next-month"
+                            type="button"
+                            aria-label="Next month">
+
+                            &#10095;
+
+                        </button>
+
+                    </div>
+
+                    <div class="weekdays">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+
+                    <div id="calendar-days"></div>
+
+                    <p class="calendar-help">
+                        Select a date to check available appointments.
+                    </p>
+
+                </section>
+
+                <!-- APPOINTMENT TIMES -->
+
+                <section class="appointment-panel"
+                    aria-label="Available appointments">
+
+                    <h3 id="selected-date">
+                        Select a date
+                    </h3>
+
+                    <p id="availability-message">
+                        Available appointments will appear here.
+                    </p>
+
+                    <div id="calendar-loading"
+                        class="calendar-loading"
+                        role="status"
+                        hidden>
+
+                        <span class="loading-spinner"></span>
+
+                        Checking availability...
+
+                    </div>
+
+                    <div id="time-slots"></div>
+
+                    <div id="appointment-summary"
+                        class="appointment-summary"
+                        hidden>
+
+                        <h4>Your appointment</h4>
+
+                        <p id="summary-date"></p>
+
+                        <p id="summary-time"></p>
+
+                        <p id="summary-duration"></p>
+
+                    </div>
+
+                    <button id="book-button"
+                        type="button"
+                        disabled>
+
+                        Request appointment
+
+                    </button>
+
+                    <p id="booking-status"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                    <small>
+                        Your appointment is preliminary
+                        until confirmed by South Sound Massage.
+                    </small>
+
+                    <p class="timezone-label">
+                        All times are local Swedish time.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <!-- BOOKING SUCCESS -->
+
+        <section id="booking-success"
+            class="booking-success"
+            aria-live="polite"
+            hidden>
+
+            <div class="success-symbol">
+                &#10003;
+            </div>
+
+            <h2>Appointment reserved</h2>
+
+            <p>
+                Your preliminary appointment has been registered.
+            </p>
+
+            <p id="confirmed-appointment"></p>
+
+            <p>
+                Your appointment is awaiting final confirmation.
+            </p>
+
+            <a href="index.html" class="return-home">
+                Return to homepage
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer>
+
+        <ul class="social-network-icons">
+
+            <li>
+
+                <a
+                    href="https://www.facebook.com/SouthSoundMassage"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Visit our Facebook page">
+
+                    <i class="fa-brands fa-facebook-square"></i>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="contact.html"
+                    aria-label="Contact South Sound Massage">
+
+                    <i class="fa-solid fa-mobile"></i>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="index.html"
+                    aria-label="To the main page">
+
+                    <i class="fa-solid fa-house"></i>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+        <div id="copyright">
+
+            <p>
+                Massage Therapy is proven to improve your life.
+                copyright: 2022 JMC Trademark
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Font Awesome -->
+
+    <script
+        src="https://kit.fontawesome.com/cd08493386.js"
+        crossorigin="anonymous">
+    </script>
+
+    <!-- Bootstrap Dependencies -->
+
+    <script
+        src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous">
+    </script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous">
+    </script>
+
+    <script
+        src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous">
+    </script>
+
+    <!-- Booking JavaScript -->
+
+    <script src="assets/JS/google-calendar.js"></script>
+
+    <script src="assets/JS/calendar.js"></script>
+
+</body>
+
+</html>

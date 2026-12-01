@@ -1,0 +1,544 @@
+/* =====================================
+   SOUTH SOUND MASSAGE
+   BOOKING CALENDAR
+===================================== */
+
+.booking-container {
+    --booking-primary: #36594b;
+    --booking-primary-dark: #284438;
+    --booking-background: #f5f5f0;
+    --booking-surface: #ffffff;
+    --booking-border: #deded7;
+    --booking-text: #26332d;
+    --booking-muted: #727b75;
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 50px auto;
+    padding: 0 24px;
+
+    color: var(--booking-text);
+}
+
+.booking-container *,
+.booking-container *::before,
+.booking-container *::after {
+    box-sizing: border-box;
+}
+
+.booking-container [hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   BOOKING HEADER
+===================================== */
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.booking-header h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.booking-header p {
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.booking-kicker {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--booking-primary);
+}
+
+
+/* =====================================
+   DURATION SELECTION
+===================================== */
+
+.duration-panel {
+    padding: 24px;
+    margin-bottom: 24px;
+
+    background: var(--booking-surface);
+    border: 1px solid var(--booking-border);
+    border-radius: 12px;
+}
+
+.duration-panel h3 {
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.duration-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.duration-button {
+    padding: 13px 10px;
+
+    background: var(--booking-background);
+    border: 1px solid var(--booking-border);
+    border-radius: 8px;
+
+    color: var(--booking-text);
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.duration-button:hover {
+    border-color: var(--booking-primary);
+}
+
+.duration-button.selected {
+    background: var(--booking-primary);
+    color: #ffffff;
+    border-color: var(--booking-primary);
+}
+
+
+/* =====================================
+   BOOKING LAYOUT
+===================================== */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: start;
+    gap: 24px;
+}
+
+.booking-container .calendar,
+.appointment-panel {
+    background: var(--booking-surface);
+
+    border: 1px solid var(--booking-border);
+    border-radius: 12px;
+
+    padding: 24px;
+
+    min-width: 0;
+}
+
+
+/* =====================================
+   CALENDAR NAVIGATION
+===================================== */
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.calendar-navigation h3 {
+    font-size: 20px;
+    margin: 0;
+
+    text-align: center;
+}
+
+.calendar-navigation button {
+    background: transparent;
+    border: none;
+
+    width: 36px;
+    height: 36px;
+
+    font-size: 20px;
+    color: var(--booking-primary);
+
+    cursor: pointer;
+}
+
+.calendar-navigation button:hover:not(:disabled) {
+    background: var(--booking-background);
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   CALENDAR GRID
+===================================== */
+
+.weekdays,
+#calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 6px;
+    text-align: center;
+}
+
+.weekdays {
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--booking-muted);
+}
+
+.calendar-day {
+    width: 100%;
+    aspect-ratio: 1;
+
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: var(--booking-background);
+    color: var(--booking-text);
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.calendar-day:hover:not(:disabled) {
+    border-color: var(--booking-primary);
+}
+
+.calendar-day.today {
+    border-color: var(--booking-primary);
+    font-weight: bold;
+}
+
+.calendar-day.selected {
+    background: var(--booking-primary);
+    color: white;
+}
+
+.calendar-day:disabled {
+    background: transparent;
+    color: #b6b6b6;
+}
+
+.calendar-help {
+    font-size: 13px;
+    color: var(--booking-muted);
+
+    margin-top: 20px;
+    margin-bottom: 0;
+
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   APPOINTMENT PANEL
+===================================== */
+
+.appointment-panel h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+#availability-message {
+    color: var(--booking-muted);
+    font-size: 14px;
+}
+
+#time-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+.time-slot {
+    padding: 12px 8px;
+
+    background: white;
+    color: var(--booking-primary);
+
+    border: 1px solid var(--booking-primary);
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    transition: background 0.15s ease;
+}
+
+.time-slot:hover {
+    background: var(--booking-background);
+}
+
+.time-slot.selected {
+    background: var(--booking-primary);
+    color: white;
+}
+
+
+/* =====================================
+   APPOINTMENT SUMMARY
+===================================== */
+
+.appointment-summary {
+    background: var(--booking-background);
+
+    border-left: 3px solid var(--booking-primary);
+    border-radius: 4px;
+
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.appointment-summary h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.appointment-summary p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+
+/* =====================================
+   BOOKING BUTTON
+===================================== */
+
+#book-button {
+    width: 100%;
+
+    background: var(--booking-primary);
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 15px 20px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#book-button:hover:not(:disabled) {
+    background: var(--booking-primary-dark);
+}
+
+.booking-container button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.booking-container button:focus-visible {
+    outline: 2px solid var(--booking-primary);
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   LOADING INDICATOR
+===================================== */
+
+.calendar-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--booking-muted);
+
+    font-size: 14px;
+    padding: 20px 0;
+}
+
+.loading-spinner {
+    display: inline-block;
+
+    width: 22px;
+    height: 22px;
+
+    border: 2px solid var(--booking-border);
+    border-top-color: var(--booking-primary);
+
+    border-radius: 50%;
+
+    animation: booking-spin 0.8s linear infinite;
+}
+
+@keyframes booking-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   STATUS MESSAGES
+===================================== */
+
+#booking-status {
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin-top: 15px;
+}
+
+#booking-status.error {
+    color: #a32626;
+}
+
+.booking-notice {
+    background: #fff8e9;
+    border: 1px solid #e8d9b3;
+
+    padding: 18px;
+    margin-bottom: 24px;
+
+    border-radius: 8px;
+
+    line-height: 1.5;
+}
+
+.appointment-panel small {
+    color: var(--booking-muted);
+    line-height: 1.5;
+}
+
+.timezone-label {
+    font-size: 12px;
+
+    color: var(--booking-muted);
+
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+
+/* =====================================
+   SUCCESS SCREEN
+===================================== */
+
+.booking-success {
+    max-width: 650px;
+
+    margin: 30px auto;
+    padding: 40px 24px;
+
+    background: var(--booking-surface);
+    border: 1px solid var(--booking-border);
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.success-symbol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--booking-primary);
+    color: white;
+
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 24px;
+
+    font-size: 30px;
+    border-radius: 50%;
+}
+
+#confirmed-appointment {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 24px 0;
+}
+
+.return-home {
+    display: inline-block;
+
+    margin-top: 16px;
+    padding: 12px 24px;
+
+    background: var(--booking-primary);
+    color: white;
+
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.return-home:hover {
+    color: white;
+    background: var(--booking-primary-dark);
+    text-decoration: none;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .booking-container {
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-header h2 {
+        font-size: 26px;
+    }
+
+    .booking-container .calendar,
+    .appointment-panel,
+    .duration-panel {
+        padding: 16px;
+    }
+
+    .duration-options {
+        gap: 6px;
+    }
+
+    .duration-button {
+        font-size: 14px;
+        padding: 12px 5px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    #time-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .duration-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .weekdays,
+    #calendar-days {
+        gap: 3px;
+    }
+}
