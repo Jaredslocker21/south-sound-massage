@@ -67,8 +67,6 @@ a {
     justify-content: center; /* Center nav items horizontally */
 }
 
-
-
 img {
     max-width: 100%;
     max-height: 100%;
@@ -778,6 +776,23 @@ input[type="submit"] {
     bottom: -30px;
     filter: blur(10px);
     z-index: -2;
+} transition: background 0.3s ease,
+                    transform 0.3s ease;
+    }
+
+    .ss-nav-returning:hover {
+        background: #0f1557;
+        color: #fecb67 !important;
+        transform: translateY(-2px);
+    }
+}
+
+/* Hide returning client button on desktop */
+
+@media (min-width: 992px) {
+    .ss-mobile-only {
+        display: none !important;
+    }
 }
 @media (max-width: 400px) {
     .circle-container {
@@ -788,5 +803,176 @@ input[type="submit"] {
 .active {
     color:#7d0404;
     display: none;
+}
+/* =====================================
+   MOBILE OVERLAY NAVIGATION
+===================================== */
+
+@media (max-width: 991.98px) {
+
+    .navbar.navbar-expand-lg {
+        position: relative !important;
+        z-index: 1100 !important;
+        overflow: visible !important;
+    }
+
+    /* Floating menu — no page displacement */
+
+    .navbar #navbarNav {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+
+        background: rgba(248, 249, 250, 0.88) !important;
+
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+
+        z-index: 1101 !important;
+        max-height: calc(100dvh - 80px);
+    }
+
+    .navbar #navbarNav.show {
+        overflow-y: auto;
+    }
+
+    /* Navigation list */
+
+    .navbar #navbarNav .navbar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 18px 20px 26px !important;
+
+        text-align: center !important;
+        letter-spacing: 3px !important;
+    }
+
+    /* Reduce vertical spacing */
+
+    .navbar #navbarNav .nav-item {
+        display: block !important;
+        padding: 8px 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Navigation links */
+
+    .navbar #navbarNav .nav-link {
+        position: relative;
+        display: inline-block !important;
+
+        padding: 14px 10px !important;
+
+        font-size: 1.2rem !important;
+        letter-spacing: 3px !important;
+
+        color: #222222 !important;
+        text-decoration: none !important;
+
+        border-bottom: none !important;
+    }
+
+    .navbar #navbarNav .nav-link:hover {
+        color: #1a237e !important;
+        transform: none !important;
+    }
+
+    /* Short active-page underline */
+
+    .navbar #navbarNav .nav-link.active::after {
+        content: "";
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+
+        width: 48px;
+        height: 2px;
+
+        background: #1a237e;
+        transform: translateX(-50%);
+    }
+
+    /* Clean hamburger */
+
+    .navbar .navbar-toggler {
+        border: none !important;
+        background: transparent !important;
+
+        padding: 10px 12px !important;
+        border-radius: 10px;
+
+        box-shadow: none !important;
+    }
+
+    .navbar .navbar-toggler:focus:not(:focus-visible) {
+        outline: none !important;
+    }
+
+    .navbar .navbar-toggler:focus-visible {
+        outline: 2px solid #1a237e !important;
+    }
+
+    /* Returning client button */
+
+    .navbar #navbarNav .ss-nav-returning {
+        display: inline-flex !important;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+
+        margin-top: 12px;
+        padding: 14px 24px !important;
+
+        background: #1a237e !important;
+        color: #ffffff !important;
+
+        border: none !important;
+        border-radius: 999px !important;
+
+        font-size: 0.95rem !important;
+        letter-spacing: 0.5px !important;
+
+        text-decoration: none !important;
+
+        transition: background 0.25s ease,
+                    transform 0.25s ease;
+    }
+
+    /* Gold calendar icon */
+
+    .navbar #navbarNav .ss-nav-returning svg {
+        color: #fecb67 !important;
+        flex-shrink: 0;
+    }
+
+    .navbar #navbarNav .ss-nav-returning:hover {
+        background: #0f1557 !important;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+    }
+}
+
+/* Desktop navigation remains unchanged */
+
+@media (min-width: 992px) {
+
+    .navbar .ss-mobile-only {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar #navbarNav .ss-nav-returning {
+        transition: none !important;
+    }
 }
 
