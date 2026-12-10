@@ -1,35 +1,46 @@
+from django.conf import settings
 from django.shortcuts import render
 from offers.models import Offers
 
 
-# Create your views here.
-
-
 def index(request):
-    """ A view to return the index page """
+    """Return the shop landing page."""
+
     offers = Offers.objects.first()
+
     context = {
         'offers': offers,
+        'public_hosting': settings.PUBLIC_HOSTING,
     }
+
     return render(request, 'home/shop_index.html', context)
 
 
 def delivery(request):
-    """
-    View that returns the delivery policy page
-    """
-    return render(request, "home/delivery.html")
+    """Return the delivery policy page."""
+
+    context = {
+        'public_hosting': settings.PUBLIC_HOSTING,
+    }
+
+    return render(request, 'home/delivery.html', context)
 
 
 def privacy(request):
-    """
-    View that returns the privacy policy page
-    """
-    return render(request, "home/privacy.html")
+    """Return the privacy policy page."""
+
+    context = {
+        'public_hosting': settings.PUBLIC_HOSTING,
+    }
+
+    return render(request, 'home/privacy.html', context)
 
 
 def terms(request):
-    """
-    View that returns the terms policy page
-    """
-    return render(request, "home/terms.html")
+    """Return the terms policy page."""
+
+    context = {
+        'public_hosting': settings.PUBLIC_HOSTING,
+    }
+
+    return render(request, 'home/terms.html', context)

@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
-# South Sound Massage — reusable local development environment.
+# South Sound Massage â€” reusable local development environment.
 # Mount the existing repository at /workspace; no starter files are injected.
 FROM node:24-bookworm-slim AS node_runtime
-FROM python:3.10-bookworm AS development
+FROM python:3.12-bookworm AS development
 
 COPY --from=node_runtime /usr/local/bin/node /usr/local/bin/node
 COPY --from=node_runtime /usr/local/lib/node_modules /usr/local/lib/node_modules
@@ -29,8 +29,8 @@ RUN python -m pip install --no-cache-dir pytest ruff httpx \
 
 COPY shop/requirements.txt /tmp/requirements.txt
 
-RUN python -m pip install --no-cache-dir setuptools==60.10.0 wheel==0.45.1
-RUN python -m pip install --no-cache-dir --no-build-isolation -r /tmp/requirements.txt
+RUN python -m pip install --no-cache-dir --upgrade setuptools wheel
+RUN python -m pip install --no-cache-dir  -r /tmp/requirements.txt
 
 WORKDIR /workspace
 USER vscode

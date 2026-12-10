@@ -4,105 +4,240 @@
 <html class="h-100" lang="en">
 
 <head>
-    
+
     {% block meta %}
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicon/apple-touch-icon.png' %}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon/favicon-32x32.png' %}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon/favicon-16x16.png' %}">
-    <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="{% static 'favicon/apple-touch-icon.png' %}">
+
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="{% static 'favicon/favicon-32x32.png' %}">
+
+    <link rel="icon" type="image/png" sizes="16x16"
+          href="{% static 'favicon/favicon-16x16.png' %}">
+
+    <link rel="manifest"
+          href="{% static 'favicon/site.webmanifest' %}">
     {% endblock %}
+
 
     {% block extra_meta %}
-    <meta name="description" content="e-commerce for cat products, organic and safe cat products, pets, ">
-    <meta name="keywords" content="organic, cats, cat products, jute, mice, toys, online shop, ecommerce, catnip,
-    pets, pet care,">
 
-    <!-- Social Media - Facebook, LinkedIn, Google -->
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Organic Cat - Products">
-    <meta property="og:description" content="Organic Cat - Products. ">
-    <meta name="image" property="og:image" content="Organic Cat Logo">
-    <meta property="og:image:alt"
-        content="Organic Cat ecommerce store shown on a variety of devices, from mobile to desktop">
-    <meta property="og:url" content="https://organiccat.herokuapp.com/">
-    <meta property="og:site_name" content="organiccat - Home">
+    <meta name="description"
+          content="South Sound Massage Supply — thoughtfully selected essentials for massage, movement, recovery and wellbeing.">
+
+    <meta name="keywords"
+          content="massage, massage supplies, recovery, wellness, mobility, Sweden, Lund">
+
+    <meta name="theme-color" content="#19243D">
+
+    <!-- Prevent search engine indexing during development -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Social media -->
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+          content="South Sound Massage Supply">
+
+    <meta property="og:description"
+          content="Care for the body. Elevate the everyday.">
+
+    <meta property="og:site_name"
+          content="South Sound Massage Supply">
+
     {% endblock %}
+
 
     {% block corecss %}
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link href="//cdn-images.mailchimp.com/embedcode/classic-071822.css" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <!-- Typography -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+          crossorigin="anonymous">
+
+
+    <!-- Mailchimp -->
+
+    <link href="https://cdn-images.mailchimp.com/embedcode/classic-071822.css"
+          rel="stylesheet"
+          type="text/css">
+
+
+    <!-- Original functional styling -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/base.css' %}">
+
+
+    <!-- South Sound Massage — Amber Sunrise theme -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/theme.css' %}">
+
     {% endblock %}
+
 
     {% block extra_css %}
     {% endblock %}
 
+
     {% block corejs %}
-    <script src="https://kit.fontawesome.com/cd08493386.js" crossorigin="anonymous"></script>
+
+    <!-- Font Awesome -->
+
+    <script src="https://kit.fontawesome.com/cd08493386.js"
+            crossorigin="anonymous"></script>
+
+
+    <!-- jQuery -->
+
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"
-        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+            integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+            crossorigin="anonymous"></script>
+
+
+    <!-- Popper -->
+
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
-    </script>
+            integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+            crossorigin="anonymous"></script>
+
+
+    <!-- Bootstrap JavaScript -->
+
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous">
-    </script>
+            integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+            crossorigin="anonymous"></script>
+
+
     <!-- Stripe -->
+
     <script src="https://js.stripe.com/v3/"></script>
 
     {% endblock %}
 
+
     {% block extra_js %}
     {% endblock %}
 
-    <title>Organic Cat{% block extra_title %}{% endblock %}</title>
+
+    <title>South Sound Massage Supply{% block extra_title %}{% endblock %}</title>
+
 </head>
 
-<body>
-    <header class="container-fluid">
+
+<body class="ssm-shop">
+
+    <!-- HEADER -->
+
+    <header class="container-fluid shop-header">
+
         {% include 'includes/main-nav.html' %}
-        <div class="row bg-white">
+
+        <div class="row shop-navigation">
+
             <nav class="navbar navbar-expand-lg navbar-light w-100">
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-nav"
-                    aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-toggle="collapse"
+                        data-target="#main-nav"
+                        aria-controls="main-nav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
+
                 {% include 'includes/mobile-header.html' %}
                 {% include 'includes/nav-categories.html' %}
+
             </nav>
+
         </div>
+
         {% include 'includes/delivery-banner.html' %}
+
     </header>
+
+
+    <!-- NOTIFICATIONS -->
+
     {% if messages %}
+
     <div class="message-container">
+
         {% for message in messages %}
         {% with message.level as level %}
-        {% if level == 40 %}
-        {% include 'includes/toasts/toast_error.html' %}
-        {% elif level == 30 %}
-        {% include 'includes/toasts/toast_warning.html' %}
-        {% elif level == 25 %}
-        {% include 'includes/toasts/toast_success.html' %}
-        {% else %}
-        {% include 'includes/toasts/toast_info.html' %}
-        {% endif %}
+
+            {% if level == 40 %}
+
+                {% include 'includes/toasts/toast_error.html' %}
+
+            {% elif level == 30 %}
+
+                {% include 'includes/toasts/toast_warning.html' %}
+
+            {% elif level == 25 %}
+
+                {% include 'includes/toasts/toast_success.html' %}
+
+            {% else %}
+
+                {% include 'includes/toasts/toast_info.html' %}
+
+            {% endif %}
+
         {% endwith %}
         {% endfor %}
+
     </div>
+
     {% endif %}
+
+
+    <!-- PAGE HEADER -->
+
     {% block page_header %}
     {% endblock %}
 
+
+    <!-- PAGE CONTENT -->
+
     {% block content %}
     {% endblock %}
+
+
+    <!-- POST-LOAD JAVASCRIPT -->
+
     {% block postloadjs %}
+
     <script>
         $('.toast').toast('show');
     </script>
+
     {% endblock %}
 
 </body>

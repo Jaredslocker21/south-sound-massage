@@ -1,68 +1,197 @@
 {% load static %}
-<nav class="account-nav">
-    <div id="topnav" class="row bg-white pt-lg-2 d-none d-lg-flex">
-        <div class="col-12 col-lg-4 my-auto py-1 py-lg-0 text-center text-lg-left">
-            <a class="navbar-brand" href="{% url 'home' %}"><img src="{% static 'logo/logo.png' %}" alt="My image"
-                    width="300" height="68" class="d-inline-block align-text-top"></a>
+
+<nav class="account-nav ssm-account-nav">
+
+    <div id="topnav" class="row d-none d-lg-flex align-items-center">
+
+        <!-- BRAND -->
+
+        <div class="col-12 col-lg-4">
+
+            <a class="navbar-brand ssm-brand"
+               href="{% url 'home' %}">
+
+                <span class="ssm-brand-name">
+                    SOUTH SOUND.
+                </span>
+
+                <span class="ssm-brand-subtitle">
+                    MASSAGE SUPPLY
+                </span>
+
+            </a>
+
         </div>
-        <!--Search bar-->
-        <div class="col-12 col-lg-4 my-auto py-1 py-lg-0">
-            <form method="GET" action="{% url 'products' %}">
-                <div class="input-group w-100">
-                    <input class="form-control border border-black rounded-0 input-sm" type="text" name="q"
-                        placeholder="Search our site">
-                    <div class="input-group-append">
-                        <button class="form-control btn btn-main border border-black rounded-0" type="submit">
-                            <span class="icon">
-                                <i class="fas fa-search"></i>
-                            </span>
-                        </button>
-                    </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="col-12 col-lg-4">
+
+            <form method="GET"
+                  action="{% url 'products' %}"
+                  class="ssm-search-form"
+                  role="search">
+
+                <div class="ssm-search-group">
+
+                    <input
+                        class="form-control ssm-search-input"
+                        type="search"
+                        name="q"
+                        aria-label="Search products"
+                        placeholder="{% if public_hosting %}Search — Coming soon{% else %}Discover your wellbeing essentials...{% endif %}"
+                        {% if public_hosting %}disabled{% endif %}>
+
+                    <button
+                        class="ssm-search-button"
+                        type="submit"
+                        aria-label="Search"
+                        {% if public_hosting %}disabled{% endif %}>
+
+                        <i class="fas fa-search"
+                           aria-hidden="true"></i>
+
+                    </button>
+
                 </div>
+
             </form>
+
         </div>
-        <!--Accounts-->
-        <div class="col-12 col-lg-4 my-auto py-1 py-lg-0">
-            <ul class="list-inline list-unstyled text-center text-lg-right my-0">
-                <li class="list-inline-item dropdown">
-                    <a class="text-color nav-link" href="#" id="user-account" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        <div class="text-center">
-                            <div><i class="fas fa-user fa-lg"></i></div>
-                            <p class="my-0">My Account</p>
-                        </div>
+
+
+        <!-- ACCOUNT AND CART -->
+
+        <div class="col-12 col-lg-4">
+
+            <ul class="ssm-account-actions list-unstyled">
+
+                <!-- CUSTOMER ACCOUNT -->
+
+                <li class="dropdown">
+
+                    {% if public_hosting %}
+
+                    <button class="ssm-nav-action"
+                            type="button"
+                            disabled>
+
+                        <i class="fas fa-user"
+                           aria-hidden="true"></i>
+
+                        <span>Account</span>
+
+                        <small>Coming soon</small>
+
+                    </button>
+
+                    {% else %}
+
+                    <a class="ssm-nav-action"
+                       href="#"
+                       id="user-account"
+                       data-toggle="dropdown"
+                       aria-haspopup="true"
+                       aria-expanded="false">
+
+                        <i class="fas fa-user"
+                           aria-hidden="true"></i>
+
+                        <span>My Account</span>
+
                     </a>
-                    <div class="dropdown-menu border-0" aria-labelledby="user-account">
+
+                    <div class="dropdown-menu dropdown-menu-right"
+                         aria-labelledby="user-account">
+
                         {% if request.user.is_authenticated %}
-                        {% if request.user.is_superuser %}
-                        <a href="{% url 'add_product' %}" class="dropdown-item">Manage Products</a>
-                        {% endif %}
-                        <a href="{% url 'profile' %}" class="dropdown-item">My Profile</a>
-                        <a href="{% url 'account_logout' %}" class="dropdown-item">Logout</a>
+
+                            {% if request.user.is_superuser %}
+
+                            <a href="{% url 'add_product' %}"
+                               class="dropdown-item">
+                                Manage Products
+                            </a>
+
+                            {% endif %}
+
+                            <a href="{% url 'profile' %}"
+                               class="dropdown-item">
+                                My Profile
+                            </a>
+
+                            <a href="{% url 'account_logout' %}"
+                               class="dropdown-item">
+                                Logout
+                            </a>
+
                         {% else %}
-                        <a href="{% url 'account_signup' %}" class="dropdown-item">Register</a>
-                        <a href="{% url 'account_login' %}" class="dropdown-item">Login</a>
+
+                            <a href="{% url 'account_signup' %}"
+                               class="dropdown-item">
+                                Register
+                            </a>
+
+                            <a href="{% url 'account_login' %}"
+                               class="dropdown-item">
+                                Login
+                            </a>
+
                         {% endif %}
+
                     </div>
+
+                    {% endif %}
+
                 </li>
 
-                <!-- Cart -->
-                <li class="list-inline-item">
-                    <a class="{% if grand_total %}font-weight-bold{% endif %} nav-link"
-                        href="{% url 'view_cart' %}">
-                        <div class="text-center">
-                            <div><i class="fa-solid fa-cart-shopping"></i></div>
-                            <p class="my-0">
-                                {% if grand_total %}
-                                ${{ grand_total|floatformat:2 }}
-                                {% else %}
-                                $0.00
-                                {% endif %}
-                            </p>
-                        </div>
+
+                <!-- SHOPPING CART -->
+
+                <li>
+
+                    {% if public_hosting %}
+
+                    <button class="ssm-nav-action"
+                            type="button"
+                            disabled>
+
+                        <i class="fas fa-shopping-bag"
+                           aria-hidden="true"></i>
+
+                        <span>Cart</span>
+
+                        <small>Coming soon</small>
+
+                    </button>
+
+                    {% else %}
+
+                    <a class="ssm-nav-action"
+                       href="{% url 'view_cart' %}">
+
+                        <i class="fas fa-shopping-bag"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            {% if grand_total %}
+                                {{ grand_total|floatformat:2 }} SEK
+                            {% else %}
+                                0.00 SEK
+                            {% endif %}
+                        </span>
+
                     </a>
+
+                    {% endif %}
+
                 </li>
+
             </ul>
+
         </div>
+
     </div>
+
 </nav>
