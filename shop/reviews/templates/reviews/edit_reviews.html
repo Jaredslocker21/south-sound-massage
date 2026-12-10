@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <hr>
+                <h2>Edit Review</h2>
+                <hr>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row overlay-white p-2">
+            <div class="col mb-3">
+                <form method="POST" action="{% url 'edit_review' review.id %}" enctype="multipart/form-data ">
+                    {% csrf_token %}
+                    {{ form | crispy }}
+                    <div>
+                        <a class="btn btn-main rounded-3" href="{% url 'products' %}">Cancel</a>
+                        <button class="btn btn-main rounded-3" type="submit">Edit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

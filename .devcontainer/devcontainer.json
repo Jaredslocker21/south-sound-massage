@@ -1,21 +1,22 @@
-{
+Terminal: Kill All Terminals{
     "name": "South Sound Massage",
     "build": {
         "dockerfile": "../Dockerfile",
         "context": ".."
     },
-    "forwardPorts": [8000, 5173],
+    "forwardPorts": [
+        5173
+    ],
     "portsAttributes": {
         "8000": {
             "label": "South Sound Massage",
-            "onAutoForward": "openBrowser"
+            "onAutoForward": "ignore"
         },
         "5173": {
             "label": "Vite",
             "onAutoForward": "silent"
         }
     },
-    "postStartCommand": "nohup python3 -m http.server 8000 --bind 0.0.0.0 > /tmp/website.log 2>&1 &",
     "customizations": {
         "vscode": {
             "extensions": [
@@ -25,5 +26,9 @@
             ]
         }
     },
-    "remoteUser": "vscode"
+    "remoteUser": "vscode",
+    "appPort": [
+        "127.0.0.1:8000:8000"
+    ],
+    "postCreateCommand": "git config --global --add safe.directory \"$(pwd)\""
 }

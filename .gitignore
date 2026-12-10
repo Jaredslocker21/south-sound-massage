@@ -7,3 +7,49 @@ __pycache__/
 node_modules/
 .github/
 cloudinary_python.txt
+# Environment variables and credentials
+.env
+.env.*
+env.py
+*.pem
+*.key
+
+# Django databases
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node.js and React
+node_modules/
+dist/
+
+# Shop media and collected static files
+shop/media/
+shop/staticfiles/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Legacy development configurations
+shop/.vscode/
+shop/.gitpod.dockerfile
+shop/.gitpod.yml
+
+# Database client configurations
+*.cnf
+
+# Legacy Organic Cat documentation
+shop/docs/
+shop/market-analysis-photos/
