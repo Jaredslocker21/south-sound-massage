@@ -44,9 +44,9 @@
   <header>
 
 <a id="shop-access"
-   href="http://127.0.0.1:8001/"
+   href="https://southsoundmassage.se/shop/"
    class="shop-link"
-   hidden>
+   aria-label="Visit South Sound Massage Supply">
     <i class="fa-solid fa-bag-shopping"></i>
     <span>Shop</span>
 </a>
@@ -532,23 +532,6 @@
           integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
           crossorigin="anonymous"></script>
 
-          <script>
-    const SHOP_LIVE = false;
-
-    const isLocal = [
-        "localhost",
-        "127.0.0.1"
-    ].includes(window.location.hostname);
-
-    const shop = document.getElementById("shop-access");
-
-    if (isLocal || SHOP_LIVE) {
-        shop.hidden = false;
-        shop.href = isLocal
-            ? "http://127.0.0.1:8001/"
-            : "/shop/";
-    }
-</script>
 
 </body>
 </html>
