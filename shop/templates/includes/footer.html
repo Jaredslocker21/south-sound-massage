@@ -1,5 +1,18 @@
 <footer class="footer mt-auto py-3">
     <div class="container">
+        <div class="ssm-footer-brand text-center mb-4">
+            <a href="{% url 'home' %}" class="ssm-brand-name">South Sound</a>
+            <p class="ssm-brand-subtitle">MASSAGE SUPPLY</p>
+            <p>Royal elegance. Nordic simplicity. Sunrise warmth.</p>
+            <div class="ssm-footer-collections">
+                <a href="{% url 'products' %}?category=massage">Massage</a>
+                <a href="{% url 'products' %}?category=recovery">Recovery</a>
+                <a href="{% url 'products' %}?category=wellbeing">Wellbeing</a>
+                <a href="{% url 'products' %}?category=for_her">For Her</a>
+                <a href="{% url 'products' %}?category=for_him">For Him</a>
+                <a href="{% url 'products' %}?category=professional,massage,recovery">For Therapists</a>
+            </div>
+        </div>
         <hr>
         <div class="row footer-content text-center d-flex justify-content-around">
             <!-- About Section -->
