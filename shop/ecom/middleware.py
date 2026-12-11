@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from django.conf import settings
 from django.http import FileResponse, HttpResponseNotFound
 from offers.models import Offers
@@ -10,25 +10,13 @@ class PublicLandingMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
+        if settings.PUBLIC_HOSTING:
+            path = request.path_info
 
-        if not settings.PUBLIC_HOSTING:
-            return self.get_response(request)
+            if path.startswith('/media/'):
+                return self.serve_carousel_image(path)
 
-        path = request.path_info
-
-        if request.method not in ('GET', 'HEAD'):
-            return HttpResponseNotFound()
-
-        if path == '/':
-            return self.get_response(request)
-
-        if path.startswith('/static/'):
-            return self.get_response(request)
-
-        if path.startswith('/media/'):
-            return self.serve_carousel_image(path)
-
-        return HttpResponseNotFound()
+        return self.get_response(request)
 
     def serve_carousel_image(self, path):
 

@@ -382,3 +382,12 @@ if PUBLIC_HOSTING:
         'HTTP_X_FORWARDED_PROTO',
         'https',
     )
+    
+    # Public shop URL configuration
+if PUBLIC_HOSTING:
+    FORCE_SCRIPT_NAME = '/shop'
+    STATIC_URL = '/shop/static/'
+    MEDIA_URL = '/shop/media/'
+
+    SESSION_COOKIE_PATH = '/shop/'
+    CSRF_COOKIE_PATH = '/shop/'
