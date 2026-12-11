@@ -1,3 +1,5 @@
+from django.urls import path
+from .bulk_import import import_products
 from django.contrib import admin
 from .models import Product, Category
 
@@ -5,6 +7,14 @@ from .models import Product, Category
 
 
 class ProductAdmin(admin.ModelAdmin):
+    change_list_template = 'admin/products/product/change_list.html'
+
+    def get_urls(self):
+        return [path('bulk-import/', self.admin_site.admin_view(self.bulk_import_view), name='products_product_bulk_import')] + super().get_urls()
+
+    def bulk_import_view(self, request):
+        return import_products(self, request)
+
     list_display = (
         'name',
         'category',

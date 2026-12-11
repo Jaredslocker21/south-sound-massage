@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{% url 'admin:products_product_changelist' %}">Products</a> &rsaquo; Import</div>{% endblock %}
+{% block content %}
+<p>Upload a UTF-8 comma-separated CSV and an optional ZIP of image files. Existing SKUs are never overwritten. Maximum 200 rows per import.</p>
+<p>Required headers: <code>sku,name,category,category_label,description,price,inventory,image,alt_tag</code>. Use SEK and a decimal point. Image filenames must match the ZIP exactly; leave blank if no photograph is supplied.</p>
+{% if errors %}<ul class="errorlist">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+{% if imported %}<p><strong>Import complete.</strong> <a href="{% url 'admin:products_product_changelist' %}">Return to products</a></p>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}
+  <div class="submit-row"><button type="submit" name="action" value="preview">Preview import</button> <button type="submit" name="action" value="import" class="default">Import products</button></div>
+</form>
+{% if rows %}
+<h2>{% if imported %}Imported{% else %}Preview: would create{% endif %} {{ rows|length }} products</h2>
+{% if not imported %}<p>No database changes made. Select the same files again and choose Import products when ready; all validation will run again.</p>{% endif %}
+<table><thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Price (SEK)</th><th>Stock</th><th>Image</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.sku }}</td><td>{{ row.name }}</td><td>{{ row.category_label }}</td><td>{{ row.price }}</td><td>{{ row.inventory }}</td><td>{{ row.image|default:"None" }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% endblock %}
