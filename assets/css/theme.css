@@ -1,0 +1,1059 @@
+/* =========================================================
+   SOUTH SOUND MASSAGE SUPPLY
+   VENETIAN SUNRISE THEME
+
+   California warmth.
+   Scandinavian elegance.
+   Refined, natural wellbeing.
+========================================================= */
+
+
+/* =========================================================
+   01. DESIGN SYSTEM
+========================================================= */
+
+:root {
+
+    /* Brand colours */
+
+    :root {
+    --ssm-ivory: #FFF8EF;
+    --ssm-champagne: #F2DEC2;
+    --ssm-amber: #EAB66B;
+    --ssm-orange: #F29B38;
+    --ssm-red: #BF4634;
+    --ssm-raspberry: #AD3159;
+    --ssm-turquoise: #168C95;
+    --ssm-ocean: #17658C;
+    --ssm-blue: #1A237E;
+    --ssm-midnight: #19243D;
+}
+
+    --ssm-blue: #1A237E;
+    --ssm-gold: #D4B477;
+    --ssm-midnight: #19243D;
+
+    /* Venetian Sunrise */
+
+    --ssm-peach: #F4C49A;
+    --ssm-apricot: #DF985E;
+    --ssm-terracotta: #C96C3B;
+    --ssm-amber: #B97835;
+    --ssm-red: #A84932;
+    --ssm-champagne: #EFD4B0;
+    --ssm-ivory: #FFF7EB;
+    --ssm-white: #FFFBF5;
+    --ssm-sage: #718477;
+
+    /* Text and borders */
+
+    --ssm-text: #292E35;
+    --ssm-muted: #765B40;
+    --ssm-border: #E7CB9E;
+
+    /* Typography */
+
+    --ssm-font-primary: 'Manrope', sans-serif;
+    --ssm-font-heading: Georgia, serif;
+    --ssm-font-size: 15px;
+
+    /* Spacing */
+
+    --ssm-space-xs: 4px;
+    --ssm-space-sm: 8px;
+    --ssm-space-md: 16px;
+    --ssm-space-lg: 24px;
+    --ssm-space-xl: 40px;
+    --ssm-space-xxl: 64px;
+
+    /* Shapes */
+
+    --ssm-radius-sm: 8px;
+    --ssm-radius: 12px;
+    --ssm-radius-large: 24px;
+    --ssm-radius-lg: 24px;
+    --ssm-radius-round: 50px;
+
+    /* Shadows */
+
+    --ssm-shadow:
+        0 8px 30px rgba(145, 95, 35, 0.07);
+
+    --ssm-shadow-hover:
+        0 14px 40px rgba(145, 95, 35, 0.12);
+
+    /* Animation */
+
+    --ssm-transition: 220ms ease;
+
+    /* Gradients */
+
+    --ssm-sunrise-gradient: linear-gradient(
+        125deg,
+        var(--ssm-ivory) 0%,
+        var(--ssm-peach) 40%,
+        var(--ssm-apricot) 75%,
+        var(--ssm-terracotta) 100%
+    );
+
+    --ssm-amber-gradient: linear-gradient(
+        135deg,
+        var(--ssm-peach) 0%,
+        var(--ssm-apricot) 55%,
+        var(--ssm-terracotta) 100%
+    );
+
+    --ssm-venetian-gradient: linear-gradient(
+        135deg,
+        var(--ssm-apricot) 0%,
+        var(--ssm-terracotta) 55%,
+        var(--ssm-red) 100%
+    );
+}
+
+
+/* =========================================================
+   02. GLOBAL STYLING
+========================================================= */
+
+body.ssm-shop {
+    margin: 0;
+    background: var(--ssm-ivory);
+    color: var(--ssm-text);
+    font-family: var(--ssm-font-primary);
+    font-size: var(--ssm-font-size);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ssm-shop *,
+.ssm-shop *::before,
+.ssm-shop *::after {
+    box-sizing: border-box;
+}
+
+.ssm-shop img {
+    max-width: 100%;
+}
+
+.ssm-shop ::selection {
+    background: var(--ssm-apricot);
+    color: var(--ssm-midnight);
+}
+
+.ssm-shop a {
+    color: var(--ssm-blue);
+    transition: color var(--ssm-transition);
+}
+
+.ssm-shop a:hover {
+    color: var(--ssm-red);
+}
+
+.ssm-shop :focus-visible {
+    outline: 2px solid var(--ssm-blue);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   03. TYPOGRAPHY
+========================================================= */
+
+.ssm-shop h1,
+.ssm-shop h2,
+.ssm-shop h3,
+.ssm-shop h4,
+.ssm-shop h5,
+.ssm-shop h6 {
+    color: var(--ssm-midnight);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.ssm-shop h1 {
+    font-family: var(--ssm-font-heading);
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+}
+
+.ssm-shop h2 {
+    font-family: var(--ssm-font-heading);
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+}
+
+.ssm-shop h3 {
+    font-size: clamp(18px, 2vw, 25px);
+}
+
+.ssm-shop p {
+    line-height: 1.8;
+}
+
+.ssm-eyebrow,
+.ssm-kicker,
+.ssm-overline {
+    color: var(--ssm-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   04. MAIN HEADER
+========================================================= */
+
+.ssm-shop .shop-header {
+    background: var(--ssm-white);
+    border-bottom: 1px solid var(--ssm-border);
+    box-shadow: var(--ssm-shadow);
+}
+
+.ssm-shop .shop-navigation {
+    background: var(--ssm-sunrise-gradient);
+}
+
+.ssm-account-nav {
+    background: var(--ssm-white);
+}
+
+.ssm-account-nav #topnav {
+    margin: 0;
+    padding: 24px 4%;
+    background: var(--ssm-white);
+}
+
+
+/* =========================================================
+   05. BRAND IDENTITY
+========================================================= */
+
+.ssm-account-nav .ssm-brand,
+.ssm-shop .ssm-brand {
+    display: inline-flex;
+    flex-direction: column;
+    margin: 0;
+    color: var(--ssm-blue);
+    text-decoration: none;
+}
+
+.ssm-brand-name {
+    font-family: var(--ssm-font-primary);
+    font-size: clamp(24px, 2.5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+}
+
+.ssm-brand-subtitle {
+    margin-top: 8px;
+    color: var(--ssm-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+}
+
+.ssm-brand:hover {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   06. SEARCH
+========================================================= */
+
+.ssm-search-form {
+    width: 100%;
+}
+
+.ssm-search-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 5px;
+    background: var(--ssm-ivory);
+    border: 1px solid var(--ssm-border);
+    border-radius: var(--ssm-radius-round);
+    transition: box-shadow var(--ssm-transition);
+}
+
+.ssm-search-group:focus-within {
+    box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.12);
+}
+
+.ssm-shop .ssm-search-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 10px 18px;
+    background: transparent;
+    border: none;
+    border-radius: var(--ssm-radius-round);
+    box-shadow: none;
+    color: var(--ssm-midnight);
+    font-family: var(--ssm-font-primary);
+    font-size: 13px;
+}
+
+.ssm-search-input::placeholder {
+    color: var(--ssm-muted);
+    opacity: 1;
+}
+
+.ssm-shop .ssm-search-input:focus,
+.ssm-shop .ssm-search-input:disabled {
+    background: transparent;
+    box-shadow: none;
+}
+
+.ssm-search-button {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--ssm-blue);
+    color: var(--ssm-gold);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--ssm-transition);
+}
+
+.ssm-search-button:hover:not(:disabled) {
+    background: var(--ssm-gold);
+    color: var(--ssm-blue);
+}
+
+
+/* =========================================================
+   07. ACCOUNT AND SHOPPING CART
+========================================================= */
+
+.ssm-account-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(16px, 2vw, 36px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ssm-shop .ssm-nav-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px;
+    background: transparent;
+    color: var(--ssm-blue);
+    border: none;
+    border-radius: var(--ssm-radius);
+    text-decoration: none;
+    transition: all var(--ssm-transition);
+}
+
+.ssm-nav-action i {
+    font-size: 22px;
+}
+
+.ssm-nav-action span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ssm-nav-action small {
+    color: var(--ssm-muted);
+    font-size: 10px;
+}
+
+.ssm-shop .ssm-nav-action:hover:not(:disabled) {
+    background: var(--ssm-champagne);
+}
+
+
+/* =========================================================
+   08. CATEGORY NAVIGATION
+========================================================= */
+
+.ssm-shop .shop-navigation .navbar {
+    background: transparent;
+    padding: 12px 4%;
+}
+
+.ssm-shop .shop-navigation .nav-link {
+    padding: 12px 20px;
+    color: var(--ssm-midnight);
+    font-family: var(--ssm-font-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color var(--ssm-transition);
+}
+
+.ssm-shop .shop-navigation .nav-link:hover {
+    color: var(--ssm-blue);
+}
+
+.ssm-shop .dropdown-menu {
+    padding: 10px;
+    background: var(--ssm-white);
+    border: 1px solid var(--ssm-border);
+    border-radius: var(--ssm-radius);
+    box-shadow: var(--ssm-shadow);
+}
+
+.ssm-shop .dropdown-item {
+    padding: 12px 18px;
+    color: var(--ssm-midnight);
+    border-radius: var(--ssm-radius-sm);
+    font-size: 13px;
+}
+
+.ssm-shop .dropdown-item:hover,
+.ssm-shop .dropdown-item:focus {
+    background: var(--ssm-champagne);
+    color: var(--ssm-blue);
+}
+
+
+/* =========================================================
+   09. ANNOUNCEMENT AND DELIVERY BANNER
+========================================================= */
+
+.ssm-shop #delivery-banner,
+.ssm-shop .delivery-banner,
+.ssm-shop .ssm-announcement {
+    padding: 12px 20px;
+    background: var(--ssm-red) !important;
+    color: var(--ssm-white);
+    text-align: center;
+    font-family: var(--ssm-font-primary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+.ssm-shop #delivery-banner h1,
+.ssm-shop #delivery-banner h2,
+.ssm-shop #delivery-banner h3,
+.ssm-shop #delivery-banner h4,
+.ssm-shop #delivery-banner a,
+.ssm-shop .delivery-banner a {
+    margin: 0;
+    color: var(--ssm-white);
+    font-family: var(--ssm-font-primary);
+    font-size: inherit;
+}
+
+
+/* =========================================================
+   10. BUTTONS
+========================================================= */
+
+.ssm-shop .btn-main,
+.ssm-shop .ssm-btn,
+.ssm-shop .ssm-button,
+.ssm-shop .ssm-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 13px 28px;
+    background: var(--ssm-blue);
+    color: var(--ssm-gold);
+    border: 1px solid var(--ssm-blue);
+    border-radius: var(--ssm-radius-round);
+    font-family: var(--ssm-font-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--ssm-transition);
+}
+
+.ssm-shop .btn-main:hover:not(:disabled),
+.ssm-shop .ssm-btn:hover:not(:disabled),
+.ssm-shop .ssm-button:hover:not(:disabled),
+.ssm-shop .ssm-btn-primary:hover:not(:disabled) {
+    background: var(--ssm-midnight);
+    color: var(--ssm-gold);
+    border-color: var(--ssm-midnight);
+    box-shadow: var(--ssm-shadow-hover);
+}
+
+.ssm-shop .ssm-btn-secondary,
+.ssm-shop .ssm-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 28px;
+    background: transparent;
+    color: var(--ssm-blue);
+    border: 1px solid var(--ssm-blue);
+    border-radius: var(--ssm-radius-round);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all var(--ssm-transition);
+}
+
+.ssm-shop .ssm-btn-secondary:hover,
+.ssm-shop .ssm-btn-outline:hover {
+    background: var(--ssm-blue);
+    color: var(--ssm-gold);
+}
+
+
+/* =========================================================
+   11. COMING SOON
+========================================================= */
+
+.ssm-shop button:disabled,
+.ssm-shop input:disabled {
+    cursor: not-allowed;
+}
+
+.ssm-account-nav .ssm-nav-action:disabled {
+    opacity: 0.8;
+}
+
+.ssm-shop .ssm-coming-soon,
+.ssm-shop .coming-soon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 26px;
+    background: var(--ssm-champagne);
+    color: var(--ssm-midnight);
+    border: 1px solid var(--ssm-border);
+    border-radius: var(--ssm-radius-round);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   12. STOREFRONT
+========================================================= */
+
+.ssm-storefront {
+    width: 100%;
+    background: var(--ssm-ivory);
+}
+
+.ssm-section {
+    padding: 80px 5%;
+}
+
+.ssm-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   13. HERO CAROUSEL
+========================================================= */
+
+.ssm-carousel {
+    position: relative;
+    overflow: hidden;
+    background: var(--ssm-sunrise-gradient);
+}
+
+.ssm-carousel .carousel-inner {
+    overflow: hidden;
+}
+
+.ssm-hero-slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 620px;
+    background: var(--ssm-sunrise-gradient);
+}
+
+.ssm-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(40px, 7vw, 110px);
+}
+
+.ssm-hero-content h1,
+.ssm-hero-content h2 {
+    margin: 20px 0 24px;
+    color: var(--ssm-midnight);
+    font-family: var(--ssm-font-heading);
+    font-size: clamp(40px, 5vw, 76px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+}
+
+.ssm-hero-content p {
+    max-width: 480px;
+    margin-bottom: 30px;
+    color: var(--ssm-muted);
+    font-size: clamp(15px, 1.3vw, 19px);
+    line-height: 1.8;
+}
+
+.ssm-hero-image {
+    position: relative;
+    min-width: 0;
+    min-height: 620px;
+    overflow: hidden;
+    background-color: var(--ssm-apricot);
+    background-size: cover;
+    background-position: center;
+}
+
+.ssm-hero-image img,
+img.ssm-hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 620px;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================================
+   14. CAROUSEL CONTROLS
+========================================================= */
+
+.ssm-carousel .carousel-control-prev,
+.ssm-carousel .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+    background: var(--ssm-blue);
+    border-radius: 50%;
+    opacity: 0.9;
+    transform: translateY(-50%);
+}
+
+.ssm-carousel .carousel-control-prev {
+    left: 18px;
+}
+
+.ssm-carousel .carousel-control-next {
+    right: 18px;
+}
+
+.ssm-carousel .carousel-control-prev:hover,
+.ssm-carousel .carousel-control-next:hover {
+    opacity: 1;
+}
+
+.ssm-carousel .carousel-indicators {
+    margin-bottom: 20px;
+}
+
+.ssm-carousel .carousel-indicators li,
+.ssm-carousel .carousel-indicators button {
+    width: 9px;
+    height: 9px;
+    margin: 0 5px;
+    background-color: var(--ssm-blue);
+    border: none;
+    border-radius: 50%;
+}
+
+.ssm-carousel .carousel-indicators .active {
+    background-color: var(--ssm-amber);
+}
+
+.ssm-carousel-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--ssm-white);
+}
+
+.ssm-carousel-toolbar button {
+    min-width: 36px;
+    min-height: 36px;
+    background: transparent;
+    color: var(--ssm-blue);
+    border: 1px solid var(--ssm-border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   15. BRAND VALUES
+========================================================= */
+
+.ssm-brand-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 48px 6%;
+    background: var(--ssm-white);
+    border-top: 1px solid var(--ssm-border);
+    border-bottom: 1px solid var(--ssm-border);
+    text-align: center;
+}
+
+.ssm-brand-values > * {
+    padding: 20px;
+}
+
+.ssm-brand-values i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    background: var(--ssm-champagne);
+    color: var(--ssm-blue);
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.ssm-brand-values h3,
+.ssm-brand-values h4 {
+    margin-bottom: 10px;
+    color: var(--ssm-midnight);
+    font-family: var(--ssm-font-heading);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.ssm-brand-values p {
+    margin: 0;
+    color: var(--ssm-muted);
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   16. BRAND INTRODUCTION
+========================================================= */
+
+.ssm-brand-introduction,
+.ssm-warm-section {
+    padding: clamp(60px, 8vw, 120px) 6%;
+    background: var(--ssm-sunrise-gradient);
+    text-align: center;
+}
+
+.ssm-brand-introduction h2 {
+    max-width: 850px;
+    margin: 16px auto 24px;
+    color: var(--ssm-midnight);
+    font-family: var(--ssm-font-heading);
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 400;
+}
+
+.ssm-brand-introduction p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: var(--ssm-muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   17. CARDS AND PRODUCT PRESENTATION
+========================================================= */
+
+.ssm-shop .ssm-card,
+.ssm-shop .product-card {
+    overflow: hidden;
+    background: var(--ssm-white);
+    border: 1px solid var(--ssm-border);
+    border-radius: var(--ssm-radius-large);
+    box-shadow: var(--ssm-shadow);
+    transition:
+        transform var(--ssm-transition),
+        box-shadow var(--ssm-transition);
+}
+
+.ssm-shop .ssm-card:hover,
+.ssm-shop .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ssm-shadow-hover);
+}
+
+.ssm-shop .ssm-card img,
+.ssm-shop .product-card img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.ssm-shop .ssm-card .card-body,
+.ssm-shop .product-card .card-body {
+    padding: 26px;
+}
+
+.ssm-shop .ssm-card .card-title,
+.ssm-shop .product-card .card-title {
+    color: var(--ssm-midnight);
+    font-family: var(--ssm-font-heading);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   18. FORMS
+========================================================= */
+
+.ssm-shop .form-control {
+    min-height: 46px;
+    padding: 12px 16px;
+    background: var(--ssm-white);
+    color: var(--ssm-text);
+    border: 1px solid var(--ssm-border);
+    border-radius: var(--ssm-radius-sm);
+    font-family: var(--ssm-font-primary);
+    font-size: 14px;
+}
+
+.ssm-shop .form-control:focus {
+    background: var(--ssm-white);
+    border-color: var(--ssm-blue);
+    box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.08);
+}
+
+.ssm-shop .ssm-search-input,
+.ssm-shop .ssm-search-input:focus {
+    background: transparent;
+    border: none;
+    border-radius: var(--ssm-radius-round);
+    box-shadow: none;
+}
+
+.ssm-shop label {
+    color: var(--ssm-midnight);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   19. FOOTER
+========================================================= */
+
+.ssm-shop footer {
+    padding: 60px 5% 30px;
+    background: var(--ssm-midnight);
+    color: var(--ssm-champagne);
+    font-size: 14px;
+}
+
+.ssm-shop footer h1,
+.ssm-shop footer h2,
+.ssm-shop footer h3,
+.ssm-shop footer h4,
+.ssm-shop footer h5 {
+    margin-bottom: 20px;
+    color: var(--ssm-gold);
+    font-family: var(--ssm-font-heading);
+    font-weight: 400;
+}
+
+.ssm-shop footer a {
+    color: var(--ssm-champagne);
+    text-decoration: none;
+}
+
+.ssm-shop footer a:hover {
+    color: var(--ssm-white);
+    text-decoration: underline;
+}
+
+.ssm-shop footer hr {
+    border-color: rgba(212, 180, 119, 0.25);
+}
+
+.ssm-shop footer .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 4px;
+    color: var(--ssm-gold);
+    border: 1px solid var(--ssm-gold);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   20. MOBILE NAVIGATION
+========================================================= */
+
+.ssm-shop .navbar-toggler {
+    padding: 8px 12px;
+    color: var(--ssm-blue);
+    border: 1px solid var(--ssm-border);
+    border-radius: var(--ssm-radius-sm);
+}
+
+.ssm-shop .mobile-header {
+    padding: 14px 20px;
+    background: var(--ssm-white);
+}
+
+.ssm-shop .mobile-header a {
+    color: var(--ssm-blue);
+}
+
+
+/* =========================================================
+   21. TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .ssm-hero-slide {
+        min-height: 460px;
+    }
+
+    .ssm-hero-content {
+        padding: 45px;
+    }
+
+    .ssm-hero-image,
+    .ssm-hero-image img,
+    img.ssm-hero-image {
+        min-height: 460px;
+    }
+
+    .ssm-brand-values {
+        gap: 15px;
+        padding: 32px 4%;
+    }
+
+    .ssm-section {
+        padding: 60px 4%;
+    }
+
+    .ssm-shop .shop-navigation .nav-link {
+        padding: 10px 12px;
+    }
+}
+
+
+/* =========================================================
+   22. MOBILE
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .ssm-hero-slide {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .ssm-hero-content {
+        align-items: center;
+        padding: 55px 25px;
+        text-align: center;
+    }
+
+    .ssm-hero-content h1,
+    .ssm-hero-content h2 {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+
+    .ssm-hero-content p {
+        font-size: 15px;
+    }
+
+    .ssm-hero-image,
+    .ssm-hero-image img,
+    img.ssm-hero-image {
+        height: 340px;
+        min-height: 340px;
+    }
+
+    .ssm-brand-values {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 32px 20px;
+    }
+
+    .ssm-brand-values > * {
+        padding: 24px 10px;
+    }
+
+    .ssm-brand-introduction,
+    .ssm-warm-section {
+        padding: 60px 24px;
+    }
+
+    .ssm-brand-introduction p {
+        font-size: 15px;
+    }
+
+    .ssm-carousel .carousel-control-prev,
+    .ssm-carousel .carousel-control-next {
+        width: 32px;
+        height: 32px;
+    }
+
+    .ssm-carousel .carousel-control-prev {
+        left: 8px;
+    }
+
+    .ssm-carousel .carousel-control-next {
+        right: 8px;
+    }
+
+    .ssm-section {
+        padding: 45px 20px;
+    }
+
+    .ssm-shop footer {
+        padding: 40px 24px 20px;
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   23. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ssm-shop *,
+    .ssm-shop *::before,
+    .ssm-shop *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================================
+   END OF VENETIAN SUNRISE THEME
+========================================================= */

@@ -36,4 +36,6 @@ USER vscode
 
 CMD ["sleep", "infinity"]
 
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
 
+RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt

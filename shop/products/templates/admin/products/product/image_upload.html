@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{% url 'admin:products_product_changelist' %}">Products</a> &rsaquo; Upload product images</div>{% endblock %}
+{% block content %}
+<p>Upload one ZIP of images named by exact existing SKU (for example SSM-DEMO-M001.webp). No folders. Maximum 200 images and 40 MB.</p>
+<p><strong>No products will be created. Existing images will be preserved. Only empty image fields will be filled.</strong></p>
+{% if errors %}<ul class="errorlist">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+{% if imported %}<p><strong>Upload complete.</strong> <a href="{% url 'admin:products_product_changelist' %}">Return to products</a></p>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}
+<div class="submit-row"><button type="submit" name="action" value="preview">Preview images</button> <button type="submit" name="action" value="attach" class="default">Attach images</button></div></form>
+{% if rows and not imported %}<h2>Preview: {{ rows|length }} matched products</h2><p>No changes made. Select the same ZIP again and choose Attach images when ready. All validation will run again.</p>
+<table><thead><tr><th>SKU</th><th>Product</th><th>Filename</th><th>Action</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.sku }}</td><td>{{ row.name }}</td><td>{{ row.filename }}</td><td>{% if row.skip %}Preserve existing image{% else %}Attach image{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% endblock %}
