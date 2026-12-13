@@ -1,16 +1,22 @@
-Terminal: Kill All Terminals{
+{
     "name": "South Sound Massage",
     "build": {
         "dockerfile": "../Dockerfile",
         "context": ".."
     },
     "forwardPorts": [
+        8000,
+        8001,
         5173
     ],
     "portsAttributes": {
         "8000": {
-            "label": "South Sound Massage",
-            "onAutoForward": "ignore"
+            "label": "Massage Website",
+            "onAutoForward": "silent"
+        },
+        "8001": {
+            "label": "Django Shop",
+            "onAutoForward": "silent"
         },
         "5173": {
             "label": "Vite",
@@ -27,8 +33,6 @@ Terminal: Kill All Terminals{
         }
     },
     "remoteUser": "vscode",
-    "appPort": [
-        "127.0.0.1:8000:8000"
-    ],
-    "postCreateCommand": "git config --global --add safe.directory \"$(pwd)\""
+    "postCreateCommand": "git config --global --add safe.directory \"$(pwd)\"",
+    "postStartCommand": "bash .devcontainer/start-servers.sh"
 }
