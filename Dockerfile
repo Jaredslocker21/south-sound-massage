@@ -17,8 +17,8 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && apt-get update \
     && apt-get install -y --no-install-recommends git curl ca-certificates sudo build-essential pkg-config libpq-dev \
     && rm -rf /var/lib/apt/lists/* \
-    && groupadd --gid 1000 vscode \
-    && useradd --uid 1000 --gid vscode --create-home --shell /bin/bash vscode \
+    && groupadd --gid 1200 vscode \
+    && useradd --uid 1200 --gid vscode --create-home --shell /bin/bash vscode \
     && echo 'vscode ALL=(root) NOPASSWD:ALL' > /etc/sudoers.d/vscode \
     && chmod 0440 /etc/sudoers.d/vscode \
     && mkdir -p /workspace /home/vscode/.npm

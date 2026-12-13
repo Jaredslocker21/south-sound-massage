@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const now = Date.now();
     if (now - lastSentAt < COOLDOWN_MS) {
-      const s = Math.ceil((COOLDOWN_MS - (now - lastSentAt)) / 1000);
+      const s = Math.ceil((COOLDOWN_MS - (now - lastSentAt)) / 1200);
       setStatus(`Please wait ${s}s before sending again.`);
       return;
     }

@@ -27,7 +27,7 @@
 
 /* Booking form wrapper */
 .ss-form{
-  width: min(900px, 92%);
+  width: min(1200px, 92%);
   margin: 18px auto 26px auto;
   padding: 28px 26px;
   background: var(--ss-bg);
@@ -154,7 +154,7 @@
 
 /* Contact info card */
 .ss-contact-card{
-  width: min(900px, 92%);
+  width: min(1200px, 92%);
   margin: 0 auto 40px auto;
   padding: 22px 22px;
   background: #fff;

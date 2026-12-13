@@ -33,7 +33,7 @@
   margin-top: 0.7rem;
   font-size: clamp(1.8rem, 3.8vw, 3rem);
   line-height: 1.08;
-  font-weight: 900;
+  font-weight: 1200;
 }
 
 .mt-subtitle {
@@ -61,7 +61,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(900px 420px at 10% 10%, rgba(255,255,255,0.10), transparent 60%),
+    radial-gradient(1200px 420px at 10% 10%, rgba(255,255,255,0.10), transparent 60%),
     radial-gradient(700px 360px at 80% 30%, rgba(255,255,255,0.08), transparent 55%),
     linear-gradient(120deg, rgba(0,0,0,0.80), rgba(0,0,0,0.40));
   z-index: 0;
@@ -170,7 +170,7 @@
 .mt-stat__num {
   display: block;
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight: 1200;
 }
 
 .mt-stat__label {
@@ -196,7 +196,7 @@
 
 .mt-heading {
   font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 900;
+  font-weight: 1200;
   margin: 0;
 }
 
@@ -237,7 +237,7 @@
 .mt-card h3 {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 900;
+  font-weight: 1200;
 }
 
 .mt-card p {
@@ -297,7 +297,7 @@
 .mt-callout h3 {
   margin: 0;
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight: 1200;
 }
 
 .mt-callout p {

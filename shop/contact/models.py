@@ -23,7 +23,7 @@ class ContactForm(models.Model):
         null=True,
     )
     contact_message = models.TextField(
-        max_length=1000,
+        max_length=1200,
         null=False,
         blank=False,
     )
