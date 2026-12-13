@@ -16,7 +16,7 @@
 
   <title>Home | South Sound Massage</title>
 
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=6" />
 
   <link rel="stylesheet" href="assets/css/home.css" />
 
@@ -43,13 +43,15 @@
 
   <header>
 
-<a id="shop-access"
-   href="https://southsoundmassage.se/shop/"
-   class="shop-link"
-   aria-label="Visit South Sound Massage Supply">
-    <i class="fa-solid fa-bag-shopping"></i>
-    <span>Shop</span>
-</a>
+    <a id="shop-access"
+       href="https://southsoundmassage.se/shop/"
+       class="shop-link"
+       aria-label="Visit South Sound Massage Supply">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Shop</span>
+    </a>
+
+    <!-- Bootstrap navbar -->
 
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
 
@@ -115,6 +117,31 @@
                aria-label="Sign Up for a massage">
               Contact
             </a>
+
+          </li>
+          <li class="nav-item ss-mobile-only">
+
+              <a class="ss-nav-returning"
+              href="contact.html#returning-client">
+
+              <svg width="20" height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18"/>
+                <path d="m8 15 3 3 5-5"/>
+
+              </svg>
+
+              <span>Returning client?</span>
+
+               </a>
 
           </li>
 
@@ -414,12 +441,6 @@
 
         </div>
 
-        <div class="home-logo">
-
-          <img src="assets/images/Curexgruppen-logga-svart.png"
-               alt="Currexgruppen logo" />
-
-        </div>
 
         <!-- ADDITIONAL CORPORATE LOGOS
 
@@ -511,6 +532,8 @@
   </a>
 
   <!-- WEBSITE SCRIPTS -->
+
+  <script src="assets/JS/navbar.js"></script>
 
   <script type="text/javascript"
           src="assets/JS/app.js"></script>
