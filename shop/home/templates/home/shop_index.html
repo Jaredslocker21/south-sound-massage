@@ -1,23 +1,30 @@
 {% extends "base.html" %}
 {% load static %}
-{% block body_class %}ssm-opulence-home{% endblock %}
-{% block extra_title %} | The art of wellbeing{% endblock %}
+{% block body_class %}ssm-opulence-home ssm-study06{% endblock %}
+{% block extra_title %} | The art of feeling well{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/shop-index.css' %}">
+<link rel="stylesheet" href="{% static 'css/shop-ribbons.css' %}">
+<script src="{% static 'js/shop-ribbons.js' %}" defer></script>
+{% endblock %}
 {% block content %}
-<main id="ssm-main" class="ssm-editorial">
+<main id="ssm-main" class="ssm-editorial ssm-six">
+  <div class="ssm-ribbon-field" aria-hidden="true"><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span></div>
   <section class="ssm-hero" aria-labelledby="ssm-hero-title">
     <div class="ssm-hero-copy">
       <span class="ssm-eyebrow">South Sound · Lund, Sweden</span>
-      <span class="ssm-ornament" aria-hidden="true">&#10022;</span>
       <h1 id="ssm-hero-title">The art of<br><em>feeling well.</em></h1>
-      <p>Considered essentials for massage professionals, personal care and the rituals that restore us.</p>
+      <p class="ssm-promise">Good enough for your therapist, great for you!</p>
+      <p>High-end organic body care and professional massage supplies. For the treatment room, and for your everyday rituals.</p>
       <div class="ssm-hero-actions">
         <a class="ssm-editorial-button" href="{% url 'products' %}">Explore the shop <span aria-hidden="true">↗</span></a>
-        <a class="ssm-editorial-link" href="#ssm-collections">Find your ritual</a>
+        <a class="ssm-editorial-link" href="#ssm-essentials">Shop by category</a>
       </div>
-      <span class="ssm-hero-note">Royal elegance. Nordic simplicity. Sunrise warmth.</span>
+      <span class="ssm-hero-note">Professional quality · Everyday luxury</span>
+      <button type="button" class="ssm-motion-toggle" aria-pressed="false" hidden>Pause artwork</button>
     </div>
     <div class="ssm-hero-image">
-      <img src="{% static 'design/opulence/hero.webp' %}" alt="Amber bottles, folded towels and massage tools in golden morning light" fetchpriority="high">
+      <img src="{% static 'design/study06/hero.webp' %}" alt="Concept image of amber oil bottles and soap with royal blue fabric" fetchpriority="high">
       <div class="ssm-image-label"><span>01 / THE SIGNATURE EDIT</span><strong>Care, beautifully considered.</strong></div>
     </div>
   </section>
@@ -26,40 +33,50 @@
     <div><span aria-hidden="true">◇</span> Everyday rituals</div>
     <div><span aria-hidden="true">✦</span> Body &amp; wellbeing</div>
   </div>
-  <section id="ssm-collections" class="ssm-section" aria-labelledby="ssm-collections-title">
-    <div class="ssm-section-heading"><span class="ssm-eyebrow">The signature collections</span><h2 id="ssm-collections-title">Your care, <em>your way.</em></h2><p>Explore the worlds of South Sound.</p><span class="ssm-ornament" aria-hidden="true">&#10022;</span></div>
+  <section id="ssm-essentials" class="ssm-section ssm-essentials" aria-labelledby="ssm-essentials-title">
+    <div class="ssm-section-heading"><div><span class="ssm-eyebrow">For every day. For every treatment.</span><h2 id="ssm-essentials-title">Shop the <em>essentials.</em></h2></div><p>Professional care, beautifully considered.</p></div>
+    <div class="ssm-essential-grid">
+      <a class="ssm-essential" href="{% url 'products' %}?q=soap"><div class="ssm-essential-image"><img src="{% static 'design/study06/soap.webp' %}" alt="Soaps — concept image" loading="lazy"></div><h3>Soaps <span aria-hidden="true">↗</span></h3><p>Body &amp; hand care</p></a>
+      <a class="ssm-essential" href="{% url 'products' %}?q=oil"><div class="ssm-essential-image"><img src="{% static 'design/study06/oil.webp' %}" alt="Massage oils — concept image" loading="lazy"></div><h3>Massage oils <span aria-hidden="true">↗</span></h3><p>Personal &amp; professional</p></a>
+      <a class="ssm-essential" href="{% url 'products' %}?q=candle"><div class="ssm-essential-image"><img src="{% static 'design/study06/candle.webp' %}" alt="Candles — concept image" loading="lazy"></div><h3>Candles <span aria-hidden="true">↗</span></h3><p>Atmosphere &amp; ritual</p></a>
+      <a class="ssm-essential" href="{% url 'products' %}?q=towel"><div class="ssm-essential-image"><img src="{% static 'design/study06/towel.webp' %}" alt="Towels — concept image" loading="lazy"></div><h3>Towels <span aria-hidden="true">↗</span></h3><p>Textiles &amp; linens</p></a>
+      <a class="ssm-essential" href="{% url 'products' %}?category=professional,massage,recovery"><div class="ssm-essential-image"><img src="{% static 'design/study06/practice.webp' %}" alt="Practice essentials — concept image" loading="lazy"></div><h3>Practice essentials <span aria-hidden="true">↗</span></h3><p>Cleaners &amp; bench paper</p></a>
+    </div>
+  </section>
+  <section id="ssm-collections" class="ssm-section ssm-collections" aria-labelledby="ssm-collections-title">
+    <div class="ssm-section-heading"><div><span class="ssm-eyebrow">The signature collections</span><h2 id="ssm-collections-title">Your care, <em>your way.</em></h2></div><p>Explore the worlds of South Sound.</p></div>
     <div class="ssm-collection-grid">
       <a class="ssm-collection ssm-collection-massage" href="{% url 'products' %}?category=massage">
-        <div class="ssm-collection-image"><img src="{% static 'design/opulence/massage.webp' %}" alt="Massage oils and soft towels" loading="lazy"></div>
-        <div class="ssm-collection-caption"><span>01 / The practice</span><h3>Massage</h3><span>Discover the collection ↗</span></div>
+        <div class="ssm-collection-image"><img src="{% static 'design/study06/oil.webp' %}" alt="Massage oil and linen — concept image" loading="lazy"></div>
+        <div class="ssm-collection-caption"><div><span>01 / The practice</span><h3>Massage</h3></div><span class="ssm-arrow" aria-hidden="true">↗</span></div><small>Discover the collection</small>
       </a>
       <a class="ssm-collection ssm-collection-recovery" href="{% url 'products' %}?category=recovery">
-        <div class="ssm-collection-image"><img src="{% static 'design/opulence/recovery.webp' %}" alt="Natural massage tools and warm linen" loading="lazy"></div>
-        <div class="ssm-collection-caption"><span>02 / The movement</span><h3>Recovery</h3><span>Discover the collection ↗</span></div>
+        <div class="ssm-collection-image"><img src="{% static 'design/study06/towel.webp' %}" alt="Folded towels — concept image" loading="lazy"></div>
+        <div class="ssm-collection-caption"><div><span>02 / The movement</span><h3>Recovery</h3></div><span class="ssm-arrow" aria-hidden="true">↗</span></div><small>Discover the collection</small>
       </a>
       <a class="ssm-collection ssm-collection-wellbeing" href="{% url 'products' %}?category=wellbeing">
-        <div class="ssm-collection-image"><img src="{% static 'design/opulence/wellbeing.webp' %}" alt="Candles and botanical wellness accessories" loading="lazy"></div>
-        <div class="ssm-collection-caption"><span>03 / The ritual</span><h3>Wellbeing</h3><span>Discover the collection ↗</span></div>
+        <div class="ssm-collection-image"><img src="{% static 'design/study06/candle.webp' %}" alt="Candle and crimson fabric — concept image" loading="lazy"></div>
+        <div class="ssm-collection-caption"><div><span>03 / The ritual</span><h3>Wellbeing</h3></div><span class="ssm-arrow" aria-hidden="true">↗</span></div><small>Discover the collection</small>
       </a>
     </div>
   </section>
   <section class="ssm-duo" aria-label="Personal care collections">
     <article class="ssm-personal ssm-personal-her">
-      <img src="{% static 'design/opulence/her.webp' %}" alt="Warm botanical and linen spa arrangement" loading="lazy">
+      <img src="{% static 'design/study06/soap.webp' %}" alt="Artisanal soap concept photography" loading="lazy">
       <div class="ssm-personal-copy"><span class="ssm-eyebrow">The Royal Rose Edit</span><h2>For <em>Her.</em></h2><p>Botanical beauty, body care and moments of indulgence.</p><a class="ssm-editorial-button" href="{% url 'products' %}?category=for_her">Explore For Her ↗</a></div>
     </article>
     <article class="ssm-personal ssm-personal-him">
-      <img src="{% static 'design/opulence/him.webp' %}" alt="Amber bottles and dark natural massage materials" loading="lazy">
+      <img src="{% static 'design/study06/oil.webp' %}" alt="Amber oil and linen concept photography" loading="lazy">
       <div class="ssm-personal-copy"><span class="ssm-eyebrow">The Sovereign Edit</span><h2>For <em>Him.</em></h2><p>Strength, balance and refined everyday grooming.</p><a class="ssm-editorial-button" href="{% url 'products' %}?category=for_him">Explore For Him ↗</a></div>
     </article>
   </section>
   <section class="ssm-professional" aria-labelledby="ssm-pro-title">
-    <div class="ssm-pro-image"><img src="{% static 'design/opulence/therapist.webp' %}" alt="A welcoming massage therapy studio with warm light and linen" loading="lazy"></div>
-    <div class="ssm-pro-copy"><span class="ssm-eyebrow">For the hands that heal</span><h2 id="ssm-pro-title">The professional <em>practice.</em></h2><p>Massage oils, tools and practical essentials for therapists, studios and treatment rooms.</p><a class="ssm-editorial-button" href="{% url 'products' %}?category=professional,massage,recovery">Explore therapist essentials ↗</a><a class="ssm-editorial-link" href="{% url 'contact' %}">Talk to South Sound</a></div>
+    <div class="ssm-pro-image"><img src="{% static 'design/study06/practice.webp' %}" alt="Professional oils, cleaning supplies, treatment paper and towels — concept image" loading="lazy"></div>
+    <div class="ssm-pro-copy"><span class="ssm-eyebrow">For the hands that heal</span><h2 id="ssm-pro-title">The professional <em>practice.</em></h2><p>Professional massage oils, towels and linens, cleaners, treatment bench paper and everyday essentials for your practice.</p><a class="ssm-editorial-button" href="{% url 'products' %}?category=professional,massage,recovery">Explore therapist essentials ↗</a><a class="ssm-editorial-link" href="{% url 'contact' %}">Talk to South Sound</a></div>
   </section>
   {% if offers and offers.slider_img1 or offers and offers.slider_img2 or offers and offers.slider_img3 %}
   <section class="ssm-section ssm-campaigns" aria-labelledby="ssm-campaign-title">
-    <div class="ssm-section-heading"><span class="ssm-eyebrow">From the shop</span><h2 id="ssm-campaign-title">Latest <em>highlights.</em></h2></div>
+    <div class="ssm-section-heading"><div><span class="ssm-eyebrow">From the shop</span><h2 id="ssm-campaign-title">Latest <em>highlights.</em></h2></div></div>
     <div class="ssm-campaign-grid">
       {% if offers.slider_img1 %}<a href="{% url 'products' %}"><img src="{{ offers.slider_img1.url }}" alt="Shop highlight" loading="lazy"><span>{{ offers.caption1|default:'Explore products' }}</span></a>{% endif %}
       {% if offers.slider_img2 %}<a href="{% url 'products' %}?category=deals"><img src="{{ offers.slider_img2.url }}" alt="Current deals" loading="lazy"><span>{{ offers.caption2|default:'Discover deals' }}</span></a>{% endif %}

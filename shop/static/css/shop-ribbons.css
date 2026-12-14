@@ -1,0 +1,30 @@
+/* South Sound — independent decorative motion layer. Homepage only. */
+.ssm-study06 .ssm-six {position:relative; isolation:isolate;}
+/* Retire the earlier large section-level splashes; keep the assets for small labels. */
+.ssm-study06 .ssm-six .ssm-hero::before,
+.ssm-study06 .ssm-six .ssm-hero::after,
+.ssm-study06 .ssm-six .ssm-essentials::before,
+.ssm-study06 .ssm-six .ssm-collections::before,
+.ssm-study06 .ssm-six .ssm-professional::before,
+.ssm-study06 .ssm-six .ssm-duo::before,
+.ssm-study06 .ssm-six .ssm-closing::before {display:none;}
+.ssm-six .ssm-ribbon-field {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;}
+.ssm-six .ssm-ribbon {position:absolute;display:block;width:var(--width,90%);height:clamp(125px,25vw,350px);top:var(--top);left:var(--left);background:var(--art) center/100% 100% no-repeat;opacity:var(--opacity,.8);transform:rotate(var(--angle,0deg));will-change:transform;}
+.ssm-six .ssm-ribbon:nth-child(1){--art:url('../design/study06/ribbon-1.svg');--top:1%;--left:-27%;--width:105%;--angle:18deg;--opacity:.88;--time:26s;}
+.ssm-six .ssm-ribbon:nth-child(2){--art:url('../design/study06/ribbon-2.svg');--top:15%;--left:36%;--width:85%;--angle:-11deg;--opacity:.82;--time:33s;}
+.ssm-six .ssm-ribbon:nth-child(3){--art:url('../design/study06/ribbon-3.svg');--top:32%;--left:-43%;--width:93%;--angle:12deg;--opacity:.70;--time:37s;}
+.ssm-six .ssm-ribbon:nth-child(4){--art:url('../design/study06/ribbon-1.svg');--top:52%;--left:44%;--width:80%;--angle:-18deg;--opacity:.78;--time:29s;}
+.ssm-six .ssm-ribbon:nth-child(5){--art:url('../design/study06/ribbon-2.svg');--top:76%;--left:-32%;--width:96%;--angle:14deg;--opacity:.66;--time:41s;}
+.ssm-six .ssm-ribbon:nth-child(6){--art:url('../design/study06/ribbon-3.svg');--top:92%;--left:36%;--width:87%;--angle:-9deg;--opacity:.72;--time:35s;}
+/* Animation begins only when the pause control is available. */
+.ssm-six.ssm-motion-ready .ssm-ribbon {animation:ssm-ribbon-drift var(--time) ease-in-out infinite alternate;animation-delay:calc(var(--time) * -.23);}
+.ssm-six.ssm-motion-paused .ssm-ribbon {animation-play-state:paused;}
+@keyframes ssm-ribbon-drift {from{transform:translate3d(-1.5%, -9px, 0) rotate(calc(var(--angle) - 2deg))}to{transform:translate3d(2.5%, 17px, 0) rotate(calc(var(--angle) + 2deg))}}
+.ssm-six .ssm-motion-toggle {font:400 11px/1.5 var(--ssm-font-primary);color:var(--ssm-muted);background:#fff;border:1px solid var(--ssm-border);border-radius:20px;padding:4px 10px;cursor:pointer;}
+.ssm-six .ssm-motion-toggle[hidden]{display:none!important;}
+.ssm-six .ssm-motion-toggle:hover{color:var(--ssm-blue);border-color:var(--ssm-blue);}
+.ssm-six .ssm-motion-toggle:focus-visible{outline:2px solid var(--ssm-blue);outline-offset:3px;}
+/* Keep the existing photo/card layers opaque. Transparent section gaps reveal the motion. */
+.ssm-study06 .ssm-six .ssm-closing {background:transparent;}
+@media(max-width:600px){.ssm-six .ssm-ribbon{width:125%;height:145px;opacity:calc(var(--opacity)*.65)}.ssm-six .ssm-ribbon:nth-child(2n){left:30%}.ssm-six .ssm-ribbon:nth-child(2n + 1){left:-65%}}
+@media(prefers-reduced-motion:reduce){.ssm-six.ssm-motion-ready .ssm-ribbon{animation:none!important;will-change:auto}.ssm-six .ssm-motion-toggle{display:none!important}}

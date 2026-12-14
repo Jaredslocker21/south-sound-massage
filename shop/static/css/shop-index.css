@@ -1,0 +1,146 @@
+/* SOUTH SOUND / Study 06: Professional by Nature.
+   Homepage-only presentation. Existing Django controls, header and footer remain intact. */
+body.ssm-study06 {
+  --ssm-blue:#1a237e; --ssm-gold:#fecb67; --ssm-midnight:#11163b;
+  --ssm-gravestone:#777579; --ssm-porcelain:#faf7f2; --ssm-ink:#171717;
+  --ssm-plum:#29152f; --ssm-purple:#651d4d; --ssm-crimson:#a82038;
+  --ssm-orange:#e76a24; --ssm-sunrise:#ffc36b;
+  --ssm-white:#fff; --ssm-ivory:#faf7f2; --ssm-champagne:#faf7f2;
+  --ssm-peach:#f3eeea; --ssm-rose:#f8f2f4; --ssm-bordeaux:#651d4d;
+  --ssm-raspberry:#a82038; --ssm-text:#171717; --ssm-muted:#59545b;
+  --ssm-border:#ded8d2; --ssm-font-heading:Georgia,'Times New Roman',serif;
+  --ssm-font-primary:Arial,Helvetica,sans-serif;
+  background:#fff; color:var(--ssm-ink);
+}
+.ssm-study06 .ssm-brand-name {font-family:var(--ssm-font-primary);font-weight:400;letter-spacing:.10em;text-transform:uppercase;font-size:clamp(23px,2.4vw,36px)}
+.ssm-study06 .ssm-brand-subtitle {color:var(--ssm-purple)}
+.ssm-study06 .shop-header,.ssm-study06 .ssm-account-nav,.ssm-study06 .ssm-account-nav #topnav,.ssm-study06 .shop-navigation {background:#fff}
+.ssm-study06 #delivery-banner,.ssm-study06 #delivery-banner .bg-banner {background:var(--ssm-midnight)!important}
+.ssm-study06 footer {background:var(--ssm-midnight)}
+.ssm-study06 .ssm-six {background:#fff;isolation:isolate;overflow:hidden;font-family:var(--ssm-font-primary);color:var(--ssm-ink)}
+.ssm-six *, .ssm-six *::before,.ssm-six *::after {box-sizing:border-box}
+.ssm-study06 .ssm-six h1,.ssm-study06 .ssm-six h2,.ssm-study06 .ssm-six h3 {font-family:var(--ssm-font-heading);font-weight:400;letter-spacing:-.045em;line-height:1.04;margin:0}
+.ssm-six h1 em,.ssm-six h2 em {font-weight:400;color:var(--ssm-purple)}
+.ssm-study06 .ssm-six p {line-height:1.65;margin:0;max-width:42rem}
+.ssm-study06 .ssm-six .ssm-eyebrow {font:700 10px/1.5 var(--ssm-font-primary);letter-spacing:.20em;text-transform:uppercase;color:var(--ssm-purple)}
+.ssm-study06 .ssm-six a {text-decoration:none}
+.ssm-study06 .ssm-six img {display:block;width:100%;height:100%;object-fit:cover}
+.ssm-study06 .ssm-six .ssm-editorial-button {display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 23px;border:1px solid var(--ssm-blue);border-radius:100px;background:var(--ssm-blue);color:var(--ssm-gold);font:700 11px/1.4 var(--ssm-font-primary);letter-spacing:.08em;text-transform:uppercase;transition:background .22s,color .22s,border-color .22s}
+.ssm-study06 .ssm-six .ssm-editorial-button:hover {background:var(--ssm-purple);border-color:var(--ssm-purple);color:white}
+.ssm-study06 .ssm-six .ssm-editorial-link {font:600 13px/1.5 var(--ssm-font-primary);color:var(--ssm-blue);padding:7px 0;border-bottom:1px solid currentColor;display:inline-block}
+.ssm-study06 .ssm-six :focus-visible {outline:3px solid var(--ssm-orange);outline-offset:4px}
+/* Original sculptural pigment. All fragments sit behind the unchanged content. */
+.ssm-six .ssm-hero,.ssm-six .ssm-section,.ssm-six .ssm-professional,.ssm-six .ssm-duo,.ssm-six .ssm-closing {position:relative;isolation:isolate}
+.ssm-six .ssm-hero::before,.ssm-six .ssm-hero::after,.ssm-six .ssm-essentials::before,.ssm-six .ssm-collections::before,.ssm-six .ssm-professional::before,.ssm-six .ssm-duo::before,.ssm-six .ssm-closing::before {content:"";position:absolute;z-index:-1;pointer-events:none;display:block;background-repeat:no-repeat;background-size:contain;background-position:center;}
+.ssm-six .ssm-hero::before {width:clamp(150px,24vw,355px);height:clamp(120px,24vw,355px);right:-5%;top:-44px;background-image:url('../design/study06/pigment-cobalt.webp');transform:rotate(12deg)}
+.ssm-six .ssm-hero::after {width:clamp(160px,24vw,345px);height:clamp(160px,24vw,345px);left:37%;bottom:-10px;background-image:url('../design/study06/pigment-spectrum.webp');transform:rotate(-8deg)}
+.ssm-six .ssm-essentials::before {width:clamp(105px,17vw,235px);height:clamp(105px,17vw,235px);right:-7%;top:-23px;background-image:url('../design/study06/pigment-ember.webp');transform:rotate(16deg)}
+.ssm-six .ssm-collections::before {width:clamp(125px,25vw,350px);height:clamp(125px,25vw,350px);left:-13%;bottom:16px;background-image:url('../design/study06/pigment-plum.webp');transform:rotate(-13deg)}
+.ssm-six .ssm-professional::before {width:clamp(150px,23vw,320px);height:clamp(150px,23vw,320px);left:-8%;top:-10px;background-image:url('../design/study06/pigment-royal.webp');transform:rotate(7deg)}
+.ssm-six .ssm-duo::before {width:clamp(120px,18vw,250px);height:clamp(120px,18vw,250px);right:0;top:-85px;background-image:url('../design/study06/pigment-sunrise.webp');transform:rotate(11deg)}
+.ssm-six .ssm-closing::before {width:clamp(160px,29vw,420px);height:clamp(160px,29vw,420px);right:-6%;bottom:-120px;background-image:url('../design/study06/pigment-spectrum.webp');transform:rotate(-9deg)}
+/* Generous margins, precise alignment; accents never sit on top of text or controls. */
+.ssm-study06 .ssm-six .ssm-hero {display:grid;grid-template-columns:48% 52%;min-height:clamp(550px,48vw,740px);max-width:1540px;margin:auto;padding:0 clamp(20px,5vw,76px);gap:0;background:transparent;color:var(--ssm-ink);align-items:stretch}
+.ssm-study06 .ssm-six .ssm-hero-copy {background:transparent;position:relative;padding:clamp(48px,6vw,90px) clamp(20px,4vw,55px) clamp(48px,6vw,90px) 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:23px}
+.ssm-six .ssm-hero-copy::before,.ssm-six .ssm-hero-copy::after {display:none}
+.ssm-study06 .ssm-six .ssm-hero-copy h1 {font-size:clamp(43px,4.65vw,78px);color:var(--ssm-ink);letter-spacing:-.055em;line-height:1.04}
+.ssm-study06 .ssm-six .ssm-hero-copy h1 em {display:inline-block;color:var(--ssm-purple);margin-top:8px;font-size:1.08em}
+.ssm-study06 .ssm-six .ssm-hero-copy .ssm-eyebrow {color:var(--ssm-blue)}
+.ssm-study06 .ssm-six .ssm-hero-copy p {max-width:350px;color:#56515b;font-size:15px}
+.ssm-study06 .ssm-six .ssm-hero-note {font-size:11px;color:#59545b;letter-spacing:.05em}
+.ssm-study06 .ssm-six .ssm-hero-image {position:relative;margin:35px 0 43px;min-height:470px;overflow:hidden;background:var(--ssm-porcelain);border-radius:0}
+.ssm-six .ssm-hero-image img {position:absolute;inset:0}
+.ssm-study06 .ssm-six .ssm-image-label {position:absolute;bottom:18px;right:18px;background:#fff;color:var(--ssm-ink);border-right:2px solid var(--ssm-gold);padding:13px 18px;max-width:calc(100% - 36px)}
+.ssm-six .ssm-image-label span {font-size:9px;color:var(--ssm-purple)}
+.ssm-study06 .ssm-six .ssm-image-label strong {font:italic 400 20px/1.2 var(--ssm-font-heading)}
+.ssm-study06 .ssm-six .ssm-values {background:#fff;color:var(--ssm-midnight);border-block:1px solid var(--ssm-border);padding:20px 5%;max-width:1380px;margin:auto}
+.ssm-study06 .ssm-six .ssm-values div {font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.ssm-study06 .ssm-six .ssm-values span {color:var(--ssm-crimson)}
+.ssm-study06 .ssm-six .ssm-section {max-width:1400px;padding:clamp(65px,8vw,112px) clamp(20px,5vw,76px);margin:auto}
+.ssm-study06 .ssm-six .ssm-essentials {padding-bottom:0;scroll-margin-top:30px}
+.ssm-study06 .ssm-six .ssm-section-heading {display:flex;justify-content:space-between;align-items:flex-end;text-align:left;gap:24px;margin:0 0 35px;position:relative}
+.ssm-study06 .ssm-six .ssm-section-heading .ssm-eyebrow {margin-bottom:13px}
+.ssm-study06 .ssm-six .ssm-section-heading h2,.ssm-study06 .ssm-six .ssm-pro-copy h2,.ssm-study06 .ssm-six .ssm-closing h2 {font-size:clamp(42px,5.6vw,78px);color:var(--ssm-ink)}
+.ssm-study06 .ssm-six .ssm-section-heading p {max-width:240px;font-size:13px;color:#59545b}
+.ssm-six .ssm-essential-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+.ssm-six .ssm-essential {display:block;color:var(--ssm-ink);min-width:0}
+.ssm-six .ssm-essential-image {aspect-ratio:4/4.5;overflow:hidden;background:var(--ssm-porcelain)}
+.ssm-study06 .ssm-six .ssm-essential h3 {font-size:clamp(19px,1.9vw,27px);line-height:1.16;margin:14px 0 5px;color:var(--ssm-ink)}
+.ssm-six .ssm-essential h3 span {font:400 15px var(--ssm-font-primary);color:var(--ssm-purple)}
+.ssm-study06 .ssm-six .ssm-essential p {font-size:12px;color:#59545b}
+.ssm-study06 .ssm-six .ssm-collection-grid {gap:clamp(16px,2vw,30px)}
+.ssm-study06 .ssm-six .ssm-collection {color:var(--ssm-ink);background:#fff}
+.ssm-study06 .ssm-six .ssm-collection-image {height:auto;aspect-ratio:4/5;border-radius:0;background:var(--ssm-porcelain)}
+.ssm-study06 .ssm-six .ssm-collection-caption {background:#fff;text-align:left;display:flex;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid var(--ssm-border);padding:17px 0 19px;gap:10px}
+.ssm-study06 .ssm-six .ssm-collection-caption h3 {font-size:clamp(28px,3vw,42px);color:var(--ssm-ink);margin-top:7px}
+.ssm-six .ssm-collection-caption div > span {color:#59545b;text-transform:uppercase;font-size:10px}
+.ssm-study06 .ssm-six .ssm-arrow {width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid var(--ssm-border);border-radius:50%;font-size:18px;color:var(--ssm-blue)}
+.ssm-six .ssm-collection small {display:block;padding:9px 0 0;color:#59545b;font-size:11px}
+.ssm-six .ssm-essential img,.ssm-six .ssm-collection img {transition:transform .35s ease}
+.ssm-six .ssm-essential:hover img,.ssm-six .ssm-collection:hover img {transform:scale(1.035)}
+.ssm-study06 .ssm-six .ssm-duo {max-width:1400px;margin:auto;padding:0 clamp(20px,5vw,76px);gap:24px;background:transparent}
+.ssm-study06 .ssm-six .ssm-personal {min-height:clamp(410px,40vw,590px);border-radius:0}
+.ssm-study06 .ssm-six .ssm-personal-her::after {background:linear-gradient(0deg,#29152ff5 0%,#29152fa8 36%,transparent 84%)}
+.ssm-study06 .ssm-six .ssm-personal-him::after {background:linear-gradient(0deg,#11163bf5 0%,#11163ba8 36%,transparent 84%)}
+.ssm-study06 .ssm-six .ssm-personal h2 {font-size:clamp(54px,6.5vw,95px);color:#fff}
+.ssm-study06 .ssm-six .ssm-personal .ssm-eyebrow,.ssm-study06 .ssm-six .ssm-personal h2 em {color:var(--ssm-sunrise)}
+.ssm-study06 .ssm-six .ssm-personal-copy {position:relative;z-index:1;color:white}
+.ssm-study06 .ssm-six .ssm-personal .ssm-editorial-button {background:#fff;border-color:#fff;color:var(--ssm-midnight)}
+.ssm-study06 .ssm-six .ssm-personal .ssm-editorial-button:hover {background:var(--ssm-gold);border-color:var(--ssm-gold)}
+.ssm-study06 .ssm-six .ssm-professional {max-width:1400px;padding:clamp(65px,8vw,112px) clamp(20px,5vw,76px);gap:clamp(24px,4vw,58px);background:transparent}
+.ssm-study06 .ssm-six .ssm-pro-image {min-height:410px;border-radius:0}
+.ssm-study06 .ssm-six .ssm-pro-copy {background:transparent;padding:30px 0;color:var(--ssm-ink);gap:20px}
+.ssm-study06 .ssm-six .ssm-pro-copy p {color:#56515b;max-width:370px}
+.ssm-study06 .ssm-six .ssm-campaigns {padding-top:0}
+.ssm-study06 .ssm-six .ssm-campaign-grid a {background:#fff;border:0;border-top:3px solid var(--ssm-crimson)}
+.ssm-six .ssm-campaign-grid a:nth-child(2) {border-top-color:var(--ssm-orange)}
+.ssm-six .ssm-campaign-grid a:nth-child(3) {border-top-color:var(--ssm-purple)}
+.ssm-study06 .ssm-six .ssm-campaign-grid img {height:230px}
+.ssm-study06 .ssm-six .ssm-closing {background:var(--ssm-porcelain);color:var(--ssm-ink);padding:clamp(75px,9vw,130px) 7%;gap:23px;overflow:hidden}
+.ssm-study06 .ssm-six .ssm-closing::before {opacity:.85}
+@media (max-width:991px) {
+ .ssm-study06 .ssm-six .ssm-hero {grid-template-columns:1fr;min-height:0}
+ .ssm-study06 .ssm-six .ssm-hero-copy {padding:56px 0 28px}
+ .ssm-study06 .ssm-six .ssm-hero-copy h1 {font-size:clamp(42px,7vw,72px);max-width:700px}
+ .ssm-study06 .ssm-six .ssm-hero-image {margin:0 0 35px;min-height:420px}
+ .ssm-six .ssm-essential-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ssm-study06 .ssm-six .ssm-professional {grid-template-columns:1fr}
+ .ssm-study06 .ssm-six .ssm-pro-image {min-height:0;height:380px}
+ .ssm-six .ssm-hero::before {top:auto;bottom:15px;right:0}
+}
+@media (max-width:600px) {
+ .ssm-study06 .ssm-six .ssm-hero-copy {padding:44px 0 28px;gap:20px}
+ .ssm-study06 .ssm-six .ssm-hero-copy h1 {font-size:clamp(36px,9vw,54px)}
+ .ssm-study06 .ssm-six .ssm-hero-image {min-height:340px}
+ .ssm-study06 .ssm-six .ssm-image-label strong {font-size:16px}
+ .ssm-six .ssm-essential-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .ssm-study06 .ssm-six .ssm-section-heading {display:block;margin-bottom:28px}
+ .ssm-study06 .ssm-six .ssm-section-heading p {margin-top:12px}
+ .ssm-study06 .ssm-six .ssm-collection-grid {grid-template-columns:1fr;gap:34px}
+ .ssm-study06 .ssm-six .ssm-collection-image {aspect-ratio:5/4}
+ .ssm-study06 .ssm-six .ssm-duo {grid-template-columns:1fr;gap:20px}
+ .ssm-study06 .ssm-six .ssm-pro-image {height:300px}
+ .ssm-study06 .ssm-six .ssm-values div {font-size:9px}
+ .ssm-study06 .ssm-six .ssm-values span {display:block}
+ .ssm-study06 .ssm-six .ssm-closing::before {width:100px;height:60px}
+ .ssm-six .ssm-essentials::before {top:13px;right:-20px}
+}
+@media(prefers-reduced-motion:reduce) {.ssm-six *,.ssm-six *::before,.ssm-six *::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}.ssm-six a:hover img,.ssm-six a:hover {transform:none!important}}
+
+/* Keep the commercial promise next to the creative headline. */
+.ssm-study06 .ssm-six .ssm-hero-copy .ssm-promise {font-family:var(--ssm-font-heading);font-weight:400;font-size:clamp(20px,2.1vw,30px);line-height:1.26;color:var(--ssm-ink);max-width:470px}
+.ssm-study06 .ssm-six .ssm-hero-copy h1 {font-size:clamp(49px,5.6vw,88px)}
+@media (max-width:991px) {
+ .ssm-six .ssm-hero::before {top:auto;bottom:-6px;right:-12%;width:180px;height:180px}
+ .ssm-six .ssm-hero::after {left:-9%;bottom:3px;width:160px;height:160px}
+ .ssm-six .ssm-duo::before {top:-42px;width:120px;height:120px}
+ .ssm-six .ssm-professional::before {left:-10%;width:145px;height:145px;top:24px}
+}
+@media (max-width:600px) {
+ .ssm-study06 .ssm-six .ssm-hero-copy h1 {font-size:clamp(40px,11vw,56px)}
+ .ssm-six .ssm-hero::after {width:110px;height:110px;left:-9%}
+ .ssm-six .ssm-hero::before {width:135px;height:135px;right:-12%}
+ .ssm-six .ssm-essentials::before {width:88px;height:88px;top:0;right:-30px}
+ .ssm-six .ssm-collections::before {width:120px;height:120px;left:-15%}
+ .ssm-six .ssm-closing::before {width:125px;height:125px;right:-30px;bottom:-55px;opacity:.65}
+}
