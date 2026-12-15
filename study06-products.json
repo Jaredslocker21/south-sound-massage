@@ -1,0 +1,352 @@
+[
+  {
+    "sku": "SSM-S06-COBALT",
+    "name": "Cobalt Ritual — Massage Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "A proposed addition to the signature massage oil collection.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EMBER",
+    "name": "Ember Ritual — Body Oil",
+    "category": "wellbeing",
+    "category_label": "Wellbeing",
+    "description": "A proposed body care addition inspired by warm amber and sunrise tones.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-PLUM",
+    "name": "Plum Ritual — Artisan Soap",
+    "category": "for_her",
+    "category_label": "For Her",
+    "description": "A proposed artisan soap for the Royal Rose collection.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-ROYAL",
+    "name": "Royal Linen — Treatment Towel",
+    "category": "professional",
+    "category_label": "Professional",
+    "description": "A proposed treatment towel for the professional practice collection.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SOVEREIGN",
+    "name": "Sovereign Edit — Body Soap",
+    "category": "for_him",
+    "category_label": "For Him",
+    "description": "A proposed grooming addition to the Sovereign collection.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-RECOVERY",
+    "name": "Recovery Edit — Massage Ball",
+    "category": "recovery",
+    "category_label": "Recovery",
+    "description": "A proposed massage ball for the movement and recovery collection.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SUNRISE",
+    "name": "Sunrise Ritual — Candle",
+    "category": "wellbeing",
+    "category_label": "Wellbeing",
+    "description": "A proposed candle for the everyday ritual collection.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-PRACTICE",
+    "name": "Professional Edit — Treatment Bench Paper",
+    "category": "professional",
+    "category_label": "Professional",
+    "description": "A proposed treatment room essential.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-PAPER-50",
+    "name": "Practice Edit — Massage Bench Paper, 50 cm",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Disposable treatment bench paper roll; proposed width 50 cm.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-PAPER-60",
+    "name": "Practice Edit — Massage Bench Paper, 60 cm",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Disposable treatment bench paper roll; proposed width 60 cm.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-PAPER-70",
+    "name": "Practice Edit — Massage Bench Paper, 70 cm",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Disposable treatment bench paper roll; proposed width 70 cm.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-PAPER-FACE",
+    "name": "Practice Edit — Face Rest Paper Covers",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Disposable covers for massage table face rests.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-TOWEL-COBALT",
+    "name": "Royal Linen — Cobalt Treatment Towel",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Treatment towel in signature cobalt.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-TOWEL-PLUM",
+    "name": "Royal Linen — Plum Treatment Towel",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Treatment towel in deep plum.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-TOWEL-IVORY",
+    "name": "Royal Linen — Ivory Hand Towel",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Hand towel for treatment room use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-TOWEL-EMBER",
+    "name": "Royal Linen — Ember Bath Towel",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Large towel in warm ember tones.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SHEET-IVORY",
+    "name": "Royal Linen — Ivory Fitted Bench Sheet",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Fitted massage table sheet in ivory.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SHEET-COBALT",
+    "name": "Royal Linen — Cobalt Fitted Bench Sheet",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Fitted massage table sheet in cobalt.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SHEET-PLUM",
+    "name": "Royal Linen — Plum Flat Bench Sheet",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Flat massage table sheet in plum.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SHEET-SET",
+    "name": "Royal Linen — Treatment Sheet Set",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Proposed fitted sheet, flat sheet and face rest cover set.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SHEET-DISPOSABLE",
+    "name": "Practice Edit — Disposable Bench Sheets",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Single-use treatment table sheets.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-SHEET-FACE",
+    "name": "Royal Linen — Face Rest Cover",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Reusable face rest cover.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-CANDLE-AMBER",
+    "name": "Ember Ritual — Amber Candle",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Amber-inspired treatment room candle.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-CANDLE-LAVENDER",
+    "name": "Plum Ritual — Lavender Candle",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Lavender-inspired candle for treatment room atmosphere.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-CANDLE-UNSCENTED",
+    "name": "Quiet Ritual — Unscented Candle",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Unscented candle concept for fragrance-sensitive settings.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EO-LAVENDER",
+    "name": "Plum Ritual — Lavender Essential Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Lavender essential oil concept for appropriately diluted aromatic use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EO-EUCALYPTUS",
+    "name": "Recovery Edit — Eucalyptus Essential Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Eucalyptus essential oil concept for appropriately diluted aromatic use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EO-PEPPERMINT",
+    "name": "Recovery Edit — Peppermint Essential Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Peppermint essential oil concept for appropriately diluted aromatic use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EO-ORANGE",
+    "name": "Sunrise Ritual — Sweet Orange Essential Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Sweet orange essential oil concept for appropriately diluted aromatic use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EO-CEDAR",
+    "name": "Sovereign Edit — Cedarwood Essential Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Cedarwood essential oil concept for appropriately diluted aromatic use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EO-FRANKINCENSE",
+    "name": "Royal Ritual — Frankincense Essential Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Frankincense essential oil concept for appropriately diluted aromatic use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-EO-LEMON",
+    "name": "Sunrise Ritual — Lemon Essential Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Lemon essential oil concept for appropriately diluted aromatic use.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-OIL-NEUTRAL",
+    "name": "Quiet Ritual — Unscented Massage Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Unscented massage oil concept for professional treatments.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-OIL-JOJOBA",
+    "name": "Cobalt Ritual — Jojoba Massage Oil",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Jojoba-based massage oil concept.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  },
+  {
+    "sku": "SSM-S06-OIL-REFILL",
+    "name": "Practice Edit — Massage Oil Refill",
+    "category": "massage",
+    "category_label": "Massage",
+    "description": "Professional massage oil refill concept.",
+    "price": null,
+    "inventory": 0,
+    "approved": false
+  }
+]

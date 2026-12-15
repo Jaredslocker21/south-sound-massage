@@ -1,0 +1,18 @@
+{% load static %}
+<section class="ssm-catalog-banner" aria-labelledby="ssm-catalog-title">
+ <div class="ssm-ribbon-field" aria-hidden="true"><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span><span class="ssm-ribbon"></span></div>
+ <div class="ssm-catalog-copy"><span class="ssm-catalog-kicker">South Sound · The signature collections</span>
+ <h1 id="ssm-catalog-title">{% if current_categories|length == 1 %}{{ current_categories.0.friendly_name|default:current_categories.0.name }}{% else %}The art of <em>feeling well.</em>{% endif %}</h1>
+ <p>Professional care. Everyday rituals.</p>
+ {% for c in current_categories %}<a class="ssm-category-pill" href="{% url 'products' %}?category={{ c.name|urlencode }}">{{ c.friendly_name|default:c.name }}</a>{% endfor %}
+ <button type="button" class="ssm-motion-toggle" aria-pressed="false" hidden>Pause artwork</button></div>
+ <div class="ssm-catalog-art" aria-hidden="true">
+ {% with category=current_categories.0.name %}
+ {% if category == 'massage' or category == 'for_him' %}<img src="{% static 'design/study06/oil.webp' %}" alt="">
+ {% elif category == 'recovery' %}<img src="{% static 'design/study06/towel.webp' %}" alt="">
+ {% elif category == 'wellbeing' %}<img src="{% static 'design/study06/candle.webp' %}" alt="">
+ {% elif category == 'for_her' %}<img src="{% static 'design/study06/soap.webp' %}" alt="">
+ {% elif category == 'professional' %}<img src="{% static 'design/study06/practice.webp' %}" alt="">
+ {% else %}<img src="{% static 'design/study06/hero.webp' %}" alt="">{% endif %}
+ {% endwith %}</div>
+</section>

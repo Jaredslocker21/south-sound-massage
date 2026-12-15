@@ -40,14 +40,14 @@
                         type="search"
                         name="q"
                         aria-label="Search products"
-                        placeholder="{% if public_hosting %}Search — Coming soon{% else %}Discover your wellbeing essentials...{% endif %}"
-                        {% if public_hosting %}disabled{% endif %}>
+                        placeholder="Discover your wellbeing essentials..."
+                        >
 
                     <button
                         class="ssm-search-button"
                         type="submit"
                         aria-label="Search"
-                        {% if public_hosting %}disabled{% endif %}>
+                        >
 
                         <i class="fas fa-search"
                            aria-hidden="true"></i>
@@ -71,22 +71,7 @@
 
                 <li class="dropdown">
 
-                    {% if public_hosting %}
-
-                    <button class="ssm-nav-action"
-                            type="button"
-                            disabled>
-
-                        <i class="fas fa-user"
-                           aria-hidden="true"></i>
-
-                        <span>Account</span>
-
-                        <small>Coming soon</small>
-
-                    </button>
-
-                    {% else %}
+                    
 
                     <a class="ssm-nav-action"
                        href="#"
@@ -142,8 +127,6 @@
 
                     </div>
 
-                    {% endif %}
-
                 </li>
 
 
@@ -151,22 +134,7 @@
 
                 <li>
 
-                    {% if public_hosting %}
-
-                    <button class="ssm-nav-action"
-                            type="button"
-                            disabled>
-
-                        <i class="fas fa-shopping-bag"
-                           aria-hidden="true"></i>
-
-                        <span>Cart</span>
-
-                        <small>Coming soon</small>
-
-                    </button>
-
-                    {% else %}
+                    
 
                     <a class="ssm-nav-action"
                        href="{% url 'view_cart' %}">
@@ -183,8 +151,6 @@
                         </span>
 
                     </a>
-
-                    {% endif %}
 
                 </li>
 
