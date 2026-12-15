@@ -3,6 +3,17 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+# Automatically synchronize main on startup.
+if [ "$(git branch --show-current)" = "main" ]; then
+    if [ -z "$(git status --porcelain)" ]; then
+        echo "Synchronizing with GitHub..."
+        timeout 30s git pull --ff-only origin main || echo "Sync unavailable. Continuing locally."
+    else
+        echo "Local changes detected. Automatic pull skipped."
+    fi
+fi
+
+
 set -a
 source .local/env.sh
 set +a
