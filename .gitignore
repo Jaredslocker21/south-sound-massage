@@ -53,3 +53,8 @@ shop/.gitpod.yml
 # Legacy Organic Cat documentation
 shop/docs/
 shop/market-analysis-photos/
+# Private workspace files
+/.local/
+/deploy.sh
+/start-dev.sh
+/south_sound_animated_ribbons.zip

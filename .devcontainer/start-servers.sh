@@ -9,6 +9,7 @@ set +a
 
 export DJANGO_DEBUG=True
 export PUBLIC_HOSTING=False
+unset DATABASE_URL
 
 port_open() {
     python3 -c "import socket; s=socket.socket(); exit(s.connect_ex(('127.0.0.1', $1)) != 0)"
@@ -25,3 +26,23 @@ if ! port_open 8001; then
     nohup python manage.py runserver 0.0.0.0:8001 \
         > /tmp/django-server.log 2>&1 < /dev/null &
 fi
+
+echo "Checking development servers..."
+
+for port in 8000 8001; do
+    for attempt in $(seq 1 30); do
+        if port_open "$port"; then
+            break
+        fi
+        sleep 1
+    done
+
+    if ! port_open "$port"; then
+        echo "Server failed to start on port $port"
+        exit 1
+    fi
+
+    echo "Port $port ready."
+done
+
+echo "South Sound workspace ready."

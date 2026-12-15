@@ -33,6 +33,6 @@
         }
     },
     "remoteUser": "vscode",
-    "postCreateCommand": "git config --global --add safe.directory \"$(pwd)\"",
+    "postCreateCommand": "git config --global --add safe.directory \"$(pwd)\" && bash .devcontainer/setup.sh",
     "postStartCommand": "bash .devcontainer/start-servers.sh"
 }
