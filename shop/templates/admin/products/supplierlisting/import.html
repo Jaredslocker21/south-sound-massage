@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:products_supplierlisting_changelist' %}">Supplier listings</a> › Stage CSV</div>{% endblock %}
+{% block content %}
+<p>Upload a normalized CSV in SEK. Preview first; re-upload and select Apply when ready. This does not publish products, change shop inventory, adjust shop prices or send orders.</p>
+<pre>supplier_sku,title,supplier_stock,supplier_cost_sek,package_size</pre>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<fieldset class="module aligned">{{ form.as_p }}</fieldset>
+<div class="submit-row"><input type="submit" class="default" value="Validate / import"></div>
+</form>
+{% if report %}<p><strong>{{ report }}</strong></p>{% endif %}
+{% if preview %}<div class="module"><table><thead><tr><th>SKU</th><th>Title</th><th>Supplier stock</th><th>Cost (SEK)</th><th>Package</th></tr></thead><tbody>
+{% for item in preview %}<tr><td>{{ item.supplier_sku }}</td><td>{{ item.title }}</td><td>{{ item.supplier_stock|default_if_none:"Unknown" }}</td><td>{{ item.supplier_cost_sek|default_if_none:"Unknown" }}</td><td>{{ item.package_size|default:"—" }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

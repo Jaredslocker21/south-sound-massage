@@ -1,1 +1,1 @@
-Organic Cat Confirmation for Order Number {{ order.order_number }}
+South Sound Massage & Supply — Order {{ order.order_number }}

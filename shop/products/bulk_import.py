@@ -122,6 +122,8 @@ def prepare(catalogue, images):
             if not re.fullmatch(r'\d{1,5}', row['inventory']) or int(row['inventory']) > 32767:
                 raise ValueError('Stock must be a whole number between 0 and 32767.')
             inventory = int(row['inventory'])
+            if price <= 0 and inventory > 0:
+                raise ValueError('Products with stock require a positive price.')
             if sku.upper().startswith('SSM-DEMO-') and inventory != 0:
                 raise ValueError('Demo SKU must have zero stock.')
             image = row['image']

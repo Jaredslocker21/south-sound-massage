@@ -1,50 +1,25 @@
 <script>
-
-    /* 
-    * Disable +/- buttons outside 1-99 range.
-    */
-    function handleEnableDisable(itemId) {
-        var currentValue = parseInt($(`.id_qty_${itemId}`).val());
-
-        var minusDisabled = currentValue < 2;
-        var plusDisabled = currentValue > 98;
-
-        $(`.decrement-qty_${itemId}`).prop('disabled', minusDisabled);
-        $(`.increment-qty_${itemId}`).prop('disabled', plusDisabled);
+(() => {
+    function refresh(group) {
+        const input = group.querySelector('.qty_input');
+        if (!input) return;
+        const max = Math.min(99, Number(input.max) || 0);
+        const value = Number(input.value);
+        group.querySelectorAll('.decrement-qty').forEach(button => button.disabled = !Number.isFinite(value) || value <= 1);
+        group.querySelectorAll('.increment-qty').forEach(button => button.disabled = !Number.isFinite(value) || value >= max);
     }
-
-    // Ensure proper enabling/disabling of all inputs on page load
-    var allQtyInputs = $('.qty_input');
-    for(var i = 0; i < allQtyInputs.length; i++){
-        var itemId = $(allQtyInputs[i]).data('item_id');
-        handleEnableDisable(itemId);
-    }
-
-    // Check enable/disable every time the input is changed
-    $('.qty_input').change(function() {
-        var itemId = $(this).data('item_id');
-        handleEnableDisable(itemId);
+    document.querySelectorAll('.qty_input').forEach(input => {
+        const group = input.closest('.input-group');
+        if (!group) return;
+        refresh(group);
+        input.addEventListener('input', () => refresh(group));
+        group.querySelectorAll('.increment-qty, .decrement-qty').forEach(button => button.addEventListener('click', event => {
+            event.preventDefault();
+            const max = Math.min(99, Number(input.max) || 0);
+            const delta = button.classList.contains('increment-qty') ? 1 : -1;
+            if (max > 0) input.value = Math.max(1, Math.min(max, (Number(input.value) || 1) + delta));
+            refresh(group);
+        }));
     });
-
-    // Increment quantity
-    $('.increment-qty').click(function(e) {
-       e.preventDefault();
-       var itemId = $(this).data('item_id');
-       var closestInput = $(this).closest('.input-group').find('.qty_input')[0];
-       var allQuantityInputs = $(`.input-group-${itemId} input[name='quantity']`);
-       var currentValue = parseInt($(closestInput).val());
-       $(allQuantityInputs).val(currentValue + 1);
-       handleEnableDisable(itemId);
-    });
-
-    // Decrement quantity
-    $('.decrement-qty').click(function(e) {
-       e.preventDefault();
-       var itemId = $(this).data('item_id');
-       var closestInput = $(this).closest('.input-group').find('.qty_input')[0];
-       var allQuantityInputs = $(`.input-group-${itemId} input[name='quantity']`);
-       var currentValue = parseInt($(closestInput).val());
-       $(allQuantityInputs).val(currentValue - 1);
-       handleEnableDisable(itemId);
-    });
+})();
 </script>

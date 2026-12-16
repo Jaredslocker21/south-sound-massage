@@ -39,8 +39,8 @@
                                     {% include "cart/product-info.html" %}
                                 </div>
                                 <div class="col-12 col-sm-6 order-sm-last">
-                                    <p class="my-0">Price Each: ${{ item.product.price }}</p>
-                                    <p><strong>Subtotal: </strong>${{ item.product.price | calc_subtotal:item.quantity }}</p>
+                                    <p class="my-0">Price Each: {{ item.product.price }} SEK</p>
+                                    <p><strong>Subtotal: </strong>{{ item.product.price | calc_subtotal:item.quantity }} SEK</p>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     {% include "cart/quantity-form.html" %}
@@ -75,13 +75,13 @@
                                         {% include "cart/product-info.html" %}
                                     </td>
                                     <td class="py-3">
-                                        <p class="my-0">${{ item.product.price }}</p>
+                                        <p class="my-0">{{ item.product.price }} SEK</p>
                                     </td>
                                     <td class="py-3 w-25">
                                         {% include "cart/quantity-form.html" %}
                                     </td>
                                     <td class="py-3">
-                                        <p class="my-0">${{ item.product.price | calc_subtotal:item.quantity }}</p>
+                                        <p class="my-0">{{ item.product.price | calc_subtotal:item.quantity }} SEK</p>
                                     </td>
                                 </tr>
                             {% endfor %}
@@ -131,8 +131,7 @@
     // Remove item and reload on click
     $('.remove-item').click(function(e) {
         var csrfToken = "{{ csrf_token }}";
-        var itemId = $(this).attr('id').split('remove_')[1];
-        var url = `/cart/remove/${itemId}/`;
+        var url = $(this).data('remove-url');
         var data = {'csrfmiddlewaretoken': csrfToken};
 
         $.post(url, data)

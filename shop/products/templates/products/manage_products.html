@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_title %} | Product Management{% endblock %}
+{% block body_class %}ssm-inventory-page{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/product-management.css' %}">{% endblock %}
+{% block content %}
+<main class="ssm-inventory">
+    <div class="ssm-inventory-heading">
+        <div><h1>Product Management</h1><p>Manage your catalogue, package sizes and local stock.</p></div>
+        <div class="ssm-inventory-actions">{% if perms.products.add_product %}<a class="btn btn-main" href="{% url 'add_product' %}">+ Add product</a>{% endif %}
+        {% if can_view_supplier %}<a class="btn btn-outline-secondary" href="{% url 'admin:products_supplierlisting_changelist' %}">Supplier catalogue</a>{% endif %}</div>
+    </div>
+    <div class="ssm-inventory-stats">
+        <a href="{% url 'manage_products' %}"><span>Products</span><strong>{{ counts.total }}</strong></a>
+        <a href="?stock=available"><span>Available</span><strong>{{ counts.available }}</strong></a>
+        <a href="?stock=unavailable"><span>Unavailable</span><strong>{{ counts.unavailable }}</strong></a>
+        <div><span>Local stock packages</span><strong>{{ counts.units|default_if_none:0 }}</strong></div>
+    </div>
+    <form method="get" class="ssm-inventory-filters">
+        <label>Search products<input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Product name or SKU"></label>
+        <label>Category<select class="form-control" name="category"><option value="">All categories</option><option value="none" {% if selected_category == 'none' %}selected{% endif %}>Uncategorised</option>{% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:"s" %}selected{% endif %}>{{ category.friendly_name|default:category.name }}</option>{% endfor %}</select></label>
+        <label>Stock<select class="form-control" name="stock"><option value="">All stock</option><option value="available" {% if selected_stock == 'available' %}selected{% endif %}>Available</option><option value="low" {% if selected_stock == 'low' %}selected{% endif %}>Low stock (1–5)</option><option value="unavailable" {% if selected_stock == 'unavailable' %}selected{% endif %}>Unavailable</option></select></label>
+        <button class="btn btn-main" type="submit">Filter</button><a href="{% url 'manage_products' %}" class="btn btn-outline-secondary">Reset</a>
+    </form>
+    <div class="ssm-inventory-count">{{ page.paginator.count }} matching products</div>
+    <div class="ssm-inventory-table" tabindex="0" role="region" aria-label="Product inventory">
+        <table class="table">
+            <thead><tr><th scope="col">Product / SKU</th><th scope="col">Category</th><th scope="col">Price (SEK)</th><th scope="col">Availability</th><th scope="col">Local stock</th>{% if can_view_supplier %}<th scope="col">Supplier (staging)</th>{% endif %}<th scope="col">Actions</th></tr></thead>
+            <tbody>{% for product in page %}
+            <tr>
+                <td><div class="ssm-inventory-product">{% if product.image %}<img src="{{ product.image.url }}" alt="" loading="lazy">{% endif %}<div><a href="{% url 'product_detail' product.pk %}"><strong>{{ product.name }}</strong></a><small>{{ product.sku|default:"No SKU" }}</small>{% if product.package_size %}<small>{{ product.package_size }}</small>{% endif %}{% if product.units_per_pack %}<small>{{ product.units_per_pack }} units per pack</small>{% endif %}</div></div></td>
+                <td>{% if product.category %}{{ product.category.friendly_name|default:product.category.name }}{% else %}—{% endif %}</td>
+                <td class="ssm-inventory-price">{{ product.price|floatformat:2 }}</td>
+                <td>{% if product.inventory == 0 or product.price <= 0 %}<span class="ssm-inventory-status ssm-unavailable">Unavailable</span>{% elif product.inventory <= 5 %}<span class="ssm-inventory-status ssm-low">Low stock</span>{% else %}<span class="ssm-inventory-status ssm-available">In stock</span>{% endif %}</td>
+                <td>{% if perms.products.change_product %}
+                    <form class="ssm-inventory-stock" method="post" action="{% url 'update_stock' product.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="previous_inventory" value="{{ product.inventory }}">
+                        <input type="hidden" name="q" value="{{ query }}">
+                        <input type="hidden" name="category" value="{{ selected_category }}">
+                        <input type="hidden" name="stock" value="{{ selected_stock }}">
+                        <input type="hidden" name="page" value="{{ page.number }}">
+                        <input class="form-control" aria-label="Stock for {{ product.name }}" type="number" min="0" max="32767" step="1" name="inventory" value="{{ product.inventory }}" required>
+                        <button class="btn btn-outline-secondary" type="submit">Save</button>
+                    </form>
+                    {% else %}{{ product.inventory }}{% endif %}</td>
+                {% if can_view_supplier %}<td class="ssm-supplier-cell">{% for listing in product.supplier_listings.all %}
+                <a href="{% url 'admin:products_supplierlisting_change' listing.pk %}"><strong>{{ listing.supplier.name }}</strong> · {{ listing.supplier_sku }}</a>
+                <small>Stock: {{ listing.supplier_stock|default_if_none:"Unknown" }} · Cost: {{ listing.supplier_cost_sek|default_if_none:"Unknown" }} SEK</small>
+                <small>{% if listing.reviewed %}Reviewed{% else %}Unreviewed{% endif %} · Never counted as local stock</small>
+                {% empty %}—{% endfor %}</td>{% endif %}
+                <td><div class="ssm-inventory-actions">{% if perms.products.change_product %}<a class="btn btn-outline-secondary" href="{% url 'edit_product' product.pk %}">Edit</a>{% endif %}<a class="btn btn-outline-secondary" href="{% url 'product_detail' product.pk %}">View</a></div></td>
+            </tr>{% empty %}<tr><td colspan="{% if can_view_supplier %}7{% else %}6{% endif %}">No products match your filters.</td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    {% if page.has_other_pages %}<nav class="ssm-inventory-pagination" aria-label="Inventory pages">
+        {% if page.has_previous %}<a class="btn btn-outline-secondary" href="?{{ filters }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a class="btn btn-outline-secondary" href="?{{ filters }}&page={{ page.next_page_number }}">Next</a>{% endif %}
+    </nav>{% endif %}
+</main>
+{% endblock %}

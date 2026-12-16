@@ -1,7 +1,8 @@
 import uuid
 
 from django.db import models
-from django.db.models import Sum
+from django.db.models import Sum, Q
+from cart.contexts import delivery_for
 from django.conf import settings
 
 from django_countries.fields import CountryField
@@ -11,6 +12,25 @@ from profiles.models import UserProfile
 
 
 class Order(models.Model):
+    class PaymentStatus(models.TextChoices):
+        LEGACY = 'legacy', 'Historical — not verified by new flow'
+        PENDING = 'pending', 'Awaiting payment'
+        PAID = 'paid', 'Payment verified'
+        REVIEW = 'review', 'Manual review required'
+
+    payment_status = models.CharField(max_length=12, choices=PaymentStatus.choices,
+                                      default=PaymentStatus.LEGACY, db_index=True)
+    payment_currency = models.CharField(max_length=3, blank=True, default='')
+    payment_review_reason = models.CharField(max_length=180, blank=True, default='')
+    save_delivery_info = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['stripe_pid'],
+                                    condition=~Q(stripe_pid='') & ~Q(payment_status='legacy'),
+                                    name='checkout_unique_active_stripe_pid')
+        ]
+
     order_number = models.CharField(max_length=32, null=False, editable=False)
     user_profile = models.ForeignKey(UserProfile, on_delete=models.SET_NULL,
                                      null=True, blank=True,
@@ -47,10 +67,9 @@ class Order(models.Model):
         """
         self.order_total = self.lineitems.aggregate(Sum(
                                  'lineitem_total'))['lineitem_total__sum'] or 0
-        if self.order_total < settings.FREE_DELIVERY_THRESHOLD:
-            self.delivery_cost = self.order_total * settings.STANDARD_DELIVERY_PERCENTAGE / 100
-        else:
-            self.delivery_cost = 0
+        if self.payment_status != self.PaymentStatus.LEGACY:
+            return  # preserve the verified checkout price snapshot
+        self.delivery_cost = delivery_for(self.order_total)
         self.grand_total = self.order_total + self.delivery_cost
         self.save()
 
@@ -72,7 +91,7 @@ class OrderLineItem(models.Model):
                               on_delete=models.CASCADE,
                               related_name='lineitems')
     product = models.ForeignKey(Product, null=False, blank=False,
-                                on_delete=models.CASCADE)
+                                on_delete=models.PROTECT)
     quantity = models.IntegerField(null=False, blank=False, default=0)
     lineitem_total = models.DecimalField(max_digits=6,
                                          decimal_places=2, null=False,

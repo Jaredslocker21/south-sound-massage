@@ -1,179 +1,166 @@
-from django.shortcuts import (
-    render, redirect, reverse,
-    get_object_or_404, HttpResponse
-    )
-from django.views.decorators.http import require_POST
-from django.contrib import messages
+import json
+import logging
+import stripe
 from django.conf import settings
-
+from django.contrib import messages
+from django.db import IntegrityError, transaction
+from django.http import Http404, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.crypto import constant_time_compare
+from django.views.decorators.http import require_POST, require_http_methods
 from .forms import OrderForm
 from .models import Order, OrderLineItem
-
-from products.models import Product
+from .payment_service import CheckoutError, cart_snapshot, finalize_payment, intent_matches, minor_units
 from profiles.models import UserProfile
-from profiles.forms import UserProfileForm
-from cart.contexts import cart_contents
 
-import stripe
-import json
+logger = logging.getLogger(__name__)
+
+
+def _profile(request):
+    return UserProfile.objects.filter(user=request.user).first() if request.user.is_authenticated else None
+
+
+def _session_intent(request):
+    secret = request.POST.get('client_secret', '')
+    current = request.session.get('checkout_client_secret', '')
+    if not secret or not current or not constant_time_compare(secret, current):
+        raise CheckoutError('This checkout session is no longer valid. Reopen checkout.')
+    return secret.split('_secret', 1)[0]
+
+
+def _stripe_intent(pid):
+    stripe.api_key = settings.STRIPE_SECRET_KEY
+    return stripe.PaymentIntent.retrieve(pid)
+
+
+def _can_view(request, order):
+    if order.user_profile_id:
+        return request.user.is_authenticated and order.user_profile.user_id == request.user.pk
+    return order.order_number in request.session.get('checkout_orders', [])
 
 
 @require_POST
 def cache_checkout_data(request):
+    form = OrderForm(request.POST)
+    if not form.is_valid():
+        return JsonResponse({'error': 'Please check the delivery and contact details.'}, status=400)
     try:
-        pid = request.POST.get('client_secret').split('_secret')[0]
-        stripe.api_key = settings.STRIPE_SECRET_KEY
-        stripe.PaymentIntent.modify(pid, metadata={
-            'cart': json.dumps(request.session.get('cart', {})),
-            'save_info': request.POST.get('save_info'),
-            'username': request.user,
-        })
-        return HttpResponse(status=200)
-    except Exception as e:
-        messages.error(request, 'Sorry, your payment cannot be \
-            processed right now. Please try again later.')
-        return HttpResponse(content=e, status=400)
+        pid = _session_intent(request)
+        cart = request.session.get('cart', {})
+        if request.session.get('checkout_cart') != cart:
+            raise CheckoutError('Your cart changed. Reopen checkout to confirm the new items.')
+        items, total, delivery, grand = cart_snapshot(cart)
+        currency = settings.STRIPE_CURRENCY.lower()
+        intent = _stripe_intent(pid)
+        if not intent_matches(intent, grand, currency) or intent.status not in (
+            'requires_payment_method', 'requires_confirmation', 'requires_action'
+        ):
+            raise CheckoutError('Your checkout amount or payment status has changed. Reopen checkout.')
+        profile = _profile(request)
+        with transaction.atomic():
+            # Never operate on a historical Stripe order using the new flow.
+            if Order.objects.filter(stripe_pid=pid, payment_status=Order.PaymentStatus.LEGACY).exists():
+                raise CheckoutError('Reopen checkout to create a new payment.')
+            order = Order.objects.select_for_update().filter(stripe_pid=pid).first()
+            original_cart = json.dumps(cart, sort_keys=True)
+            if order:
+                if not _can_view(request, order) or order.payment_status != Order.PaymentStatus.PENDING or order.original_cart != original_cart or order.grand_total != grand:
+                    raise CheckoutError('Order has changed. Reopen checkout.')
+                for name in form.Meta.fields:
+                    setattr(order, name, form.cleaned_data[name])
+                order.save_delivery_info = bool(profile and request.POST.get('save_info') == 'true')
+                order.save()
+            else:
+                order = form.save(commit=False)
+                order.stripe_pid = pid
+                order.user_profile = profile
+                order.original_cart = original_cart
+                order.payment_status = Order.PaymentStatus.PENDING
+                order.payment_currency = currency
+                order.save_delivery_info = bool(profile and request.POST.get('save_info') == 'true')
+                order.order_total, order.delivery_cost, order.grand_total = total, delivery, grand
+                order.save()
+                # Snapshot line totals without triggering legacy total recalculation.
+                OrderLineItem.objects.bulk_create([
+                    OrderLineItem(order=order, product=product, quantity=qty, lineitem_total=line_total)
+                    for product, qty, line_total in items
+                ])
+        allowed = request.session.get('checkout_orders', [])
+        request.session['checkout_orders'] = list(dict.fromkeys([*allowed, order.order_number]))[-20:]
+        return JsonResponse({'order_number': order.order_number})
+    except CheckoutError as exc:
+        return JsonResponse({'error': str(exc)}, status=409)
+    except IntegrityError:
+        return JsonResponse({'error': 'Checkout is already being prepared. Please retry.'}, status=409)
+    except Exception:
+        logger.exception('Failed to prepare payment')
+        return JsonResponse({'error': 'Payment is temporarily unavailable. Please try again.'}, status=503)
 
 
+@require_http_methods(['GET', 'POST'])
 def checkout(request):
-    stripe_public_key = settings.STRIPE_PUBLIC_KEY
-    stripe_secret_key = settings.STRIPE_SECRET_KEY
-
     if request.method == 'POST':
-        cart = request.session.get('cart', {})
-
-        form_data = {
-            'full_name': request.POST['full_name'],
-            'email': request.POST['email'],
-            'phone_number': request.POST['phone_number'],
-            'country': request.POST['country'],
-            'postcode': request.POST['postcode'],
-            'town_or_city': request.POST['town_or_city'],
-            'street_address1': request.POST['street_address1'],
-            'street_address2': request.POST['street_address2'],
-        }
-
-        order_form = OrderForm(form_data)
-        if order_form.is_valid():
-            order = order_form.save(commit=False)
-            pid = request.POST.get('client_secret').split('_secret')[0]
-            order.stripe_pid = pid
-            order.original_cart = json.dumps(cart)
-            order.save()
-            for item_id, item_data in cart.items():
+        try:
+            pid = _session_intent(request)
+            order = get_object_or_404(Order, stripe_pid=pid, payment_status__in=[
+                Order.PaymentStatus.PENDING, Order.PaymentStatus.PAID, Order.PaymentStatus.REVIEW])
+            if not _can_view(request, order):
+                raise Http404
+            if order.payment_status == Order.PaymentStatus.PENDING:
                 try:
-                    product = Product.objects.get(id=item_id)
-                    product.inventory = product.inventory - item_data
-                    if isinstance(item_data, int):
-                        order_line_item = OrderLineItem(
-                            order=order,
-                            product=product,
-                            quantity=item_data,
-                        )
-                        order_line_item.save()
-                        product.save()
-                except Product.DoesNotExist:
-                    messages.error(request, (
-                        "One of the products in your \
-                        cart wasn't found in our database. "
-                        "Please call us for assistance!")
-                    )
-                    order.delete()
-                    return redirect(reverse('view_cart'))
-
-            # Save the info to the user's profile if all is well
-            request.session['save_info'] = 'save-info' in request.POST
-            return redirect(reverse('checkout_success',
-                            args=[order.order_number]))
-        else:
-            messages.error(request, 'There was an error with your form. \
-                Please double check your information.')
-    else:
-        cart = request.session.get('cart', {})
-        if not cart:
-            messages.error(request, "There's nothing \
-            in your cart at the moment")
-            return redirect(reverse('products'))
-
-        current_cart = cart_contents(request)
-        total = current_cart['grand_total']
-        stripe_total = round(total * 100)
-        stripe.api_key = stripe_secret_key
-        intent = stripe.PaymentIntent.create(
-            amount=stripe_total,
-            currency=settings.STRIPE_CURRENCY,
-        )
-
-        # prefill the form with any info the user maintains in their profile
-        if request.user.is_authenticated:
-            try:
-                profile = UserProfile.objects.get(user=request.user)
-                order_form = OrderForm(initial={
-                    'full_name': profile.user.get_full_name(),
-                    'email': profile.user.email,
-                    'phone_number': profile.default_phone_number,
-                    'country': profile.default_country,
-                    'postcode': profile.default_postcode,
-                    'town_or_city': profile.default_town_or_city,
-                    'street_address1': profile.default_street_address1,
-                    'street_address2': profile.default_street_address2,
-                })
-            except UserProfile.DoesNotExist:
-                order_form = OrderForm()
-        else:
-            order_form = OrderForm()
-
-    if not stripe_public_key:
-        messages.warning(request, 'Stripe public key is missing. \
-            Did you forget to set it in your environment?')
-
-    template = 'checkout/checkout.html'
-    context = {
-        'order_form': order_form,
-        'stripe_public_key': stripe_public_key,
-        'client_secret': intent.client_secret,
-    }
-
-    return render(request, template, context)
+                    finalize_payment(_stripe_intent(pid))
+                except Exception:
+                    logger.exception('Payment verification deferred to webhook for order %s', order.order_number)
+            return redirect('checkout_success', order_number=order.order_number)
+        except CheckoutError as exc:
+            messages.error(request, str(exc))
+            return redirect('view_cart')
+    try:
+        _, _, _, grand = cart_snapshot(request.session.get('cart', {}))
+    except CheckoutError as exc:
+        messages.error(request, str(exc))
+        return redirect('view_cart')
+    profile = _profile(request)
+    initial = {}
+    if profile:
+        initial = {'full_name': request.user.get_full_name(), 'email': request.user.email,
+                   'phone_number': profile.default_phone_number, 'country': profile.default_country,
+                   'postcode': profile.default_postcode, 'town_or_city': profile.default_town_or_city,
+                   'street_address1': profile.default_street_address1,
+                   'street_address2': profile.default_street_address2}
+    secret = ''
+    request.session.pop('checkout_client_secret', None)
+    request.session.pop('checkout_cart', None)
+    # Local/offline previews do not create payment intents without credentials.
+    if settings.STRIPE_PUBLIC_KEY and settings.STRIPE_SECRET_KEY and settings.STRIPE_WH_SECRET:
+        try:
+            stripe.api_key = settings.STRIPE_SECRET_KEY
+            intent = stripe.PaymentIntent.create(
+                amount=minor_units(grand), currency=settings.STRIPE_CURRENCY,
+                payment_method_types=['card'])
+            secret = intent.client_secret
+            request.session['checkout_client_secret'] = secret
+            request.session['checkout_cart'] = request.session.get('cart', {})
+        except Exception:
+            logger.exception('Unable to initiate checkout')
+    return render(request, 'checkout/checkout.html', {
+        'order_form': OrderForm(initial=initial), 'stripe_public_key': settings.STRIPE_PUBLIC_KEY,
+        'client_secret': secret,
+    })
 
 
 def checkout_success(request, order_number):
-    """
-    Handle successful checkouts
-    """
-    save_info = request.session.get('save_info')
     order = get_object_or_404(Order, order_number=order_number)
-
-    if request.user.is_authenticated:
-        profile = UserProfile.objects.get(user=request.user)
-        # Attach the user's profile to the order
-        order.user_profile = profile
-        order.save()
-
-        # Save the user's info
-        if save_info:
-            profile_data = {
-                'default_phone_number': order.phone_number,
-                'default_country': order.country,
-                'default_postcode': order.postcode,
-                'default_town_or_city': order.town_or_city,
-                'default_street_address1': order.street_address1,
-                'default_street_address2': order.street_address2,
-            }
-            user_profile_form = UserProfileForm(profile_data, instance=profile)
-            if user_profile_form.is_valid():
-                user_profile_form.save()
-
-    messages.success(request, f'Order successfully processed! \
-        Your order number is {order_number}. A confirmation \
-        email will be sent to {order.email}.')
-
-    if 'cart' in request.session:
-        del request.session['cart']
-
-    template = 'checkout/checkout_success.html'
-    context = {
-        'order': order,
-    }
-
-    return render(request, template, context)
+    if not _can_view(request, order):
+        raise Http404
+    current_secret = request.session.get('checkout_client_secret', '')
+    if order.payment_status == Order.PaymentStatus.PAID and current_secret.split('_secret', 1)[0] == order.stripe_pid:
+        try:
+            # Do not erase a different cart that was started in another tab.
+            if json.loads(order.original_cart) == request.session.get('cart'):
+                request.session.pop('cart', None)
+        except (ValueError, TypeError):
+            pass
+        request.session.pop('checkout_client_secret', None)
+        request.session.pop('checkout_cart', None)
+    return render(request, 'checkout/checkout_success.html', {'order': order})

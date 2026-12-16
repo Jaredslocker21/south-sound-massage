@@ -15,7 +15,7 @@
       <span class="ssm-eyebrow">South Sound · Lund, Sweden</span>
       <h1 id="ssm-hero-title">The art of<br><em>feeling well.</em></h1>
       <p class="ssm-promise">Good enough for your therapist, great for you!</p>
-      <p>High-end organic body care and professional massage supplies. For the treatment room & for your everyday rituals.</p>
+      <p>High-end organic body care and professional massage supplies. For the treatment room &amp; for your everyday rituals.</p>
       <div class="ssm-hero-actions">
         <a class="ssm-editorial-button" href="{% url 'products' %}">Explore the shop <span aria-hidden="true">↗</span></a>
         <a class="ssm-editorial-link" href="#ssm-essentials">Shop by category</a>
@@ -74,16 +74,14 @@
     <div class="ssm-pro-image"><img src="{% static 'design/study06/practice.webp' %}" alt="Professional oils, cleaning supplies, treatment paper and towels — concept image" loading="lazy"></div>
     <div class="ssm-pro-copy"><span class="ssm-eyebrow">For the hands that heal</span><h2 id="ssm-pro-title">The professional <em>practice.</em></h2><p>Professional massage oils, towels and linens, cleaners, treatment bench paper and everyday essentials for your practice.</p><a class="ssm-editorial-button" href="{% url 'products' %}?category=professional,massage,recovery">Explore therapist essentials ↗</a><a class="ssm-editorial-link" href="{% url 'contact' %}">Talk to South Sound</a></div>
   </section>
-  {% if offers and offers.slider_img1 or offers and offers.slider_img2 or offers and offers.slider_img3 %}
   <section class="ssm-section ssm-campaigns" aria-labelledby="ssm-campaign-title">
-    <div class="ssm-section-heading"><div><span class="ssm-eyebrow">From the shop</span><h2 id="ssm-campaign-title">Latest <em>highlights.</em></h2></div></div>
+    <div class="ssm-section-heading"><div><h2 id="ssm-campaign-title">Discover <em>the collection.</em></h2></div></div>
     <div class="ssm-campaign-grid">
-      {% if offers.slider_img1 %}<a href="{% url 'products' %}"><img src="{{ offers.slider_img1.url }}" alt="Shop highlight" loading="lazy"><span>{{ offers.caption1|default:'Explore products' }}</span></a>{% endif %}
-      {% if offers.slider_img2 %}<a href="{% url 'products' %}?category=deals"><img src="{{ offers.slider_img2.url }}" alt="Current deals" loading="lazy"><span>{{ offers.caption2|default:'Discover deals' }}</span></a>{% endif %}
-      {% if offers.slider_img3 %}<a href="{% url 'products' %}?category=clearance"><img src="{{ offers.slider_img3.url }}" alt="Clearance highlight" loading="lazy"><span>{{ offers.caption3|default:'Discover clearance' }}</span></a>{% endif %}
+      <a href="{% url 'products' %}?q=oil"><img src="{% static 'design/study06/oil.webp' %}" alt="Massage oil concept photography" loading="lazy"><span>Massage oils</span></a>
+      <a href="{% url 'products' %}?q=towel"><img src="{% static 'design/study06/towel.webp' %}" alt="Towels concept photography" loading="lazy"><span>Textiles and linens</span></a>
+      <a href="{% url 'products' %}?q=candle"><img src="{% static 'design/study06/candle.webp' %}" alt="Candle concept photography" loading="lazy"><span>Everyday rituals</span></a>
     </div>
   </section>
-  {% endif %}
   <section class="ssm-closing"><span class="ssm-eyebrow">South Sound Massage Supply</span><h2>A moment for you.<br><em>A lifetime of care.</em></h2><a class="ssm-editorial-button" href="{% url 'products' %}">Shop all products ↗</a><a class="ssm-editorial-link" href="{% url 'contact' %}">Customer care</a></section>
 </main>
 {% include 'includes/footer.html' %}

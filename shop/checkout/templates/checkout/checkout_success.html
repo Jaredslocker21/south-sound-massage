@@ -13,9 +13,17 @@
         <div class="row">
             <div class="col">
                 <hr>
-                <h2 class="logo-font mb-4">Thank You</h2>
+                <h2 class="logo-font mb-4">{% if order.payment_status == 'paid' %}Thank you{% else %}Order details{% endif %}</h2>
                 <hr>
-                <p class="text-color">Your order information is below. A confirmation email will be sent to <strong>{{ order.email }}</strong>.</p>
+                {% if order.payment_status == 'paid' %}
+                <p class="text-color">Your payment has been verified. Your order details are below.</p>
+                {% elif order.payment_status == 'pending' %}
+                <p role="status" class="alert alert-info">Your payment is not yet verified. Refresh this page to check the status. Do not pay again if you have already been charged.</p>
+                {% elif order.payment_status == 'review' %}
+                <p role="status" class="alert alert-warning">Your order requires review. Please contact the shop with your order number before attempting another payment.</p>
+                {% else %}
+                <p class="text-color">Historical order record.</p>
+                {% endif %}
             </div>
         </div>
 
@@ -60,7 +68,7 @@
                             </p>
                         </div>
                         <div class="col-12 col-md-8 text-md-right">
-                            <p class="small mb-0">{{ item.quantity }} @ ${{ item.product.price }} each</p>
+                            <p class="small mb-0">{{ item.quantity }} · {{ item.lineitem_total|floatformat:2 }} SEK</p>
                         </div>
                     </div>
                     {% endfor %}
@@ -95,7 +103,7 @@
                             <p class="mb-0 text-color font-weight-bold">Address 2</p>
                         </div>
                         <div class="col-12 col-md-8 text-md-right">
-                            <p class="mb-0">{{ order.street_address1 }}</p>
+                            <p class="mb-0">{{ order.street_address2 }}</p>
                         </div>
                     </div>
                     {% endif %}

@@ -26,6 +26,7 @@
             <div class="product-details-container mb-5 mt-md-5">
                 <h1 class="ssm-product-title">{{ product.name }}</h1>
                 <p class="lead mb-0 text-left font-weight-bold">{{ product.price|floatformat:2 }} SEK</p>
+                {% if product.package_size %}<p class="small text-muted mb-1">Sales unit: {{ product.package_size }}{% if product.units_per_pack %} · {{ product.units_per_pack }} units per pack{% endif %}</p>{% elif product.units_per_pack %}<p class="small text-muted mb-1">{{ product.units_per_pack }} units per pack</p>{% endif %}
                 {% if product.inventory == 0 %}
                 <p class="lead mb-0 text-left font-weight-bold text-danger">Out of Stock</p>
                 {% else %}
@@ -43,11 +44,14 @@
                 {% else %}
                 <small class="text-muted">No Rating</small>
                 {% endif %}
-                {% if request.user.is_superuser %}
-                <small class="ml-3">
-                    <a href="{% url 'edit_product' product.id %}">Edit</a> |
-                    <a class="text-danger" href="{% url 'delete_product' product.id %}">Delete</a>
-                </small>
+                {% if request.user.is_staff and perms.products.change_product %}
+                <a class="btn btn-outline-secondary btn-sm" href="{% url 'edit_product' product.id %}">Edit product</a>
+                {% endif %}
+                {% if request.user.is_staff and perms.products.delete_product %}
+                <form method="post" class="d-inline" action="{% url 'delete_product' product.id %}" onsubmit="return confirm('Delete this product?');">
+                    {% csrf_token %}
+                    <button class="btn btn-outline-danger btn-sm" type="submit">Delete product</button>
+                </form>
                 {% endif %}
                 <p class="mt-3">{{ product.description }}</p>
                 <!-- Quantity input -->
@@ -59,7 +63,7 @@
                             <div class="form-group w-50">
                                 <div class="input-group input-group-{{ product.id }}">
                                     <div class="input-group-prepend">
-                                        <button
+                                        <button type="button"
                                             class="decrement-qty btn btn-main rounded-0 decrement-qty_{{ product.id }}"
                                             data-item_id="{{ product.id }}">
                                             <span class="icon">
@@ -68,9 +72,9 @@
                                         </button>
                                     </div>
                                     <input class="form-control qty_input id_qty_{{ product.id }}" type="number"
-                                        name="quantity" value="1" min="1" max="99" data-item_id="{{ product.id }}">
+                                        name="quantity" value="1" min="1" max="{{ product.inventory|default:0 }}" data-item_id="{{ product.id }}">
                                     <div class="input-group-append">
-                                        <button
+                                        <button type="button"
                                             class="increment-qty btn btn-main rounded-0 increment-qty_{{ product.id }}"
                                             data-item_id="{{ product.id }}">
                                             <span class="icon">
@@ -89,7 +93,7 @@
                                 </span>
                                 <span class="text-uppercase">Keep Shopping</span>
                             </a>
-                            <input type="submit" class="btn btn-main rounded-0 text-uppercase mt-5" value="Add to Cart">
+                            <input type="submit" class="btn btn-main rounded-0 text-uppercase mt-5" value="Add to Cart" {% if not product.inventory %}disabled{% endif %}>
                         </div>
                         <input type="hidden" name="redirect_url" value="{{ request.path }}">
                     

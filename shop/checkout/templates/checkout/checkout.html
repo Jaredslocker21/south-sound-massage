@@ -41,11 +41,11 @@
                         </div>
                         <div class="col-7">
                             <p class="my-0"><strong>{{ item.product.name }}</strong></p>
-                            <p class="my-0 small">Size: {% if item.product.has_sizes %}{{ item.size|upper }}{% else %}N/A{% endif %}</p>
+                            
                             <p class="my-0 small text-muted">Qty: {{ item.quantity }}</p>
                         </div>
                         <div class="col-3 text-right">
-                            <p class="my-0 small text-muted">${{ item.product.price | calc_subtotal:item.quantity }}</p>
+                            <p class="my-0 small text-muted">{{ item.product.price | calc_subtotal:item.quantity }} SEK</p>
                         </div>
                     </div>
                 {% endfor %}
@@ -57,15 +57,15 @@
                         <p class="my-0">Grand Total:</p>
                     </div>
                     <div class="col-3">
-                        <p class="my-0">${{ total | floatformat:2 }}</p>
-                        <p class="my-0">${{ delivery | floatformat:2 }}</p>
-                        <p class="my-0"><strong>${{ grand_total | floatformat:2 }}</strong></p>
+                        <p class="my-0">{{ total | floatformat:2 }} SEK</p>
+                        <p class="my-0">{{ delivery | floatformat:2 }} SEK</p>
+                        <p class="my-0"><strong>{{ grand_total | floatformat:2 }} SEK</strong></p>
                     </div>
                 </div>
             </div>
             <div class="col-12 col-lg-6">
                 <p class="text-muted">Please fill out the form below to complete your order</p>
-                <form action="{% url 'checkout' %}" method="POST" id="payment-form">
+                <form action="{% url 'checkout' %}" method="POST" id="payment-form" data-cache-url="{% url 'cache_checkout_data' %}">
                     {% csrf_token %}
                     <fieldset class="rounded px-3 mb-5">
                         <legend class="fieldset-label small text-color px-2 w-auto">Details</legend>
@@ -96,6 +96,7 @@
                         <legend class="fieldset-label small text-color px-2 w-auto">Payment</legend>
                         <!-- A Stripe card element will go here -->
                         <div class="mb-3" id="card-element"></div>
+                        {% if not client_secret %}<p class="alert alert-warning">Online payment is currently unavailable. Please contact the shop for assistance.</p>{% endif %}
                         <!-- Used to display form errors -->
                         <div class="mb-3 text-danger" id="card-errors" role="alert"></div>
                         <!-- Pass the client secret to the view so we can get the payment intent id -->
@@ -109,7 +110,7 @@
 							</span>
 							<span class="font-weight-bold">Adjust Cart</span>
 						</a>
-						<button id="submit-button" class="btn btn-main rounded-0">
+						<button id="submit-button" {% if not client_secret %}disabled{% endif %} class="btn btn-main rounded-0">
 							<span class="font-weight-bold">Complete Order</span>
 							<span class="icon">
 								<i class="fas fa-lock"></i>
@@ -119,7 +120,7 @@
 							<span class="icon">
 								<i class="fas fa-exclamation-circle"></i>
 							</span>
-							<span>Your card will be charged <strong>${{ grand_total|floatformat:2 }}</strong></span>
+							<span>Your card will be charged <strong>{{ grand_total|floatformat:2 }} SEK</strong></span>
 						</p>
 					</div>
                 </form>
@@ -139,7 +140,9 @@
 
 {% block postloadjs %}
     {{ block.super }}
+    {% if client_secret %}
     {{ stripe_public_key|json_script:"id_stripe_public_key" }}
     {{ client_secret|json_script:"id_client_secret" }}
     <script src="{% static 'checkout/js/stripe_elements.js' %}"></script>
+    {% endif %}
 {% endblock %}

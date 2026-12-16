@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | South Sound Administration{% endblock %}
+{% block branding %}
+<div id="site-name" class="ssm-admin-brand">
+  <a href="{% url 'admin:index' %}"><span class="ssm-admin-wordmark">SOUTH SOUND</span><span class="ssm-admin-brand-caption">MASSAGE &amp; SUPPLY · ADMINISTRATION</span></a>
+</div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/south-sound-admin.css' %}">{% endblock %}
+{% block nav-global %}{% endblock %}

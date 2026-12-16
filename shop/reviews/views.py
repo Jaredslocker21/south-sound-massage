@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 from products.models import Product
 from .models import Reviews
 from .forms import ReviewForm
@@ -17,7 +18,6 @@ def add_review(request, product_id):
 
     if request.method == 'POST':
         product = get_object_or_404(Product, pk=product_id)
-        print(product)
         form = ReviewForm(request.POST, request.FILES)
         if form.is_valid():
             form.save(commit=False)
@@ -79,6 +79,7 @@ def edit_review(request, review_id):
 
 
 @login_required
+@require_POST
 def delete_review(request, review_id):
     """ Delete a blog from the store """
     if not request.user.is_superuser:

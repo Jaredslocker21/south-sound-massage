@@ -1,0 +1,47 @@
+.ssm-sales{grid-column:1/-1;min-width:0;margin:0 0 8px;display:grid;gap:14px;color:var(--body-fg)}
+.ssm-sales-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ssm-sales-heading h2{font:400 27px/1.1 Georgia,serif;margin:0 0 6px}
+.ssm-sales-heading p,.ssm-sales-panel p{margin:0;color:var(--body-quiet-color);font-size:12px}
+.ssm-sales-range{display:flex;gap:3px;border:1px solid var(--border-color);border-radius:8px;padding:3px;background:var(--ssm-panel,var(--body-bg))}
+.ssm-sales-range a{padding:7px 10px;border-radius:5px;font-weight:600;white-space:nowrap}
+.ssm-sales-range a[aria-current]{background:#1a237e;color:#fecb67}
+.ssm-sales-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ssm-sales-metrics article,.ssm-sales-chart-panel,.ssm-sales-panel{background:var(--ssm-panel,var(--body-bg));border:1px solid var(--hairline-color);border-radius:12px;padding:16px;box-shadow:var(--ssm-shadow,none);min-width:0}
+.ssm-sales-metrics article{display:flex;flex-direction:column;gap:9px}
+.ssm-sales-metrics span{font-size:12px;font-weight:600;color:var(--body-quiet-color)}
+.ssm-sales-metrics strong{font-size:clamp(16px,1.8vw,23px);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ssm-sales-metrics small{font-size:11px;color:var(--body-quiet-color)}
+.ssm-sales-chart-title{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.ssm-sales-chart-title h3,.ssm-sales-panel h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.ssm-sales-chart-title span,.ssm-sales-compare{font-size:12px;color:var(--body-quiet-color)}
+.ssm-sales-chart-scroll{overflow-x:auto;margin-top:18px}
+.ssm-sales-chart{display:grid;grid-template-columns:repeat(var(--bars),minmax(19px,1fr));gap:5px;min-width:calc(var(--bars)*22px)}
+.ssm-sales-column{display:flex;flex-direction:column;min-width:0}
+.ssm-sales-track{height:150px;display:flex;align-items:flex-end;background:repeating-linear-gradient(to top,var(--hairline-color) 0 1px,transparent 1px 25%);border-bottom:1px solid var(--border-color)}
+.ssm-sales-bar{width:100%;background:linear-gradient(to top,#333c91,#8a6bb2);border-radius:4px 4px 0 0;min-width:2px}
+.ssm-sales-tick{margin-top:5px;font-size:10px;color:var(--body-quiet-color);white-space:nowrap;min-height:16px}
+.ssm-sales-empty{padding:36px 12px;text-align:center;color:var(--body-quiet-color);border:1px dashed var(--border-color);border-radius:8px;margin:18px 0 10px}
+.ssm-sales-empty p{margin:8px 0 0}
+.ssm-sales-data{margin:14px 0;font-size:12px}
+.ssm-sales-data summary{cursor:pointer;color:var(--link-fg)}
+.ssm-sales-data table{width:100%;margin-top:10px}
+.ssm-sales-split{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--hairline-color);padding-top:12px;font-size:12px;color:var(--body-quiet-color)}
+.ssm-sales-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ssm-sales-table{overflow:auto;margin-top:10px}
+.ssm-sales-table table{width:100%;min-width:240px}
+.ssm-sales-table th,.ssm-sales-table td{font-size:12px;padding:9px 5px!important}
+.ssm-sales-table td small{display:block;color:var(--body-quiet-color);margin-top:4px}
+.ssm-sales-table td:last-child,.ssm-sales-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ssm-sales-status{display:flex;flex-wrap:wrap;gap:8px}
+.ssm-sales-status a{flex:1;min-width:125px;border:1px solid var(--hairline-color);border-radius:8px;padding:10px;background:var(--ssm-panel,var(--body-bg));font-size:12px}
+.ssm-sales-status a strong{display:block;font-size:18px;margin-bottom:4px}
+.ssm-sales-note{margin:0;font-size:11px;line-height:1.5;color:var(--body-quiet-color)}
+@media(max-width:1250px){.ssm-sales-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ssm-sales-grid{grid-template-columns:1fr}}
+@media(max-width:470px){.ssm-sales-metrics article{padding:12px}.ssm-sales-metrics strong{font-size:16px}.ssm-sales-range{width:100%;justify-content:space-between}.ssm-sales-chart-panel{padding:12px}}
+
+.ssm-sales-scale{font-size:11px;color:var(--body-quiet-color);margin:14px 0 -12px}
+.ssm-sales-volume-title{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:8px;flex-wrap:wrap}
+.ssm-sales-volume-title h3{margin:0;font-size:14px;font-weight:600}
+.ssm-sales-volume-title span{font-size:11px;color:var(--body-quiet-color)}
+.ssm-sales-volume .ssm-sales-track{height:74px}
+.ssm-sales-volume .ssm-sales-bar{background:linear-gradient(to top,#9b6b32,#d9ac67)}

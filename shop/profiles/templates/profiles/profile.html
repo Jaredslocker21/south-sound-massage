@@ -34,7 +34,7 @@
                             <tr>
                                 <th>Order Number</th>
                                 <th>Date</th>
-                                <th>Items</th>
+                                <th>Status</th>
                                 <th>Order Total</th>
                             </tr>
                         </thead>
@@ -48,7 +48,8 @@
                                         </a>
                                     </td>
                                     <td>{{ order.date }}</td>
-                                    <td>${{ order.grand_total }}</td>
+                                    <td>{{ order.get_payment_status_display }}</td>
+                                    <td>{{ order.grand_total }} SEK</td>
                                 </tr>
                             {% endfor %}
                         </tbody>
@@ -56,6 +57,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    {% include 'includes/footer.html' %}
 {% endblock %}
 
 {% block postloadjs %}

@@ -2,11 +2,12 @@
 {% load static %}
 {% block extra_title %} Admin Management - Add products {% endblock %}
 
+{% block body_class %}ssm-product-admin-page{% endblock %}
 {% block content %}
     <div class="overlay"></div>
     <div class="container">
         <div class="row">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-lg-10 mx-auto">
                 <hr>
                 <h2 class="logo-font mb-4">Product Management</h2>
                 <h5 class="text-muted">Add a Product</h5>
@@ -15,7 +16,7 @@
         </div>
 
         <div class="row">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-lg-10 mx-auto">
                 <form method="POST" action="{% url 'add_product' %}" class="form mb-2" enctype="multipart/form-data">
                     {% csrf_token %}
                     {% for field in form %}
@@ -26,7 +27,7 @@
                         {% endif %}
                     {% endfor %}
                     <div class="text-right">
-                        <a class="btn rounded-0" href="{% url 'products' %}">Cancel</a>
+                        <a class="btn rounded-0" href="{% url 'manage_products' %}">Back to products</a>
                         <button class="btn btn-main rounded-0" type="submit">Add Product</button>
                     </div>
                 </form>

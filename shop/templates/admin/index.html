@@ -1,0 +1,18 @@
+{% extends "admin/index.html" %}
+{% load static sales_dashboard %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/sales-dashboard.css' %}">{% endblock %}
+{% block content %}
+<div id="content-main">
+  <div class="ssm-admin-shortcuts">
+    {% url 'manage_products' as management_url %}
+    {% if management_url and perms.products.view_product or management_url and perms.products.change_product or management_url and perms.products.add_product %}
+      <a href="{{ management_url }}" class="ssm-admin-primary">Product management</a>
+    {% endif %}
+    {% if perms.products.view_supplierlisting or perms.products.change_supplierlisting %}<a href="{% url 'admin:products_supplierlisting_changelist' %}">Supplier catalogue</a>{% endif %}
+    {% if perms.checkout.view_order %}<a href="{% url 'admin:checkout_order_changelist' %}">Orders</a>{% endif %}
+    <a href="{% url 'home' %}">View shop</a>
+  </div>
+  {% sales_dashboard %}
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}

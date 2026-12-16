@@ -1,116 +1,57 @@
-/*
-    Core logic/payment flow for this comes from here:
-    https://stripe.com/docs/payments/accept-a-payment
-    CSS from here: 
-    https://stripe.com/docs/stripe-js
-*/
+(() => {
+    'use strict';
+    const form = document.getElementById('payment-form');
+    if (!form) return;
+    const secretNode = document.getElementById('id_client_secret');
+    const keyNode = document.getElementById('id_stripe_public_key');
+    if (!secretNode || !keyNode) return;
+    const clientSecret = JSON.parse(secretNode.textContent);
+    const stripe = Stripe(JSON.parse(keyNode.textContent));
+    const card = stripe.elements().create('card', {style: {base: {fontSize: '16px', color: '#171717'}}});
+    card.mount('#card-element');
+    const error = document.getElementById('card-errors');
+    const submit = document.getElementById('submit-button');
+    const loading = document.getElementById('loading-overlay');
+    let busy = false;
 
-var stripePublicKey = $('#id_stripe_public_key').text().slice(1, -1);
-var clientSecret = $('#id_client_secret').text().slice(1, -1);
-var stripe = Stripe(stripePublicKey);
-var elements = stripe.elements();
-var style = {
-    base: {
-        color: '#000',
-        fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
-        fontSmoothing: 'antialiased',
-        fontSize: '16px',
-        '::placeholder': {
-            color: '#aab7c4'
-        }
-    },
-    invalid: {
-        color: '#dc3545',
-        iconColor: '#dc3545'
+    function unlock(message) {
+        busy = false;
+        card.update({disabled: false});
+        submit.disabled = false;
+        if (loading) loading.style.display = 'none';
+        error.textContent = message || '';
     }
-};
-var card = elements.create('card', {style: style});
-card.mount('#card-element');
-
-// Handle realtime validation errors on the card element
-card.addEventListener('change', function (event) {
-    var errorDiv = document.getElementById('card-errors');
-    if (event.error) {
-        var html = `
-            <span class="icon" role="alert">
-                <i class="fas fa-times"></i>
-            </span>
-            <span>${event.error.message}</span>
-        `;
-        $(errorDiv).html(html);
-    } else {
-        errorDiv.textContent = '';
-    }
-});
-
-// Handle form submit
-var form = document.getElementById('payment-form');
-
-form.addEventListener('submit', function(ev) {
-    ev.preventDefault();
-    card.update({ 'disabled': true}); //disable multiple submissions
-    $('#submit-button').attr('disabled', true);
-    $('#payment-form').fadeToggle(100);
-    $('#loading-overlay').fadeToggle(100);
-
-    var saveInfo = Boolean($('#id-save-info').attr('checked'));
-    // From using {% csrf_token %} in the form
-    var csrfToken = $('input[name="csrfmiddlewaretoken"]').val();
-    var postData = {
-        'csrfmiddlewaretoken': csrfToken,
-        'client_secret': clientSecret,
-        'save_info': saveInfo,
-    };
-    var url = '/checkout/cache_checkout_data/';
-
-    $.post(url, postData).done(function () {
-        stripe.confirmCardPayment(clientSecret, {
-            payment_method: {
-                card: card,
-                billing_details: {
-                    name: $.trim(form.full_name.value),
-                    phone: $.trim(form.phone_number.value),
-                    email: $.trim(form.email.value),
-                    address:{
-                        line1: $.trim(form.street_address1.value),
-                        line2: $.trim(form.street_address2.value),
-                        city: $.trim(form.town_or_city.value),
-                        country: $.trim(form.country.value),
-                    }
-                }
-            },
-            shipping: {
-                name: $.trim(form.full_name.value),
-                phone: $.trim(form.phone_number.value),
-                address: {
-                    line1: $.trim(form.street_address1.value),
-                    line2: $.trim(form.street_address2.value),
-                    city: $.trim(form.town_or_city.value),
-                    country: $.trim(form.country.value),
-                    postal_code: $.trim(form.postcode.value),
-                }
-            },
-        }).then(function(result) {
-            if (result.error) {
-                var errorDiv = document.getElementById('card-errors');
-                var html = `
-                    <span class="icon" role="alert">
-                    <i class="fas fa-times"></i>
-                    </span>
-                    <span>${result.error.message}</span>`;
-                $(errorDiv).html(html);
-                $('#payment-form').fadeToggle(100);
-                $('#loading-overlay').fadeToggle(100);
-                card.update({ 'disabled': false});
-                $('#submit-button').attr('disabled', false);
+    card.on('change', event => { if (!busy) error.textContent = event.error ? event.error.message : ''; });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (busy || !form.reportValidity()) return;
+        busy = true;
+        submit.disabled = true;
+        card.update({disabled: true});
+        error.textContent = '';
+        if (loading) loading.style.display = 'flex';
+        const data = new FormData(form);
+        data.set('save_info', String(!!document.getElementById('id-save-info')?.checked));
+        try {
+            const response = await fetch(form.dataset.cacheUrl, {method: 'POST', body: data, credentials: 'same-origin'});
+            const prepared = await response.json();
+            if (!response.ok) return unlock(prepared.error || 'Unable to prepare your order.');
+            const value = name => String(data.get(name) || '').trim();
+            const address = {line1: value('street_address1'), line2: value('street_address2'),
+                city: value('town_or_city'), country: value('country'), postal_code: value('postcode')};
+            const result = await stripe.confirmCardPayment(clientSecret, {
+                payment_method: {card: card, billing_details: {name: value('full_name'),
+                    phone: value('phone_number'), email: value('email'), address: address}},
+                shipping: {name: value('full_name'), phone: value('phone_number'), address: address}
+            });
+            if (result.error) return unlock(result.error.message);
+            if (result.paymentIntent && ['succeeded', 'processing'].includes(result.paymentIntent.status)) {
+                HTMLFormElement.prototype.submit.call(form);
             } else {
-                if (result.paymentIntent.status === 'succeeded') {
-                    form.submit();
-                }
+                unlock('Payment is not complete. Please check the status before trying again.');
             }
-        });
-    }).fail(function () {
-        // just reload the page, the error will be in django messages
-        location.reload();
-    })
-});
+        } catch (exception) {
+            unlock('Unable to verify checkout. If your card was charged, contact the shop before retrying.');
+        }
+    });
+})();

@@ -1,7 +1,6 @@
-User-agent:*
-Disallow:/accounts/
-Disallow:/cart/
-Disallow:/admin/
-Disallow:/chechout/
-Disallow:/profile/
-Sitemap: https://organiccat.herokuapp.com/sitemap.xml
+User-agent: *
+Disallow: /shop/accounts/
+Disallow: /shop/cart/
+Disallow: /shop/admin/
+Disallow: /shop/checkout/
+Disallow: /shop/profile/
