@@ -1,0 +1,20 @@
+{% extends "community/base.html" %}
+{% block community_content %}
+<div class="community-page-heading"><a href="{% url 'community:feed' %}">&larr; All discussions</a></div>
+<div class="community-feed-layout">
+    <section class="community-feed">
+        {% include "community/components/post.html" with is_thread=True %}
+        {% if post.approved %}
+        <div class="community-card"><h2>Replies</h2>
+            {% for reply in replies %}
+                <article class="community-reply"><div class="community-author">{% include "community/components/avatar.html" with person=reply.author %}<div><strong>{{ reply.author.display_name }}</strong><p>{{ reply.created_at|date:"j M Y, H:i" }}{% if not reply.approved %} · Pending review{% endif %}</p></div></div><p class="community-copy">{{ reply.body }}</p>
+                {% if reply.author_id == member.pk %}<form method="post" action="{% url 'community:delete_reply' reply.pk %}">{% csrf_token %}<button type="submit" class="community-small-button community-delete">Delete reply</button></form>{% endif %}</article>
+            {% empty %}<p>No replies yet.</p>{% endfor %}
+            {% include "community/components/pagination.html" with page=replies %}
+            <form method="post" class="community-form">{% csrf_token %}{% include "community/components/form.html" %}<button type="submit" class="community-button">Submit reply</button></form>
+        </div>
+        {% endif %}
+    </section>
+    <aside class="community-card community-side"><h2>Thoughtful conversation</h2><p>Keep client information private and replies respectful. New replies are reviewed before other members see them.</p></aside>
+</div>
+{% endblock %}

@@ -8,11 +8,27 @@
         <a href="?sales_period=90" {% if days == 90 %}aria-current="page"{% endif %}>90 days</a>
       </nav>
     </div>
+    <div class="ssm-sales-status">
+      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=review"><strong>{{ status.review }}</strong> Payment reviews</a>
+      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=pending"><strong>{{ status.pending }}</strong> Awaiting payment</a>
+      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=legacy"><strong>{{ status.legacy }}</strong> Unverified historical orders</a>
+      <a href="{% url 'admin:checkout_order_changelist' %}">All orders / CSV export</a>
+    </div>
     <div class="ssm-sales-metrics">
       <article><span>Gross paid sales</span><strong>{{ gross|floatformat:2 }} SEK</strong><small>Before refunds and deductions</small></article>
       <article><span>Paid orders</span><strong>{{ orders }}</strong><small>Verified SEK payments</small></article>
       <article><span>Average order value</span><strong>{{ average|floatformat:2 }} SEK</strong><small>Including delivery</small></article>
-      <article><span>Units sold</span><strong>{{ units }}</strong><small>Saleable packages</small></article>
+      <article><span>Units sold</span><strong>{{ units }}</strong><small>Products and service purchases</small></article>
+      <article><span>Refunded</span><strong>{{ refunds|floatformat:2 }} SEK</strong><small>Successful refunds on orders in this period</small></article>
+      <article><span>Net collected</span><strong>{{ net_collected|floatformat:2 }} SEK</strong><small>Gross less refunds; before fees and tax</small></article>
+    </div>
+    <div class="ssm-sales-grid">
+      <div class="ssm-sales-panel"><h3>Best sellers</h3><p>Ranked by packages sold in this period.</p><div class="ssm-sales-table"><table><thead><tr><th>Product / SKU</th><th>Units</th><th>Sales (SEK)</th></tr></thead><tbody>
+      {% for item in best %}<tr><td>{{ item.product__name }}<small>{{ item.product__sku|default:"No SKU" }}</small></td><td>{{ item.units }}</td><td>{{ item.total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3">No sales recorded.</td></tr>{% endfor %}
+      </tbody></table></div></div>
+      <div class="ssm-sales-panel"><h3>Recent paid orders</h3><p>Verified orders in this period.</p><div class="ssm-sales-table"><table><thead><tr><th>Order</th><th>Date</th><th>Total (SEK)</th></tr></thead><tbody>
+      {% for order in recent %}<tr><td><a href="{% url 'admin:checkout_order_change' order.pk %}" title="{{ order.order_number }}">{{ order.order_number|truncatechars:12 }}</a></td><td>{{ order.date|date:"j M" }}</td><td>{{ order.grand_total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3">No paid orders.</td></tr>{% endfor %}
+      </tbody></table></div></div>
     </div>
     <div class="ssm-sales-chart-panel">
         <div class="ssm-sales-chart-title"><div><h3>Gross paid sales over time</h3><span>{% if step == 7 %}Seven-day periods{% else %}Daily totals{% endif %}</span></div>
@@ -37,20 +53,6 @@
         </tbody></table></details>
         <div class="ssm-sales-split"><span>Product sales: <strong>{{ goods|floatformat:2 }} SEK</strong></span><span>Delivery: <strong>{{ delivery|floatformat:2 }} SEK</strong></span></div>
     </div>
-    <div class="ssm-sales-grid">
-      <div class="ssm-sales-panel"><h3>Best sellers</h3><p>Ranked by packages sold in this period.</p><div class="ssm-sales-table"><table><thead><tr><th>Product / SKU</th><th>Units</th><th>Sales (SEK)</th></tr></thead><tbody>
-      {% for item in best %}<tr><td>{{ item.product__name }}<small>{{ item.product__sku|default:"No SKU" }}</small></td><td>{{ item.units }}</td><td>{{ item.total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3">No sales recorded.</td></tr>{% endfor %}
-      </tbody></table></div></div>
-      <div class="ssm-sales-panel"><h3>Recent paid orders</h3><p>Verified orders in this period.</p><div class="ssm-sales-table"><table><thead><tr><th>Order</th><th>Date</th><th>Total (SEK)</th></tr></thead><tbody>
-      {% for order in recent %}<tr><td><a href="{% url 'admin:checkout_order_change' order.pk %}" title="{{ order.order_number }}">{{ order.order_number|truncatechars:12 }}</a></td><td>{{ order.date|date:"j M" }}</td><td>{{ order.grand_total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="3">No paid orders.</td></tr>{% endfor %}
-      </tbody></table></div></div>
-    </div>
-    <div class="ssm-sales-status">
-      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=review"><strong>{{ status.review }}</strong> Payment reviews</a>
-      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=pending"><strong>{{ status.pending }}</strong> Awaiting payment</a>
-      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=legacy"><strong>{{ status.legacy }}</strong> Unverified historical orders</a>
-      <a href="{% url 'admin:checkout_order_changelist' %}">All orders / CSV export</a>
-    </div>
-    <p class="ssm-sales-note">Reporting uses the order creation date in the shop's local timezone and confirmed SEK order totals. Historical orders and payments awaiting review are excluded. Refunds, fees, VAT breakdown and profit are not tracked by this report; it is not accounting revenue or net income.</p>
+    <p class="ssm-sales-note">Reporting uses the order creation date in the shop's local timezone and confirmed SEK order totals. Historical orders and payments awaiting review are excluded. Test payments are not distinguished from live payments in the stored orders; keep test data in development. Successful recorded refunds are included in refunded and net collected totals. Fees, VAT breakdown and profit are not tracked; it is not accounting revenue or net income.</p>
 </section>
 {% endif %}

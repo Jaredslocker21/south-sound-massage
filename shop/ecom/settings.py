@@ -75,6 +75,8 @@ INSTALLED_APPS = [
     'reviews',
     'contact',
     'offers',
+    'community',
+    'marketing',
 
     # Third-party applications
     'crispy_forms',

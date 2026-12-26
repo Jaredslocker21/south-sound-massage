@@ -13,6 +13,9 @@ class ProductForm(forms.ModelForm):
                              required=False,
                              widget=CustomClearableFileInput)
 
+    def clean_fulfillment_type(self):
+        return self.cleaned_data.get('fulfillment_type') or self.instance.fulfillment_type
+
     def clean_price(self):
         price = self.cleaned_data['price']
         if price <= 0:
@@ -21,6 +24,7 @@ class ProductForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['fulfillment_type'].required = False
         categories = Category.objects.all()
         friendly_names = [(c.id, c.get_friendly_name()) for c in categories]
 

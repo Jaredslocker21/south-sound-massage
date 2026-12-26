@@ -1,0 +1,25 @@
+{% extends "community/base.html" %}
+{% block community_content %}
+<div class="community-page-heading"><h1>Between therapists.</h1><p>Share knowledge, learn from each other and build a stronger professional community.</p></div>
+<form method="get" class="community-card community-topic-filter">
+    <label for="topic-filter">Discussion topic</label>
+    <select id="topic-filter" name="topic"><option value="">All discussions</option>{% for value,label in topics %}<option value="{{ value }}" {% if value == topic %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button class="community-button" type="submit">Filter</button>
+    <a href="{% url 'community:feed' %}">Clear</a>
+</form>
+<div class="community-feed-layout">
+    <section class="community-feed" aria-label="Discussion feed">
+        <div class="community-card community-composer">
+            <div class="community-author">{% include "community/components/avatar.html" with person=member %}<div><h2>Start a conversation</h2><p>Posting as {{ member.display_name }}</p></div></div>
+            <form method="post" class="community-form">{% csrf_token %}{% include "community/components/form.html" %}<button type="submit" class="community-button">Submit post</button></form>
+        </div>
+        {% for post in posts %}{% include "community/components/post.html" %}{% empty %}<div class="community-card community-empty"><h2>No discussions yet.</h2><p>Start a conversation with your peers above.</p></div>{% endfor %}
+        {% include "community/components/pagination.html" with page=posts %}
+    </section>
+    <aside class="community-side">
+        <div class="community-card"><div class="community-author">{% include "community/components/avatar.html" with person=member %}<div><strong>{{ member.display_name }}</strong><p>{{ member.get_specialty_display }}</p></div></div><a class="community-text-link" href="{% url 'community:profile' %}">Manage my profile</a></div>
+        <div class="community-card"><h2>Community guidelines</h2><ul><li>Respect your peers and their experience.</li><li>Share professional knowledge without identifying patients or clients.</li><li>Posts and replies are reviewed before appearing to other members.</li></ul></div>
+        <div class="community-card"><h2>Find local therapists</h2><p>Explore the professional directory by location and specialty.</p><a href="{% url 'community:directory' %}">Explore directory &rarr;</a></div>
+    </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+/* Marketing workspace only: inherits the shared administration colour tokens. */
+.ssm-marketing-heading { margin: 0 0 18px; }
+#content .ssm-marketing-heading h1 { margin-bottom: 8px; }
+.ssm-marketing-heading p { color: var(--body-quiet-color); margin: 0; font-size: 14px; line-height: 1.6; }
+
+.ssm-marketing-notice {
+    box-sizing: border-box;
+    padding: 14px 18px;
+    margin: 0 0 18px;
+    border: 1px solid var(--hairline-color);
+    border-left: 4px solid #d5ab64;
+    border-radius: 7px;
+    background: var(--ssm-panel);
+    color: var(--body-fg);
+}
+.ssm-marketing-notice strong { font-size: 13px; }
+.ssm-marketing-notice p { margin: 6px 0 0; color: var(--body-quiet-color); line-height: 1.55; }
+
+.ssm-banner-card { width: 100%; min-width: 180px; }
+.ssm-banner-preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--darkened-bg);
+    color: var(--body-quiet-color);
+    border: 1px solid var(--hairline-color);
+    border-radius: 8px;
+}
+.ssm-banner-preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.ssm-banner-preview [hidden] { display: none !important; }
+.ssm-banner-preview span { padding: 16px; text-align: center; font-size: 13px; }
+.ssm-banner-copy { display: grid; gap: 6px; padding: 11px 1px 3px; overflow-wrap: anywhere; }
+.ssm-banner-copy strong { font-size: 14px; line-height: 1.45; color: var(--body-fg); }
+.ssm-banner-status { font-size: 12px; color: var(--body-quiet-color); }
+body.model-offers.change-list #result_list { min-width: 710px; table-layout: auto; }
+body.model-offers.change-list #result_list .column-banner_1,
+body.model-offers.change-list #result_list .column-banner_2,
+body.model-offers.change-list #result_list .column-banner_3 { width: 29%; }
+body.model-offers.change-list #result_list .field-banner_1,
+body.model-offers.change-list #result_list .field-banner_2,
+body.model-offers.change-list #result_list .field-banner_3 { padding: 16px 10px; vertical-align: top; }
+body.model-offers.change-list #result_list .field-banner_set { min-width: 94px; vertical-align: top; overflow-wrap: anywhere; }
+body.model-offers.change-list #changelist .ssm-marketing-notice { margin: 0 14px 14px; }
+body.model-offers.change-list #changelist .ssm-marketing-empty {
+    padding: 28px clamp(16px,4vw,36px);
+    margin: 14px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px dashed var(--border-color);
+}
+#content #changelist .ssm-marketing-empty h2 { margin: 0; font-size: 20px; color: var(--body-fg); background: transparent; padding: 0; }
+.ssm-marketing-empty p { color: var(--body-quiet-color); margin: 10px auto 16px; max-width: 400px; line-height: 1.6; }
+
+.ssm-marketing-editor { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: start; }
+#content .ssm-marketing-editor fieldset.module { margin: 0; min-width: 0; padding: 0; overflow: hidden; }
+#content .ssm-marketing-editor fieldset.module h2 { margin: 0; padding: 14px; font-size: 1rem; }
+#content .ssm-marketing-editor .form-row { padding: 14px; }
+.ssm-marketing-editor .form-row .flex-container { display: block; min-width: 0; }
+.ssm-marketing-editor .form-row label { display: block; float: none; width: auto; margin: 0 0 8px; padding: 0; font-weight: 600; }
+.ssm-marketing-editor .readonly { margin: 0; padding: 0; }
+.ssm-marketing-editor .form-row .help { margin: 8px 0 0; padding: 0; color: var(--body-quiet-color); }
+.ssm-marketing-editor .form-row input[type=text] { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; padding: 10px; }
+.ssm-marketing-editor .form-row input[type=file] { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; padding: 5px 0; }
+.ssm-marketing-editor .file-upload { margin: 0; line-height: 1.8; overflow-wrap: anywhere; }
+.ssm-marketing-editor .file-upload a { overflow-wrap: anywhere; }
+.ssm-marketing-editor .file-upload .clearable-file-input label { display: inline; }
+.ssm-marketing-editor #id_slider_img1, .ssm-marketing-editor #id_slider_img2, .ssm-marketing-editor #id_slider_img3 { margin-top: 6px; }
+body.model-offers.change-form #content .submit-row { margin-top: 20px; }
+@media (max-width: 1100px) { .ssm-marketing-editor { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 760px) { .ssm-marketing-editor { grid-template-columns: 1fr; } }

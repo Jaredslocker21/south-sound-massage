@@ -1,0 +1,23 @@
+/* Search, filters and date hierarchy precede the result table in DOM order. */
+#content #changelist { display: block; min-height: 0; border: 0; background: transparent; box-shadow: none; }
+#content #changelist .changelist-form-container { box-sizing: border-box; width: 100%; overflow: hidden; }
+#content #toolbar { margin: 0; padding: 14px; border-top: 0; }
+#content #toolbar #searchbar { min-height: 32px; width: min(440px,65%); box-sizing: border-box; }
+#content #toolbar input[type=submit] { min-height: 32px; }
+#content #changelist-filter.ssm-top-filters {
+    position: static; width: auto; min-width: 0; max-width: none;
+    padding: 12px 14px; margin: 0; border: 0;
+    border-bottom: 1px solid var(--hairline-color); border-radius: 0;
+    background: var(--ssm-panel); float: none; display: block;
+}
+.ssm-filter-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+#content #changelist-filter-header { margin: 0; padding: 0; color: var(--body-fg); background: transparent; font-size: .875rem; }
+#changelist-filter #changelist-filter-extra-actions { display: flex; gap: 15px; flex-wrap: wrap; margin: 0; border: 0; }
+.ssm-filter-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,160px),1fr)); gap: 10px; }
+#changelist-filter .ssm-filter-options details { min-width: 0; border: 1px solid var(--border-color); border-radius: 6px; padding: 8px; background: var(--body-bg); }
+#changelist-filter .ssm-filter-options summary { margin: 0; padding: 4px; font-weight: 600; cursor: pointer; }
+#changelist-filter .ssm-filter-options ul { margin: 6px 0 0; padding: 4px; max-height: 136px; overflow-y: auto; border: 0; }
+#changelist-filter .ssm-filter-options li { padding: 5px 4px; margin: 0; border: 0; }
+#changelist-filter .ssm-filter-options li.selected { background: var(--selected-bg); border-radius: 4px; font-weight: 600; }
+#content #changelist-form .results { width: 100%; overflow-x: auto; }
+#content #changelist-form .actions { box-sizing: border-box; }

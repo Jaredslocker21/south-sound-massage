@@ -1,0 +1,44 @@
+/* Theme tokens: light, dark and automatic mode. */
+:root,html[data-theme="light"] {
+    --primary:#31385f; --secondary:#11163b; --accent:#fecb67; --primary-fg:#fff;
+    --body-bg:#faf7f2; --body-fg:#24253b; --body-quiet-color:#615b68; --body-medium-color:#3e3d50; --body-loud-color:#11163b;
+    --header-bg:#11163b; --header-color:#fff; --header-branding-color:#fff; --header-link-color:#f8e1ae;
+    --breadcrumbs-bg:#e9e3da; --breadcrumbs-fg:#514a59; --breadcrumbs-link-fg:#1a237e;
+    --link-fg:#252c78; --link-hover-color:#651d4d; --link-selected-fg:#651d4d;
+    --hairline-color:#e7e0d8; --border-color:#d6cec4;
+    --darkened-bg:#f0ebe4; --selected-bg:#f2eee8; --selected-row:#f9e8c1;
+    --button-fg:#fff; --button-bg:#31385f; --button-hover-bg:#651d4d; --default-button-bg:#1a237e; --default-button-hover-bg:#651d4d;
+    --object-tools-fg:#fff; --object-tools-bg:#31385f; --object-tools-hover-bg:#651d4d;
+    --close-button-bg:#5e596a; --close-button-hover-bg:#3e394b;
+    --error-fg:#a12335; --delete-button-bg:#a12335; --delete-button-hover-bg:#751326;
+    --message-success-bg:#e2eee7; --message-warning-bg:#fff0d4; --message-error-bg:#f8e0e0;
+    --ssm-panel:#fff; --ssm-shadow:0 6px 24px #11163b09;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --primary:#303657; --secondary:#111528; --accent:#fecb67;
+        --body-bg:#151827; --body-fg:#eeeaf0; --body-quiet-color:#c3b9c9; --body-medium-color:#ded6e0; --body-loud-color:#fff;
+        --header-bg:#111329; --header-color:#fff; --header-branding-color:#fff; --header-link-color:#f8e1ae;
+        --breadcrumbs-bg:#24283e; --breadcrumbs-fg:#d0c8d6; --breadcrumbs-link-fg:#f3d9a1;
+        --link-fg:#c4caff; --link-hover-color:#fecb67; --link-selected-fg:#fecb67;
+        --hairline-color:#37384c; --border-color:#44465e; --darkened-bg:#202438; --selected-bg:#292d44; --selected-row:#493b3f;
+        --button-bg:#424a87; --button-hover-bg:#71365f; --default-button-bg:#424a87; --default-button-hover-bg:#71365f;
+        --object-tools-bg:#424a87; --object-tools-hover-bg:#71365f;
+        --close-button-bg:#4c4d64; --close-button-hover-bg:#686985;
+        --error-fg:#ffacb5; --message-success-bg:#243f36; --message-warning-bg:#574728; --message-error-bg:#512b36;
+        --ssm-panel:#1d2032; --ssm-shadow:none; color-scheme:dark;
+    }
+}
+html[data-theme="dark"] {
+    --primary:#303657; --secondary:#111528; --accent:#fecb67;
+    --body-bg:#151827; --body-fg:#eeeaf0; --body-quiet-color:#c3b9c9; --body-medium-color:#ded6e0; --body-loud-color:#fff;
+    --header-bg:#111329; --header-color:#fff; --header-branding-color:#fff; --header-link-color:#f8e1ae;
+    --breadcrumbs-bg:#24283e; --breadcrumbs-fg:#d0c8d6; --breadcrumbs-link-fg:#f3d9a1;
+    --link-fg:#c4caff; --link-hover-color:#fecb67; --link-selected-fg:#fecb67;
+    --hairline-color:#37384c; --border-color:#44465e; --darkened-bg:#202438; --selected-bg:#292d44; --selected-row:#493b3f;
+    --button-bg:#424a87; --button-hover-bg:#71365f; --default-button-bg:#424a87; --default-button-hover-bg:#71365f;
+    --object-tools-bg:#424a87; --object-tools-hover-bg:#71365f;
+    --close-button-bg:#4c4d64; --close-button-hover-bg:#686985;
+    --error-fg:#ffacb5; --message-success-bg:#243f36; --message-warning-bg:#574728; --message-error-bg:#512b36;
+    --ssm-panel:#1d2032; --ssm-shadow:none; color-scheme:dark;
+}

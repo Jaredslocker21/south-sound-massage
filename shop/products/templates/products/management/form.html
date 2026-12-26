@@ -1,0 +1,27 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin/inventory.css' %}">{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Overview</a> &rsaquo; <a href="{% url 'manage_products' %}">Product Management</a> &rsaquo; {{ title }}</div>
+{% endblock %}
+{% block content %}
+<form method="post" class="ssm-product-form" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+        <div class="ssm-product-field">
+            {% if field.field.widget.input_type == 'checkbox' %}
+                {{ field }} {{ field.label_tag }}
+            {% else %}
+                {{ field.label_tag }} {{ field }}
+            {% endif %}
+            {{ field.errors }}
+            {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+        </div>
+    {% endfor %}
+    <div class="submit-row">
+        <a class="ssm-admin-action" href="{% url 'manage_products' %}">Back to products</a>
+        <input type="submit" class="default" value="Save product">
+    </div>
+</form>
+{% endblock %}

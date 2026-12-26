@@ -1,0 +1,39 @@
+{% extends "community/base.html" %}
+{% load static %}
+{% block community_content %}
+<section class="community-hero">
+    <div>
+        <h1>Care goes further<br>when we connect.</h1>
+        <p>Discover local therapists and connect with professionals who share your passion for wellbeing.</p>
+        <a class="community-button" href="{% url 'community:profile' %}">{% if member %}Manage my profile{% else %}Join the therapist community{% endif %}</a>
+    </div>
+    <img class="community-hero-image" src="{% static 'design/opulence/therapist.webp' %}" alt="A warmly lit massage treatment room with natural textures and plants">
+</section>
+<section class="community-card community-directory">
+    <h2>Find a therapist</h2>
+    <form method="get" class="community-filters">
+        <div><label for="directory-search">Name or city</label><input id="directory-search" name="q" value="{{ search }}" placeholder="Search therapists"></div>
+        <div><label for="directory-specialty">Specialty</label><select id="directory-specialty" name="specialty"><option value="">All specialties</option>{% for value, label in specialties %}<option value="{{ value }}" {% if specialty == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+        <div><label for="directory-country">Country</label><select id="directory-country" name="country"><option value="">All countries</option>{% for value, label in countries %}<option value="{{ value }}" {% if country == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+        <div><label for="directory-postal">Postal code</label><input id="directory-postal" name="postal" value="{{ postal }}" placeholder="e.g. 222"></div>
+        <button class="community-button" type="submit">Search</button>
+        <a href="{% url 'community:directory' %}">Clear</a>
+    </form>
+    <p class="community-muted">{{ profiles.paginator.count }} therapist{{ profiles.paginator.count|pluralize }} · Postal code searches match prefixes.</p>
+</section>
+<section class="community-profile-grid" aria-label="Therapists">
+    {% for person in profiles %}
+    <article class="community-card community-person">
+        {% include "community/components/avatar.html" %}
+        <h3><a href="{% url 'community:public_profile' person.pk %}">{{ person.display_name }}</a></h3>
+        <p class="community-topic">{{ person.get_specialty_display }}</p>
+        <p>{{ person.city }}, {{ person.country.name }}</p>
+        {% if person.qualifications %}<p>{{ person.qualifications }}</p>{% endif %}
+        <a class="community-text-link" href="{% url 'community:public_profile' person.pk %}">View profile &rarr;</a>
+    </article>
+    {% empty %}
+    <div class="community-card community-empty"><h3>No matching therapists yet.</h3><p>Try a different search, or join the directory with your own professional profile.</p><a href="{% url 'community:profile' %}">Create my profile</a></div>
+    {% endfor %}
+</section>
+{% include "community/components/pagination.html" with page=profiles %}
+{% endblock %}

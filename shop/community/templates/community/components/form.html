@@ -1,0 +1,7 @@
+{% if form.non_field_errors %}<div class="community-error">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}
+    <div class="community-field {% if field.field.widget.input_type == 'checkbox' %}community-check{% endif %}">
+        {% if field.field.widget.input_type == 'checkbox' %}{{ field }}{{ field.label_tag }}{% else %}{{ field.label_tag }}{{ field }}{% endif %}
+        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}
+    </div>
+{% endfor %}

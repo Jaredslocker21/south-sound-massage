@@ -23,10 +23,14 @@ class ContactFormAdmin(admin.ModelAdmin):
     )
 
     list_display = (
+        'contact_name',
         'contact_email',
+        'description',
         'date',
         'replied',
     )
+    search_fields = ('contact_name', 'contact_email', 'description')
+    list_filter = ('replied', 'date')
 
     ordering = ('-date',)
 

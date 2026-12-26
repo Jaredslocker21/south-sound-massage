@@ -31,17 +31,17 @@
                 {% for item in cart_items %}
                     <div class="row">
                         <div class="col-2 mb-1">
-                            <a href="{% url 'product_detail' item.product.id %}">
-                                {% if item.product.image %}
+                            {% if item.product.image %}
+                                <a href="{% url 'product_detail' item.product.id %}">
                                     <img class="w-100" src="{{ item.product.image.url }}" alt="{{ item.product.alt_tag }}">
-                                {% else %}
-                                    <img class="w-100" src="{{ MEDIA_URL }}noimage.png" alt="{{ item.product.alt_tag }}">
-                                {% endif %}
-                            </a>
+                                </a>
+                            {% else %}
+                                <img class="w-100" src="{% static 'design/product-placeholder.png' %}" alt="Image unavailable">
+                            {% endif %}
                         </div>
                         <div class="col-7">
-                            <p class="my-0"><strong>{{ item.product.name }}</strong></p>
-                            
+                            <p class="my-0"><strong><a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a></strong></p>
+
                             <p class="my-0 small text-muted">Qty: {{ item.quantity }}</p>
                         </div>
                         <div class="col-3 text-right">
@@ -53,19 +53,20 @@
                 <div class="row text-color text-right">
                     <div class="col-7 offset-2">
                         <p class="my-0">Order Total:</p>
-                        <p class="my-0">Delivery:</p>
+                        <p class="my-0">{% if requires_shipping %}Delivery:{% else %}Shipping:{% endif %}</p>
                         <p class="my-0">Grand Total:</p>
                     </div>
                     <div class="col-3">
                         <p class="my-0">{{ total | floatformat:2 }} SEK</p>
-                        <p class="my-0">{{ delivery | floatformat:2 }} SEK</p>
+                        <p class="my-0">{% if requires_shipping %}{{ delivery | floatformat:2 }} SEK{% else %}Not required{% endif %}</p>
                         <p class="my-0"><strong>{{ grand_total | floatformat:2 }} SEK</strong></p>
                     </div>
                 </div>
             </div>
             <div class="col-12 col-lg-6">
-                <p class="text-muted">Please fill out the form below to complete your order</p>
-                <form action="{% url 'checkout' %}" method="POST" id="payment-form" data-cache-url="{% url 'cache_checkout_data' %}">
+                {% if stripe_test_mode %}<p class="alert alert-info" role="status"><strong>Stripe sandbox</strong> · Test payments only. No real money is charged.</p>{% endif %}
+                <p class="text-muted">Complete your contact details and choose your payment method.</p>
+                <form action="{% url 'checkout' %}" method="POST" id="payment-form" data-cache-url="{% url 'cache_checkout_data' %}" data-shipping="{{ requires_shipping|yesno:'true,false' }}">
                     {% csrf_token %}
                     <fieldset class="rounded px-3 mb-5">
                         <legend class="fieldset-label small text-color px-2 w-auto">Details</legend>
@@ -73,29 +74,35 @@
                         {{ order_form.email | as_crispy_field }}
                     </fieldset>
                     <fieldset class="rounded px-3 mb-5">
-                        <legend class="fieldset-label small text-color px-2 w-auto">Delivery</legend>
+                        <legend class="fieldset-label small text-color px-2 w-auto">{% if requires_shipping %}Delivery{% else %}Contact &amp; billing country{% endif %}</legend>
                         {{ order_form.phone_number | as_crispy_field }}
+                        {% if requires_shipping %}
                         {{ order_form.street_address1 | as_crispy_field }}
                         {{ order_form.street_address2 | as_crispy_field }}
                         {{ order_form.town_or_city | as_crispy_field }}
                         {{ order_form.postcode | as_crispy_field }}
+                        {% endif %}
                         {{ order_form.country | as_crispy_field }}
+                        {% if requires_shipping %}
                         <div class="form-check form-check-inline float-right mr-0">
-							{% if user.is_authenticated %}
-								<label class="form-check-label" for="id-save-info">Save this delivery information to my profile</label>
+                            {% if user.is_authenticated %}
+                                <label class="form-check-label" for="id-save-info">Save this delivery information to my profile</label>
                                 <input class="form-check-input ml-2 mr-0" type="checkbox" id="id-save-info" name="save-info" checked>
-							{% else %}
-								<label class="form-check-label" for="id-save-info">
-                                    <a class="text-info" href="{% url 'account_signup' %}">Create an account</a> or 
+                            {% else %}
+                                <label class="form-check-label" for="id-save-info">
+                                    <a class="text-info" href="{% url 'account_signup' %}">Create an account</a> or
                                     <a class="text-info" href="{% url 'account_login' %}">login</a> to save this information
                                 </label>
-							{% endif %}
-						</div>
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <p class="small text-muted mb-0">No shipment is needed. After verified payment we will arrange your service separately.</p>
+                        {% endif %}
                     </fieldset>
                     <fieldset class="px-3">
                         <legend class="fieldset-label small text-color px-2 w-auto">Payment</legend>
-                        <!-- A Stripe card element will go here -->
-                        <div class="mb-3" id="card-element"></div>
+                        <!-- Stripe hosts the secure payment fields. -->
+                        <div class="mb-3" id="payment-element"></div>
                         {% if not client_secret %}<p class="alert alert-warning">Online payment is currently unavailable. Please contact the shop for assistance.</p>{% endif %}
                         <!-- Used to display form errors -->
                         <div class="mb-3 text-danger" id="card-errors" role="alert"></div>
@@ -103,26 +110,26 @@
                         <input type="hidden" value="{{ client_secret }}" name="client_secret">
                     </fieldset>
 
-                    <div class="submit-button text-right mt-5 mb-2">                    
-						<a href="{% url 'view_cart' %}" class="btn rounded-0">
-							<span class="icon">
-								<i class="fas fa-chevron-left"></i>
-							</span>
-							<span class="font-weight-bold">Adjust Cart</span>
-						</a>
-						<button id="submit-button" {% if not client_secret %}disabled{% endif %} class="btn btn-main rounded-0">
-							<span class="font-weight-bold">Complete Order</span>
-							<span class="icon">
-								<i class="fas fa-lock"></i>
-							</span>
-						</button>
-						<p class="small text-danger my-0">
-							<span class="icon">
-								<i class="fas fa-exclamation-circle"></i>
-							</span>
-							<span>Your card will be charged <strong>{{ grand_total|floatformat:2 }} SEK</strong></span>
-						</p>
-					</div>
+                    <div class="submit-button text-right mt-5 mb-2">
+                        <a href="{% url 'view_cart' %}" class="btn rounded-0">
+                            <span class="icon">
+                                <i class="fas fa-chevron-left"></i>
+                            </span>
+                            <span class="font-weight-bold">Adjust Cart</span>
+                        </a>
+                        <button id="submit-button" disabled type="submit" class="btn btn-main rounded-0">
+                            <span class="font-weight-bold">Pay securely</span>
+                            <span class="icon">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                        </button>
+                        <p class="small text-danger my-0">
+                            <span class="icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </span>
+                            <span>Order total: <strong>{{ grand_total|floatformat:2 }} SEK</strong></span>
+                        </p>
+                    </div>
                 </form>
             </div>
         </div>

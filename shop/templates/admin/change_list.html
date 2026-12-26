@@ -1,0 +1,15 @@
+{% extends "admin/change_list.html" %}
+{% load admin_navigation %}
+{# Retain Django search, native filter links, bulk actions, sorting and pagination. #}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Overview</a>
+    &rsaquo; <a href="{% url 'admin:app_list' app_label=cl.opts.app_label %}">{{ cl.opts.app_label|business_app }}</a>
+    &rsaquo; {{ cl.opts|business_model }}
+</div>
+{% endblock %}
+{% block search %}
+    {{ block.super }}
+    {% include "admin/components/filters.html" %}
+{% endblock %}
+{% block filters %}{% endblock %}

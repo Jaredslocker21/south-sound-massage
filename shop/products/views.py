@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, reverse, get_object_or_404
-from django.contrib import messages
+from django.contrib import admin, messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Count, Sum, Prefetch
 from django.core.paginator import Paginator
@@ -125,6 +125,8 @@ def manage_products(request):
     filters = request.GET.copy()
     filters.pop('page', None)
     return render(request, 'products/manage_products.html', {
+        **admin.site.each_context(request),
+        'title': 'Product Management',
         'counts': counts, 'page': page, 'query': query,
         'categories': Category.objects.order_by('friendly_name', 'name'),
         'selected_category': category, 'selected_stock': stock, 'can_view_supplier': can_view_supplier,
@@ -182,9 +184,7 @@ def add_product(request):
         form = ProductForm()
 
     template = 'products/add_product.html'
-    context = {
-        'form': form,
-    }
+    context = {**admin.site.each_context(request), 'title': 'Add product', 'form': form}
 
     return render(request, template, context)
 
@@ -212,6 +212,8 @@ def edit_product(request, product_id):
 
     template = 'products/edit_product.html'
     context = {
+        **admin.site.each_context(request),
+        'title': 'Edit product',
         'form': form,
         'product': product,
     }

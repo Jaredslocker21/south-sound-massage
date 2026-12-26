@@ -1,0 +1,752 @@
+/* South Sound Signature — Royal Pumpkin
+   Storefront visual layer, loaded after the shared controls.
+   The community's own content palette and the Django admin are independent.
+   No form behavior, product prices, stock values or checkout logic changed. */
+
+/* 1. Palette: strong accents against a genuinely white canvas. */
+body.ssm-shop {
+    --signature-white: #ffffff;
+    --signature-ink: #1c1730;
+    --signature-midnight: #24143f;
+    --signature-purple: #5724a5;
+    --signature-purple-dark: #401578;
+    --signature-lilac: #e2c6ff;
+    --signature-dark-muted: #e9e1f4;
+    --signature-crimson: #a71942;
+    --signature-pumpkin: #ed741c;
+    --signature-orange-ink: #a13c08;
+    --signature-gold: #ffbf52;
+    --signature-line: #e0dce8;
+    --signature-field: #9389a0;
+    --signature-muted: #615b6d;
+    --signature-hover: #f3effa;
+}
+
+body.ssm-shop:not(.ssm-community-page) {
+    --ssm-white: var(--signature-white);
+    --ssm-ivory: var(--signature-white);
+    --ssm-porcelain: var(--signature-white);
+    --ssm-champagne: #f4effa;
+    --ssm-peach: #f8f6fc;
+    --ssm-rose: #faeef3;
+    --ssm-ink: var(--signature-ink);
+    --ssm-text: var(--signature-ink);
+    --ssm-midnight: var(--signature-midnight);
+    --ssm-blue: var(--signature-purple);
+    --ssm-plum: var(--signature-purple);
+    --ssm-purple: var(--signature-purple);
+    --ssm-bordeaux: var(--signature-purple-dark);
+    --ssm-crimson: var(--signature-crimson);
+    --ssm-raspberry: var(--signature-crimson);
+    --ssm-orange: var(--signature-pumpkin);
+    --ssm-pumpkin: var(--signature-pumpkin);
+    --ssm-sunrise: var(--signature-gold);
+    --ssm-gold: var(--signature-gold);
+    --ssm-border: var(--signature-line);
+    --ssm-muted: var(--signature-muted);
+    --ssm-font-heading: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+    --ssm-font-primary: 'Manrope', Arial, Helvetica, sans-serif;
+    --ssm-control-primary: var(--signature-purple);
+    --ssm-control-hover: var(--signature-purple-dark);
+    --ssm-control-ink: var(--signature-ink);
+    --ssm-control-border: var(--signature-field);
+    --ssm-control-paper: var(--signature-white);
+    --ssm-control-radius: 6px;
+    --ssm-control-focus: var(--signature-purple);
+    --ssm-ui-ink: var(--signature-ink);
+    --ssm-ui-muted: var(--signature-muted);
+    --ssm-ui-border: var(--signature-field);
+    --ssm-ui-surface: var(--signature-white);
+    --ssm-ui-hover: var(--signature-hover);
+    --ssm-ui-accent: var(--signature-purple);
+    --ssm-ui-focus: var(--signature-purple);
+    background-color: var(--signature-white);
+    color: var(--signature-ink);
+}
+
+body.ssm-shop:not(.ssm-community-page) .overlay {
+    background: var(--signature-white);
+}
+
+body.ssm-shop:not(.ssm-community-page) :is(h1, h2, h3, h4) {
+    font-family: var(--ssm-font-heading);
+}
+
+/* 2. Shared storefront shell — same identity even when visiting community. */
+.ssm-shop > .shop-header {
+    --ssm-control-ink: var(--signature-ink);
+    --ssm-control-primary: var(--signature-purple);
+    --ssm-control-hover: var(--signature-purple-dark);
+    --ssm-control-focus: var(--signature-purple);
+    --ssm-ui-ink: var(--signature-ink);
+    --ssm-ui-accent: var(--signature-purple);
+    --ssm-ui-border: var(--signature-field);
+    --ssm-ui-hover: var(--signature-hover);
+    --ssm-font-primary: 'Manrope', Arial, Helvetica, sans-serif;
+    background: #fff;
+    box-shadow: 0 3px 15px #24143f0a;
+}
+
+.ssm-shop .shop-header :is(.ssm-account-nav, .ssm-account-nav #topnav, .shop-navigation) {
+    background: #fff;
+}
+
+.ssm-shop .shop-header .ssm-account-nav #topnav {
+    padding: 6px clamp(18px, 3.2vw, 52px);
+}
+
+.ssm-shop .shop-header .shop-navigation {
+    border-block: 1px solid var(--signature-line);
+}
+
+.ssm-shop .shop-header .shop-navigation .navbar {
+    padding: 0 clamp(12px, 3vw, 48px);
+}
+
+/* Wordmark: independent links, not nested. */
+.ssm-shop .ssm-wordmark {
+    color: var(--signature-ink);
+    align-items: flex-start;
+}
+
+.ssm-shop .ssm-wordmark a {
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.ssm-shop .ssm-wordmark .ssm-brand-name {
+    font: 500 clamp(27px, 2.35vw, 38px)/1.07 'Bodoni Moda', Georgia, serif;
+    letter-spacing: -.025em;
+    text-transform: none;
+    white-space: normal;
+    display: block;
+}
+
+.ssm-shop .ssm-wordmark .ssm-brand-subtitle {
+    display: flex;
+    align-items: center;
+    gap: .48em;
+    flex-wrap: wrap;
+    margin: 2px 0 0;
+    color: var(--signature-purple);
+    font: 700 10px/1.35 'Manrope', Arial, sans-serif;
+    letter-spacing: .16em;
+}
+
+.ssm-shop .ssm-wordmark .ssm-brand-subtitle a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+}
+
+.ssm-shop .ssm-wordmark .ssm-brand-amp {
+    color: var(--signature-orange-ink);
+    font-weight: 800;
+}
+
+.ssm-shop .ssm-wordmark a:hover,
+.ssm-shop .ssm-wordmark a:focus-visible {
+    color: var(--signature-crimson);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+    text-decoration-thickness: 1px;
+}
+
+.ssm-shop .shop-header .ssm-search-group {
+    border: 1px solid var(--signature-field);
+    background: #fff;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.ssm-shop .shop-header .ssm-search-group:focus-within {
+    box-shadow: 0 0 0 2px #5724a526;
+}
+
+.ssm-shop .shop-header .ssm-search-button {
+    background: var(--signature-purple);
+    color: #fff;
+    border-radius: 5px;
+}
+
+.ssm-shop .shop-header .ssm-search-button:hover:not(:disabled) {
+    background: var(--signature-purple-dark);
+    color: #fff;
+}
+
+/* Text-first navigation: a thin accent, not a bulky filled rectangle.
+   Current page, open submenu and keyboard focus remain distinguishable. */
+.ssm-shop .shop-header .navbar .ssm-collection-nav {
+    gap: clamp(5px, .75vw, 15px);
+}
+
+.ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link {
+    font: 600 13px/1.35 'Manrope', Arial, sans-serif;
+    letter-spacing: .025em;
+    padding: 8px 7px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 0;
+    color: var(--signature-ink);
+    background: transparent;
+    box-shadow: none;
+    transition: color .16s ease, box-shadow .16s ease;
+}
+
+.ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link.nav-for-her {
+    color: var(--signature-crimson) !important;
+}
+.ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link.nav-for-him {
+    color: var(--signature-purple-dark) !important;
+}
+
+.ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link:is(:hover, :focus-visible) {
+    color: var(--signature-purple) !important;
+    background: transparent;
+    box-shadow: inset 0 -2px 0 var(--signature-pumpkin);
+}
+
+.ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link:is([aria-current], .is-current, [aria-expanded="true"]) {
+    color: var(--signature-purple) !important;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: inset 0 -2px 0 var(--signature-purple);
+}
+
+.ssm-shop .shop-header .navbar .ssm-collection-nav .ssm-offers-link {
+    color: var(--signature-crimson) !important;
+}
+
+/* Use the same restrained treatment on account/cart and mobile actions. */
+.ssm-shop .shop-header .ssm-account-nav .ssm-nav-action,
+.ssm-shop .shop-header .navbar > ul > li > .nav-link {
+    color: var(--signature-ink) !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.ssm-shop .shop-header .ssm-account-nav .ssm-nav-action:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current], .is-current),
+.ssm-shop .shop-header .navbar > ul > li > .nav-link:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current], .is-current) {
+    color: var(--signature-purple) !important;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: inset 0 -2px 0 var(--signature-purple);
+}
+
+.ssm-shop .shop-header .dropdown-menu {
+    border: 1px solid var(--signature-line) !important;
+    border-top: 2px solid var(--signature-purple) !important;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 12px 30px #24143f17;
+}
+
+.ssm-shop .shop-header .dropdown-menu .dropdown-item:is(:hover, :focus-visible, [aria-current], .is-current) {
+    background: var(--signature-hover);
+    color: var(--signature-purple);
+}
+
+/* Thin, colourful announcement strip; the link remains a usable target. */
+.ssm-shop .shop-header #delivery-banner,
+.ssm-shop .shop-header #delivery-banner .bg-banner {
+    background: var(--signature-midnight) !important;
+    color: #fff;
+}
+.ssm-shop .shop-header #delivery-banner .bg-banner {
+    background: linear-gradient(105deg, #24143f 2%, #502086 50%, #812345 100%) !important;
+}
+.ssm-shop .shop-header #delivery-banner h6 {
+    color: #fff;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: .12em;
+    margin: 0 !important;
+    padding: 0;
+}
+.ssm-shop .shop-header #delivery-banner h6 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding-inline: 8px;
+}
+.ssm-shop .shop-header #delivery-banner a:focus-visible {
+    outline-color: #fff;
+    outline-offset: -2px;
+}
+
+.ssm-shop .shop-header :is(a, button, input):focus-visible {
+    outline: 2px solid var(--signature-purple);
+    outline-offset: 3px;
+}
+
+.ssm-shop .shop-header .ssm-mobile-wordmark { display: none; }
+
+@media (max-width: 991px) {
+    .ssm-shop .shop-header .ssm-mobile-wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 6px 12px 0;
+        text-align: center;
+    }
+    .ssm-shop .ssm-mobile-wordmark .ssm-brand-name { font-size: 29px; }
+    .ssm-shop .ssm-mobile-wordmark .ssm-brand-subtitle {
+        justify-content: center;
+        font-size: 11px;
+        margin: 0;
+    }
+    .ssm-shop .ssm-mobile-wordmark .ssm-brand-subtitle a {
+        min-height: 36px;
+    }
+    .ssm-shop .shop-header .navbar .ssm-collection-nav {
+        align-items: stretch;
+        gap: 0;
+    }
+    .ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link {
+        justify-content: flex-start;
+        width: 100%;
+        padding: 8px 10px;
+    }
+    .ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link:is([aria-current], .is-current, [aria-expanded="true"]) {
+        box-shadow: inset 3px 0 0 var(--signature-purple);
+        background: var(--signature-hover);
+    }
+}
+
+/* 3. Shopping controls: 44px minimum for primary actions, no heavy pills. */
+.ssm-shop:not(.ssm-community-page) :is(.btn-main, .btn-primary, .btn-black, .primaryAction) {
+    color: #fff !important;
+}
+
+.ssm-shop:not(.ssm-community-page) :is(.btn-main, .btn-primary, .btn-black, .primaryAction):not(.increment-qty, .decrement-qty):not(:disabled):hover {
+    color: #fff !important;
+    background: var(--signature-purple-dark) !important;
+    border-color: var(--signature-purple-dark);
+}
+
+.ssm-shop:not(.ssm-community-page) .btn-outline-secondary {
+    color: var(--signature-purple-dark);
+    border-color: var(--signature-field);
+}
+
+.ssm-shop:not(.ssm-community-page) .btn-outline-secondary:hover:not(:disabled) {
+    color: var(--signature-purple-dark);
+    background: var(--signature-hover);
+    border-color: var(--signature-purple);
+}
+
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) :is(.increment-qty, .decrement-qty):hover:not(:disabled) {
+    background: var(--signature-hover) !important;
+}
+
+.ssm-shop:not(.ssm-community-page) .ssm-price {
+    color: var(--signature-ink);
+    font-weight: 750;
+}
+
+/* 4. Catalogue: clear images, consistent spaces and fully legible values. */
+.ssm-shop.ssm-catalog .ssm-catalog-main {
+    padding: clamp(16px, 3vw, 44px);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-banner {
+    border-color: var(--signature-line);
+    border-top: 2px solid var(--signature-purple);
+    min-height: 0;
+    margin-bottom: 18px;
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-copy {
+    background: linear-gradient(110deg, #f8f4fc, #f0e5f7 65%, #faecec);
+    color: var(--signature-ink);
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(16px, 2.4vw, 32px);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-copy h1 {
+    font-size: clamp(32px, 3.45vw, 49px);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: var(--signature-ink);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-art {
+    position: relative;
+    min-height: clamp(150px, 15vw, 220px);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-art img {
+    position: absolute;
+    inset: 0;
+}
+
+@media (max-width: 767px) {
+    .ssm-shop.ssm-catalog .ssm-catalog-art {
+        min-height: 0;
+        height: 122px;
+    }
+
+    .ssm-shop.ssm-catalog .ssm-catalog-copy h1 {
+        font-size: clamp(32px, 8vw, 42px);
+    }
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-kicker {
+    color: var(--signature-crimson);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-copy em {
+    color: var(--signature-purple-dark);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-copy p {
+    color: var(--signature-muted);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-copy :is(.ssm-category-pill, .ssm-motion-toggle) {
+    background: transparent;
+    border-color: var(--signature-field);
+    color: var(--signature-purple-dark);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-copy :is(.ssm-category-pill, .ssm-motion-toggle):hover {
+    color: #fff;
+    background: var(--signature-purple-dark);
+    border-color: var(--signature-purple-dark);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-copy :focus-visible {
+    outline-color: var(--signature-purple-dark);
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-toolbar {
+    margin-bottom: 22px !important;
+}
+
+.ssm-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.ssm-product-grid-empty { grid-column: 1 / -1; }
+.ssm-product-tile { min-width: 0; }
+
+.ssm-shop.ssm-catalog .ssm-product-grid .card {
+    border: 1px solid var(--signature-line) !important;
+    border-radius: 3px;
+    box-shadow: none;
+    margin: 0;
+    overflow: hidden;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.ssm-shop.ssm-catalog .ssm-product-grid .card:hover,
+.ssm-shop.ssm-catalog .ssm-product-grid .card:focus-within {
+    border-color: var(--signature-purple) !important;
+    box-shadow: 0 8px 24px #5724a510;
+}
+
+.ssm-shop.ssm-catalog .ssm-product-grid .card > a {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.ssm-shop.ssm-catalog .ssm-product-grid .card-img-top {
+    background: #fff;
+    border-bottom: 1px solid var(--signature-line);
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+}
+
+.ssm-shop.ssm-catalog .ssm-product-grid .card-footer {
+    padding: 14px !important;
+    background: #fff;
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-product-name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-product-name a {
+    color: var(--signature-ink);
+    margin: 0;
+    padding: 0;
+}
+
+.ssm-shop.ssm-catalog .ssm-catalog-product-name a:hover {
+    color: var(--signature-purple);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 1199px) { .ssm-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 991px)  { .ssm-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (max-width: 479px)  { .ssm-product-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+
+.ssm-shop.ssm-product-detail .image-container {
+    border: 1px solid var(--signature-line);
+    padding: clamp(12px, 2vw, 24px);
+    border-radius: 7px;
+}
+
+.ssm-shop.ssm-product-detail .product-details-container {
+    border-color: transparent;
+    padding: clamp(12px, 2vw, 30px) 0;
+}
+
+.ssm-shop:not(.ssm-community-page) .btt-button {
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 1px solid var(--signature-field) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+
+.ssm-shop:not(.ssm-community-page) .btt-button .btt-link {
+    color: var(--signature-purple);
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.ssm-shop:not(.ssm-community-page) .btt-button .btt-link .text-color {
+    color: var(--signature-purple) !important;
+}
+
+.ssm-shop:not(.ssm-community-page) .btt-button:hover {
+    background: var(--signature-hover);
+    border-color: var(--signature-purple) !important;
+}
+
+/* 5. Editorial homepage: a confident colour rhythm, no cream panels. */
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero {
+    min-height: clamp(430px, 40vw, 635px);
+}
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy {
+    background: linear-gradient(155deg, #fff 0%, #f7f1fc 57%, #f9e6ef 100%);
+    border-left: 2px solid var(--signature-purple);
+    color: var(--signature-ink);
+    margin: 22px 0 28px;
+    padding: clamp(25px, 3.3vw, 48px) clamp(20px, 3.3vw, 45px);
+    gap: 16px;
+}
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-image {
+    margin: 22px 0 28px;
+    min-height: 365px;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy h1 {
+    color: var(--signature-ink);
+    font-size: clamp(43px, 4.7vw, 72px);
+    line-height: 1.08;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy h1 em {
+    color: var(--signature-purple-dark);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy :is(p, .ssm-hero-note) {
+    color: var(--signature-muted);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy .ssm-promise {
+    color: var(--signature-ink);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy .ssm-eyebrow {
+    color: var(--signature-crimson);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy .ssm-editorial-link {
+    color: var(--signature-purple-dark);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy .ssm-motion-toggle {
+    color: var(--signature-purple-dark);
+    background: transparent;
+    border-color: var(--signature-field);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-section-heading h2 em,
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-pro-copy h2 em {
+    color: var(--signature-purple);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-section-heading .ssm-eyebrow {
+    color: var(--signature-crimson);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-editorial-button {
+    min-height: 44px;
+    border-radius: 6px;
+    background: var(--signature-purple);
+    border-color: var(--signature-purple);
+    color: #fff;
+    font: 700 13px/1.4 var(--ssm-font-primary);
+    letter-spacing: .01em;
+    text-transform: none;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-editorial-button:hover {
+    background: var(--signature-purple-dark);
+    border-color: var(--signature-purple-dark);
+    color: #fff;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy .ssm-editorial-button {
+    background: var(--signature-purple);
+    color: #fff;
+    border-color: var(--signature-purple);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy .ssm-editorial-button:hover {
+    background: var(--signature-purple-dark);
+    color: #fff;
+    border-color: var(--signature-purple-dark);
+}
+
+@media (max-width: 991px) {
+    body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero { min-height: 0; }
+    body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy {
+        margin: 16px 0 0;
+        padding: clamp(22px, 4vw, 38px);
+    }
+    body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-image {
+        margin: 0 0 24px;
+        min-height: clamp(245px, 53vw, 385px);
+    }
+    body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy h1 {
+        font-size: clamp(37px, 8.5vw, 66px);
+    }
+
+    body.ssm-opulence-home.ssm-shop .ssm-six .ssm-hero-copy .ssm-hero-actions {
+        align-items: center;
+        column-gap: 18px;
+    }
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-values {
+    background: #f5effa;
+    color: var(--signature-ink);
+    border-block: 1px solid var(--signature-line);
+    padding-block: 12px;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-values span {
+    color: var(--signature-crimson);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-collection .ssm-collection-caption {
+    border-bottom-color: var(--signature-purple);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-collection-recovery .ssm-collection-caption {
+    border-bottom-color: var(--signature-pumpkin);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-collection-wellbeing .ssm-collection-caption {
+    border-bottom-color: var(--signature-crimson);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-personal .ssm-editorial-button,
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-closing .ssm-editorial-button {
+    background: #fff;
+    color: var(--signature-midnight);
+    border-color: #fff;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-personal .ssm-editorial-button:hover,
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-closing .ssm-editorial-button:hover {
+    background: var(--signature-gold);
+    color: var(--signature-midnight);
+    border-color: var(--signature-gold);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-closing {
+    background: linear-gradient(115deg, var(--signature-midnight), var(--signature-purple-dark));
+    color: #fff;
+    padding-block: clamp(38px, 5vw, 72px);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-closing h2,
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-closing .ssm-editorial-link {
+    color: #fff;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six .ssm-closing :is(.ssm-eyebrow, h2 em) {
+    color: var(--signature-gold);
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six :focus-visible {
+    outline: 2px solid var(--signature-purple);
+    outline-offset: 4px;
+}
+
+body.ssm-opulence-home.ssm-shop .ssm-six :is(.ssm-closing, .ssm-personal) :focus-visible {
+    outline-color: var(--signature-gold);
+}
+
+/* 6. Footer: shared brand links remain legible on the dark surface. */
+.ssm-shop footer.footer {
+    background: var(--signature-midnight) !important;
+    color: #fff;
+}
+
+.ssm-shop footer.footer :is(h4, .ssm-wordmark .ssm-brand-subtitle, .ssm-wordmark .ssm-brand-amp) {
+    color: var(--signature-gold);
+}
+
+.ssm-shop footer.footer .ssm-wordmark {
+    color: #fff;
+}
+
+.ssm-shop footer.footer .ssm-wordmark .ssm-brand-name {
+    color: #fff;
+    font-size: clamp(34px, 4vw, 56px);
+}
+
+.ssm-shop footer.footer .ssm-wordmark .ssm-brand-subtitle {
+    justify-content: center;
+    margin: 5px 0 10px;
+}
+
+.ssm-shop footer.footer a {
+    color: #fff;
+}
+
+.ssm-shop footer.footer .ssm-wordmark .ssm-brand-subtitle a {
+    color: inherit;
+}
+
+.ssm-shop footer.footer .ssm-wordmark a:hover,
+.ssm-shop footer.footer a:hover {
+    color: var(--signature-gold);
+}
+
+.ssm-shop footer.footer a:focus-visible {
+    outline: 2px solid var(--signature-gold);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ssm-shop .shop-header :is(.nav-link, .ssm-brand-name, .ssm-nav-action),
+    .ssm-shop.ssm-catalog .ssm-product-grid .card {
+        transition: none;
+    }
+}

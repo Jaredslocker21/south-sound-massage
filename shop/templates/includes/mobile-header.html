@@ -27,7 +27,7 @@
 </ul>
 <ul>
     <li class="list-inline-item dropdown">
-        <a class="text-color nav-link d-block d-lg-none" href="#" id="user-options" data-toggle="dropdown"
+        <a class="text-color nav-link d-block d-lg-none{% if request.resolver_match.url_name == 'profile' %} is-current{% endif %}" href="#" id="user-options" data-toggle="dropdown"
             aria-haspopup="true" aria-expanded="false">
             <div class="text-center">
                 <div><i class="fas fa-user fa-lg"></i></div>
@@ -39,7 +39,7 @@
             {% if request.user.is_staff %}{% if perms.products.view_product or perms.products.add_product or perms.products.change_product or perms.products.delete_product %}
             <a href="{% url 'manage_products' %}" class="dropdown-item">Manage Products</a>
             {% endif %}{% endif %}
-            <a href="{% url 'profile' %}" class="dropdown-item">My Profile</a>
+            <a href="{% url 'profile' %}" class="dropdown-item"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>My Profile</a>
             <a href="{% url 'account_logout' %}" class="dropdown-item">Logout</a>
             {% else %}
             <a href="{% url 'account_signup' %}" class="dropdown-item">Register</a>
@@ -49,7 +49,7 @@
     </li>
     <li class="list-inline-item">
         <a class="{% if grand_total %}font-weight-bold{% endif %} nav-link d-block d-lg-none"
-            href="{% url 'view_cart' %}">
+            href="{% url 'view_cart' %}"{% if request.resolver_match.url_name == 'view_cart' %} aria-current="page"{% endif %}>
             <div class="text-center">
                 <div><i class="fa-solid fa-cart-shopping"></i></div>
                 <p class="my-0">

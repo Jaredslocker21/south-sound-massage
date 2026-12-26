@@ -1,0 +1,12 @@
+<header class="community-header">
+    <div><a class="community-wordmark" href="{% url 'community:directory' %}">South Sound <span>Community</span></a></div>
+    <nav aria-label="Community">
+        <a href="{% url 'community:directory' %}" {% if request.resolver_match.url_name == 'directory' %}aria-current="page"{% endif %}>Find a therapist</a>
+        <a href="{% url 'community:feed' %}" {% if request.resolver_match.url_name == 'feed' %}aria-current="page"{% endif %}>Discussions</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'community:profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>My profile</a>
+        {% else %}
+            <a href="{% url 'account_login' %}?next={% url 'community:profile' %}">Sign in</a>
+        {% endif %}
+    </nav>
+</header>

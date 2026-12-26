@@ -1,8 +1,7 @@
 <footer class="footer mt-auto py-3">
     <div class="container">
         <div class="ssm-footer-brand text-center mb-4">
-            <a href="{% url 'home' %}" class="ssm-brand-name">South Sound</a>
-            <p class="ssm-brand-subtitle">MASSAGE SUPPLY</p>
+            {% include 'includes/brand/wordmark.html' with wordmark_class='ssm-footer-wordmark' %}
             <p>Royal elegance. Nordic simplicity. Sunrise warmth.</p>
             <div class="ssm-footer-collections">
                 <a href="{% url 'products' %}?category=massage">Massage</a>

@@ -23,6 +23,20 @@ class Order(models.Model):
     payment_currency = models.CharField(max_length=3, blank=True, default='')
     payment_review_reason = models.CharField(max_length=180, blank=True, default='')
     save_delivery_info = models.BooleanField(default=False)
+    requires_shipping = models.BooleanField(default=True)
+    # Store only verified amounts and provider IDs, never card/bank details.
+    refunded_total = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    refund_updated_at = models.DateTimeField(null=True, blank=True)
+
+    @property
+    def net_paid_total(self):
+        return self.grand_total - self.refunded_total if self.payment_status == self.PaymentStatus.PAID else 0
+
+    @property
+    def refund_status(self):
+        if not self.refunded_total:
+            return 'Not refunded'
+        return 'Fully refunded' if self.refunded_total >= self.grand_total else 'Partially refunded'
 
     class Meta:
         constraints = [

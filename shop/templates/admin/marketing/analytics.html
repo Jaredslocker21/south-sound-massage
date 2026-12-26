@@ -1,0 +1,118 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin/marketing-analytics.css' %}">{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Overview</a> &rsaquo; Marketing &rsaquo; Analytics</div>{% endblock %}
+{% block content %}
+<div id="content-main" class="marketing-dashboard">
+    <div class="marketing-tools">
+        <p>Recorded performance · manual reports · no external accounts connected</p>
+        <div class="ssm-admin-shortcuts">
+            {% if perms.marketing.add_platform %}<a href="{% url 'admin:marketing_platform_add' %}" class="ssm-admin-action">Add platform</a>{% endif %}
+            {% if perms.marketing.add_campaign %}<a href="{% url 'admin:marketing_campaign_add' %}" class="ssm-admin-action">Create campaign</a>{% endif %}
+            {% if perms.marketing.add_content %}<a href="{% url 'admin:marketing_content_add' %}" class="ssm-admin-action">Create draft</a>{% endif %}
+            {% if perms.marketing.add_dailymetric %}<a href="{% url 'admin:marketing_dailymetric_add' %}" class="ssm-admin-action ssm-admin-primary">Record analytics</a>{% endif %}
+            <a href="{% url 'admin:marketing_dailymetric_changelist' %}" class="ssm-admin-action">All reports</a>
+        </div>
+    </div>
+    <form method="get" class="marketing-filters" aria-label="Analytics filters">
+        <label for="analytics-platform">Platform
+            <select id="analytics-platform" name="platform">
+                <option value="">All platforms</option>
+                {% for item in platforms %}<option value="{{ item.pk }}" {% if platform.pk == item.pk %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label for="analytics-campaign">Reporting scope
+            <select id="analytics-campaign" name="campaign">
+                <option value="">Whole-account performance</option>
+                {% for item in campaigns %}<option value="{{ item.pk }}" {% if campaign.pk == item.pk %}selected{% endif %}>Campaign: {{ item.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label for="analytics-period">Period
+            <select id="analytics-period" name="period">
+                <option value="7" {% if days == 7 %}selected{% endif %}>Last 7 days</option>
+                <option value="30" {% if days == 30 %}selected{% endif %}>Last 30 days</option>
+                <option value="90" {% if days == 90 %}selected{% endif %}>Last 90 days</option>
+            </select>
+        </label>
+        <input type="submit" class="default" value="Apply filters">
+        <a class="ssm-admin-action" href="{% url 'admin:marketing_analytics' %}">Reset</a>
+    </form>
+    <p class="marketing-period">{{ start|date:"j M Y" }} – {{ today|date:"j M Y" }} · {{ report_count }} report{{ report_count|pluralize }} · {% if campaign %}{{ campaign.name }}{% else %}Account-level reports only{% endif %}</p>
+    {% if charts or breakdown %}
+        {% if charts %}
+        <section class="marketing-kpis" aria-label="Reported totals">
+            {% for chart in charts %}
+            <article><span>{{ chart.label }}</span><strong>{{ chart.total|floatformat:"0g" }}</strong><small>Recorded reports</small></article>
+            {% endfor %}
+        </section>
+        <section class="marketing-charts" aria-label="Performance graphs">
+            {% for chart in charts %}
+            <article class="marketing-chart">
+                <h2>{{ chart.label }}</h2>
+                <p>{% if step == 7 %}Weekly totals{% else %}Daily totals{% endif %} · Scale 0 – {{ chart.maximum|floatformat:"0g" }}</p>
+                <div class="marketing-graph-scroll">
+                    <div class="marketing-graph" style="--columns:{{ chart.points|length }}" aria-hidden="true">
+                        {% for point in chart.points %}
+                        <div class="marketing-column">
+                            <div class="marketing-track {% if point.value == None %}marketing-missing{% endif %}" title="{{ point.date|date:'j M' }}{% if step == 7 %} – {{ point.end|date:'j M' }}{% endif %}: {% if point.value == None %}Not reported{% else %}{{ point.value|floatformat:'0g' }}{% endif %}">
+                                {% if point.value != None %}<div class="marketing-bar{% if point.value == 0 %} marketing-zero{% endif %}" style="height:{{ point.height }}%"></div>{% endif %}
+                            </div>
+                            <span>{% if point.label %}{{ point.date|date:"j M" }}{% endif %}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <details class="marketing-data">
+                    <summary>View graph data</summary>
+                    <table><thead><tr><th scope="col">Period</th><th scope="col">Count</th></tr></thead><tbody>
+                        {% for point in chart.points %}<tr><td>{{ point.date|date:"j M Y" }}{% if step == 7 %} – {{ point.end|date:"j M Y" }}{% endif %}</td><td>{% if point.value == None %}Not reported{% else %}{{ point.value|floatformat:"0g" }}{% endif %}</td></tr>{% endfor %}
+                    </tbody></table>
+                </details>
+            </article>
+            {% endfor %}
+        </section>
+        {% endif %}
+        <section class="marketing-panel">
+            <h2>Platform comparison</h2>
+            <div class="marketing-table-wrap" tabindex="0" role="region" aria-label="Platform comparison">
+                <table class="marketing-table">
+                    <thead><tr><th scope="col">Platform</th><th scope="col">Reports</th><th scope="col">Impressions</th><th scope="col">Engagements</th><th scope="col">Link clicks</th><th scope="col">Email delivered</th><th scope="col">Email opens</th><th scope="col">Email clicks</th><th scope="col">Latest followers</th></tr></thead>
+                    <tbody>
+                        {% for row in breakdown %}
+                        <tr>
+                            <th scope="row">{{ row.platform__name }}</th>
+                            <td>{{ row.reports }}</td><td>{{ row.impressions|default_if_none:"—" }}</td><td>{{ row.engagements|default_if_none:"—" }}</td>
+                            <td>{{ row.link_clicks|default_if_none:"—" }}</td><td>{{ row.emails_delivered|default_if_none:"—" }}</td><td>{{ row.email_opens|default_if_none:"—" }}</td><td>{{ row.email_clicks|default_if_none:"—" }}</td>
+                            <td>{% if row.followers %}{{ row.followers.followers|floatformat:"0g" }}<small>{{ row.followers.date|date:"j M Y" }}</small>{% else %}—{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <p class="marketing-note">Figures sum available manual daily reports, not necessarily every day or platform. Blank or hatched chart periods and dashes mean not reported, not zero. Campaign and account totals are kept separate. Impressions, engagement and clicks depend on each platform's definitions. Follower totals show the most recent reported value in the selected period, never a sum. Email opens and clicks are counts, not rates or verified unique people.</p>
+    {% else %}
+        <section class="marketing-panel marketing-empty">
+            <h2>No recorded performance in this view</h2>
+            <p>Add daily reports from your platform analytics to populate the charts, or select a different reporting scope.</p>
+            {% if perms.marketing.add_dailymetric %}<a href="{% url 'admin:marketing_dailymetric_add' %}" class="ssm-admin-action ssm-admin-primary">Record analytics</a>{% endif %}
+        </section>
+    {% endif %}
+    {% if perms.marketing.view_content or perms.marketing.change_content %}
+    <section class="marketing-panel">
+        <div class="marketing-panel-heading"><h2>Content review &amp; planner</h2><a href="{% url 'admin:marketing_content_changelist' %}">All posts and emails</a></div>
+        <div class="marketing-table-wrap" tabindex="0" role="region" aria-label="Content review queue">
+            <table class="marketing-table marketing-content-table">
+                <thead><tr><th scope="col">Title / subject</th><th scope="col">Platform</th><th scope="col">Campaign</th><th scope="col">Origin</th><th scope="col">Status</th><th scope="col">Planned publication</th></tr></thead>
+                <tbody>
+                    {% for item in content_queue %}
+                    <tr><th scope="row"><a href="{% url 'admin:marketing_content_change' item.pk %}">{{ item.title }}</a></th><td>{{ item.platform.name }}</td><td>{{ item.campaign.name|default:"—" }}</td><td>{{ item.get_origin_display }}</td><td>{{ item.get_status_display }}</td><td>{{ item.scheduled_at|date:"j M Y, H:i"|default:"Not scheduled" }}</td></tr>
+                    {% empty %}<tr><td colspan="6">No drafts or approved content in this view.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="marketing-note">Human approval and planning only. No social post or email is published by this workspace.</p>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

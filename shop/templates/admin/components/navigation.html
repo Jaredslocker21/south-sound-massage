@@ -1,0 +1,36 @@
+{% load admin_navigation %}
+{% business_navigation as sections %}
+<nav class="ssm-admin-nav" aria-label="Administration">
+    <a class="ssm-admin-nav-link" href="{% url 'admin:index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>Overview</a>
+    {% for section in sections %}
+        <details class="ssm-admin-menu{% if section.active %} is-current{% endif %}" name="ssm-admin-menu">
+            <summary>{{ section.name }}</summary>
+            <div class="ssm-admin-menu-items">
+                {% if section.name == 'Products' %}
+                    {% if perms.products.view_product or perms.products.change_product or perms.products.add_product or perms.products.delete_product %}
+                        <a href="{% url 'manage_products' %}"{% if request.resolver_match.url_name == 'manage_products' %} aria-current="page"{% elif request.resolver_match.url_name == 'add_product' or request.resolver_match.url_name == 'edit_product' %} class="is-current"{% endif %}>Product Management</a>
+                    {% endif %}
+                {% endif %}
+                {% if section.name == 'Sales & Orders' and perms.checkout.view_order or section.name == 'Sales & Orders' and perms.checkout.change_order %}
+                    <a href="{% url 'admin:checkout_sales' %}"{% if request.resolver_match.url_name == 'checkout_sales' %} aria-current="page"{% endif %}>Sales</a>
+                {% endif %}
+                {% if section.name == 'Marketing' %}
+                    {% if perms.marketing.view_dailymetric or perms.marketing.change_dailymetric %}
+                        <a href="{% url 'admin:marketing_analytics' %}"{% if request.resolver_match.url_name == 'marketing_analytics' %} aria-current="page"{% endif %}>Analytics Dashboard</a>
+                    {% endif %}
+                    {% if perms.marketing.view_content or perms.marketing.change_content %}
+                        <a href="{% url 'admin:marketing_content_changelist' %}?platform__kind__exact=social">Social Media</a>
+                        <a href="{% url 'admin:marketing_content_changelist' %}?platform__kind__exact=email">Email Marketing</a>
+                    {% endif %}
+                {% endif %}
+                {% for model in section.models %}
+                    {% if model.admin_url %}
+                        <a href="{{ model.admin_url }}"{% if model.current %} aria-current="page"{% elif model.active %} class="is-current"{% endif %}>{{ model.label }}</a>
+                    {% elif model.add_url %}
+                        <a href="{{ model.add_url }}"{% if model.current %} aria-current="page"{% endif %}>Add {{ model.singular|lower }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </details>
+    {% endfor %}
+</nav>

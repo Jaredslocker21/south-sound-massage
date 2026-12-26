@@ -1,0 +1,22 @@
+<article class="community-card community-post">
+    <div class="community-author">
+        {% include "community/components/avatar.html" with person=post.author %}
+        <div><strong>{{ post.author.display_name }}</strong><p>{{ post.author.get_specialty_display }} · {{ post.created_at|date:"j M Y, H:i" }}</p></div>
+        {% if not post.approved %}<span class="community-pending">Pending review</span>{% endif %}
+    </div>
+    <p class="community-topic">{{ post.get_topic_display }}</p>
+    <h2>{% if is_thread %}{{ post.title }}{% else %}<a href="{% url 'community:thread' post.pk %}">{{ post.title }}</a>{% endif %}</h2>
+    <p class="community-copy">{% if is_thread %}{{ post.body }}{% else %}{{ post.body|truncatechars:900 }}{% endif %}</p>
+    <div class="community-actions">
+        {% if post.approved %}
+        <form method="post" action="{% url 'community:toggle_like' post.pk %}">{% csrf_token %}<input type="hidden" name="return_to" value="{% if is_thread %}thread{% else %}feed{% endif %}">
+            <button class="community-small-button" type="submit" aria-pressed="{% if post.pk in liked_ids %}true{% else %}false{% endif %}">{% if post.pk in liked_ids %}Liked{% else %}Like{% endif %} · {{ post.like_count }}</button>
+        </form>
+        <a href="{% url 'community:thread' post.pk %}">{{ post.reply_count }} repl{{ post.reply_count|pluralize:"y,ies" }}</a>
+        {% endif %}
+        {% if post.author_id == member.pk %}
+            <a href="{% url 'community:edit_post' post.pk %}">Edit</a>
+            <form method="post" action="{% url 'community:delete_post' post.pk %}">{% csrf_token %}<button class="community-small-button community-delete" type="submit">Delete post</button></form>
+        {% endif %}
+    </div>
+</article>

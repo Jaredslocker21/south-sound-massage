@@ -31,7 +31,7 @@
 }
 
 #payment-form .form-control,
-#card-element {
+#payment-element {
     color: #000;
     border: 1px solid #000;
 }
@@ -63,4 +63,15 @@ select option[value=""] {
     justify-content: center;
     margin: 0;
     height: 100%;
+}
+
+/* The multi-method Payment Element is variable height; the iframe manages its own fields. */
+.ssm-checkout-page #payment-element {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    height: auto;
+    box-shadow: none;
 }

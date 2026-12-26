@@ -8,18 +8,7 @@
 
         <div class="col-12 col-lg-4">
 
-            <a class="navbar-brand ssm-brand"
-               href="{% url 'home' %}">
-
-                <span class="ssm-brand-name">
-                    South Sound
-                </span>
-
-                <span class="ssm-brand-subtitle">
-                    MASSAGE & SUPPLY
-                </span>
-
-            </a>
+            {% include 'includes/brand/wordmark.html' with wordmark_class='navbar-brand ssm-brand' %}
 
         </div>
 
@@ -73,7 +62,7 @@
 
                     
 
-                    <a class="ssm-nav-action"
+                    <a class="ssm-nav-action{% if request.resolver_match.url_name == 'profile' %} is-current{% endif %}"
                        href="#"
                        id="user-account"
                        data-toggle="dropdown"
@@ -102,7 +91,7 @@
                             {% endif %}{% endif %}
 
                             <a href="{% url 'profile' %}"
-                               class="dropdown-item">
+                               class="dropdown-item"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>
                                 My Profile
                             </a>
 
@@ -137,7 +126,7 @@
                     
 
                     <a class="ssm-nav-action"
-                       href="{% url 'view_cart' %}">
+                       href="{% url 'view_cart' %}"{% if request.resolver_match.url_name == 'view_cart' %} aria-current="page"{% endif %}>
 
                         <i class="fas fa-shopping-bag"
                            aria-hidden="true"></i>

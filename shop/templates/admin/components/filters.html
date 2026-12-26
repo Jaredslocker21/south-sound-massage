@@ -1,0 +1,20 @@
+{% load i18n admin_list %}
+{% if cl.has_filters %}
+<nav id="changelist-filter" class="ssm-top-filters" aria-labelledby="changelist-filter-header">
+    <div class="ssm-filter-heading">
+        <h2 id="changelist-filter-header">Filters</h2>
+        {% if cl.is_facets_optional or cl.has_active_filters %}
+        <div id="changelist-filter-extra-actions">
+            {% if cl.is_facets_optional %}
+                {% if cl.add_facets %}<a href="{{ cl.remove_facet_link }}">Hide counts</a>
+                {% else %}<a href="{{ cl.add_facet_link }}">Show counts</a>{% endif %}
+            {% endif %}
+            {% if cl.has_active_filters %}<a href="{{ cl.clear_all_filters_qs }}">Clear all filters</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+    <div class="ssm-filter-options">
+        {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+    </div>
+</nav>
+{% endif %}

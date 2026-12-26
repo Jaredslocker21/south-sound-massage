@@ -1,0 +1,7 @@
+{% extends "admin/app_index.html" %}
+{% load admin_navigation %}
+{% block nav-breadcrumbs %}
+<nav aria-label="Breadcrumbs">
+    <div class="breadcrumbs"><a href="{% url 'admin:index' %}">Overview</a> &rsaquo; {{ app_label|business_app }}</div>
+</nav>
+{% endblock %}

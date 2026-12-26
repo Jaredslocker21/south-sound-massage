@@ -4,7 +4,8 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.mail import send_mail
 from django.db import transaction
-from django.db.models import F
+from django.db.models import F, Q
+from django.utils import timezone
 from django.template.loader import render_to_string
 from cart.contexts import delivery_for
 from products.models import Product
@@ -36,12 +37,17 @@ def cart_snapshot(cart):
             raise CheckoutError('A product is unavailable in the requested quantity. Please update your cart.')
         items.append((product, quantity, product.price * quantity))
     total = sum((line[2] for line in items), Decimal('0.00'))
-    delivery = delivery_for(total)
+    physical_total = sum((line[2] for line in items if line[0].fulfillment_type == Product.FulfillmentType.PHYSICAL), Decimal('0.00'))
+    delivery = delivery_for(physical_total) if requires_shipping(items) else Decimal('0.00')
     grand_total = total + delivery
     # Match the existing DecimalField limits and Stripe's positive amount requirements.
     if any(line[2] > Decimal('9999.99') for line in items) or delivery > Decimal('9999.99') or grand_total > Decimal('99999999.99'):
         raise CheckoutError('Your cart exceeds the maximum order value. Please contact the shop.')
     return items, total, delivery, grand_total
+
+
+def requires_shipping(items):
+    return any(product.fulfillment_type == Product.FulfillmentType.PHYSICAL for product, _, _ in items)
 
 
 def minor_units(amount):
@@ -122,4 +128,59 @@ def finalize_payment(intent):
         profile.default_street_address2 = order.street_address2
         profile.save()
     transaction.on_commit(lambda: send_confirmation(order.pk), robust=True)
+    return order
+
+
+def stripe_value(obj, key, default=None):
+    """Stripe SDK objects and plain dicts both support indexed access.
+
+    Recent Stripe SDKs no longer expose the dict.get method on StripeObject.
+    """
+    try:
+        return obj[key]
+    except (KeyError, TypeError, AttributeError):
+        return default
+
+
+def refund_order(pid):
+    return Order.objects.filter(stripe_pid=pid).exclude(payment_status=Order.PaymentStatus.LEGACY).first()
+
+
+@transaction.atomic
+def record_refund(pid, refunds, observed_at=None):
+    """Apply authoritative successful refund totals from Stripe, not event guesses.
+
+    Never restock automatically. Pending/failed refunds don't count as money
+    returned. Repeated and out-of-order notifications reconcile the same list.
+    """
+    order = Order.objects.select_for_update().filter(stripe_pid=pid).exclude(
+        payment_status=Order.PaymentStatus.LEGACY).first()
+    if order is None:
+        return None
+    if order.payment_status == Order.PaymentStatus.PENDING:
+        raise CheckoutError('Refund received before payment finalization.')
+    successful = {}
+    for refund in refunds:
+        if stripe_value(refund, 'status') != 'succeeded':
+            continue
+        amount = stripe_value(refund, 'amount')
+        rid = stripe_value(refund, 'id')
+        if (stripe_value(refund, 'payment_intent') != pid or not isinstance(rid, str)
+                or str(stripe_value(refund, 'currency', '')).lower() != order.payment_currency.lower()
+                or type(amount) is not int or amount <= 0):
+            raise CheckoutError('Refund does not match the order.')
+        if rid in successful and successful[rid] != amount:
+            raise CheckoutError('Conflicting refund records.')
+        successful[rid] = amount
+    total = sum(successful.values())
+    if total > minor_units(order.grand_total):
+        raise CheckoutError('Refund exceeds the original order total.')
+    value = Decimal(total) / 100
+    # Ignore older concurrent reconciliations. A newer list can also correct
+    # an exceptional reversal, so never assume that the amount only increases.
+    checked_at = observed_at or timezone.now()
+    Order.objects.filter(pk=order.pk).filter(
+        Q(refund_updated_at__isnull=True) | Q(refund_updated_at__lt=checked_at)).update(
+        refunded_total=value, refund_updated_at=checked_at)
+    order.refresh_from_db()
     return order

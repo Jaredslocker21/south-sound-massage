@@ -1,0 +1,25 @@
+{% load admin_navigation %}
+{% business_sections as sections %}
+<div class="ssm-business-sections">
+    {% for section in sections %}
+        <section class="ssm-business-section">
+            <h2>{{ section.name }}</h2>
+            <ul>
+            {% if section.name == 'Sales & Orders' and perms.checkout.view_order or section.name == 'Sales & Orders' and perms.checkout.change_order %}
+                <li><a href="{% url 'admin:checkout_sales' %}">Sales</a></li>
+            {% endif %}
+            {% if section.name == 'Marketing' and perms.marketing.view_dailymetric or section.name == 'Marketing' and perms.marketing.change_dailymetric %}
+                <li><a href="{% url 'admin:marketing_analytics' %}">Analytics Dashboard</a></li>
+            {% endif %}
+            {% for model in section.models %}
+                <li>
+                    {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.label }}</a>{% else %}<span>{{ model.label }}</span>{% endif %}
+                    {% if model.add_url %}<a class="ssm-add-link" href="{{ model.add_url }}">Add</a>{% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        </section>
+    {% empty %}
+        <p>You do not have permission to manage any records.</p>
+    {% endfor %}
+</div>

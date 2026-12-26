@@ -16,9 +16,9 @@
                 <h2 class="logo-font mb-4">{% if order.payment_status == 'paid' %}Thank you{% else %}Order details{% endif %}</h2>
                 <hr>
                 {% if order.payment_status == 'paid' %}
-                <p class="text-color">Your payment has been verified. Your order details are below.</p>
+                <p class="text-color">Your payment has been verified. Your order details are below. {% if not order.requires_shipping %}Your service has been purchased; South Sound will arrange your appointment separately. No shipping is required.{% endif %}</p>
                 {% elif order.payment_status == 'pending' %}
-                <p role="status" class="alert alert-info">Your payment is not yet verified. Refresh this page to check the status. Do not pay again if you have already been charged.</p>
+                <p role="status" class="alert alert-info">Your payment is not yet verified. <a href="{% url 'checkout_return' order.order_number %}">Check payment status</a>. Do not pay again if you have already been charged. If you did not complete payment, you can <a href="{% url 'checkout' %}">return to checkout</a>.</p>
                 {% elif order.payment_status == 'review' %}
                 <p role="status" class="alert alert-warning">Your order requires review. Please contact the shop with your order number before attempting another payment.</p>
                 {% else %}
@@ -75,7 +75,7 @@
 
                     <div class="row">
                         <div class="col">
-                            <small class="text-muted">Delivering To:</small>
+                            <small class="text-muted">{% if order.requires_shipping %}Delivering To{% else %}Customer{% endif %}:</small>
                         </div>
                     </div>
 
@@ -88,6 +88,7 @@
                         </div>
                     </div>
 
+                    {% if order.requires_shipping %}
                     <div class="row">
                         <div class="col-12 col-md-4">
                             <p class="mb-0 text-color font-weight-bold">Address 1</p>
@@ -128,6 +129,7 @@
                     </div>
                     {% endif %}
 
+                    {% endif %}
                     <div class="row">
                         <div class="col-12 col-md-4">
                             <p class="mb-0 text-color font-weight-bold">Country</p>
@@ -166,7 +168,7 @@
                             <p class="mb-0 text-color font-weight-bold">Delivery</p>
                         </div>
                         <div class="col-12 col-md-8 text-md-right">
-                            <p class="mb-0">{{ order.delivery_cost }}</p>
+                            <p class="mb-0">{% if order.requires_shipping %}{{ order.delivery_cost|floatformat:2 }} SEK{% else %}Not required{% endif %}</p>
                         </div>
                     </div>
 
@@ -175,14 +177,20 @@
                             <p class="mb-0 text-color font-weight-bold">Grand Total</p>
                         </div>
                         <div class="col-12 col-md-8 text-md-right">
-                            <p class="mb-0">{{ order.grand_total }}</p>
+                            <p class="mb-0">{{ order.grand_total|floatformat:2 }} SEK</p>
                         </div>
                     </div>
+                    {% if order.refunded_total %}
+                    <div class="row mt-2">
+                        <div class="col-12 col-md-4"><strong>{{ order.refund_status }}</strong></div>
+                        <div class="col-12 col-md-8 text-md-right">{{ order.refunded_total|floatformat:2 }} SEK refunded</div>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
         <div class="row">
-			<div class="col-12 col-lg-7 text-right">
+            <div class="col-12 col-lg-7 text-right">
                 {% if from_profile %}
                     <a href="{% url 'profile' %}" class="btn btn-main rounded-0 my-2">
                         <span class="icon mr-2">
@@ -198,8 +206,8 @@
                         <span class="text-uppercase">Now check out the latest deals!</span>
                     </a>
                 {% endif %}
-			</div>
-		</div>
+            </div>
+        </div>
     </div>
     {% include 'includes/footer.html' %}
 {% endblock %}

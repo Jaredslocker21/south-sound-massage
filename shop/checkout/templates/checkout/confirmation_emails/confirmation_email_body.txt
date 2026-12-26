@@ -9,7 +9,7 @@ Order Total: {{ order.order_total }} SEK
 Delivery: {{ order.delivery_cost }} SEK
 Grand Total: {{ order.grand_total }} SEK
 
-Delivery address: {{ order.street_address1 }} in {{ order.town_or_city }}, {{ order.country }}.
+{% if order.requires_shipping %}Delivery address: {{ order.street_address1 }} in {{ order.town_or_city }}, {{ order.country }}.{% else %}No shipping is required. We will arrange your appointment separately after payment.{% endif %}
 
 We've got your phone number on file as {{ order.phone_number }}.
 

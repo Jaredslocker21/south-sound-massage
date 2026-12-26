@@ -1,0 +1,13 @@
+{% extends "community/base.html" %}
+{% block community_content %}
+<article class="community-card community-public-profile">
+    <div class="community-author">{% include "community/components/avatar.html" with person=profile %}<div><h1>{{ profile.display_name }}</h1><p class="community-topic">{{ profile.get_specialty_display }}</p><p>{{ profile.city }}, {{ profile.country.name }}</p></div></div>
+    {% if profile.qualifications %}<h2>Qualifications</h2><p>{{ profile.qualifications }}</p>{% endif %}
+    {% if profile.bio %}<h2>About</h2><p class="community-copy">{{ profile.bio }}</p>{% endif %}
+    <div class="community-actions">
+        {% if profile.booking_url %}<a class="community-button" href="{{ profile.booking_url }}" rel="nofollow noopener noreferrer">Book a session</a>{% endif %}
+        {% if profile.website %}<a href="{{ profile.website }}" rel="nofollow noopener noreferrer">Visit website</a>{% endif %}
+        <a href="{% url 'community:directory' %}">Back to directory</a>
+    </div>
+</article>
+{% endblock %}

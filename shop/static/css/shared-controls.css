@@ -1,0 +1,436 @@
+/* South Sound shared readability and access system.
+   Both shells load this file; context tokens preserve their own palettes.
+   Native controls, form values, URLs and permission checks are unchanged. */
+
+body.ssm-shop,
+body.ssm-admin {
+    --ssm-ui-height: 44px;
+    --ssm-ui-radius: 7px;
+    --ssm-ui-text: 14px;
+    --ssm-ui-label: 13px;
+    --ssm-ui-focus: #ad7833;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+body.ssm-shop {
+    --ssm-ui-ink: #262236;
+    --ssm-ui-muted: #5e5863;
+    --ssm-ui-border: #978b91;
+    --ssm-ui-surface: #fffdfa;
+    --ssm-ui-hover: #f3eeec;
+    --ssm-ui-accent: var(--ssm-control-primary, #542d46);
+}
+body.ssm-admin {
+    --ssm-ui-ink: var(--body-fg);
+    --ssm-ui-muted: var(--body-quiet-color);
+    --ssm-ui-border: var(--border-color);
+    --ssm-ui-border: color-mix(in srgb, var(--border-color) 50%, var(--body-quiet-color));
+    --ssm-ui-surface: var(--ssm-panel);
+    --ssm-ui-hover: var(--selected-bg);
+    --ssm-ui-accent: var(--link-fg);
+    --ssm-ui-focus: #bd8731;
+}
+.ssm-shop .ssm-community {
+    --ssm-ui-ink: var(--cc-ink);
+    --ssm-ui-muted: var(--cc-muted);
+    --ssm-ui-border: #7f907e;
+    --ssm-ui-surface: var(--cc-paper);
+    --ssm-ui-hover: #edf2e8;
+    --ssm-ui-accent: var(--cc-accent);
+}
+
+/* Equal-width figures and sensible labels, without changing stored values. */
+.ssm-shop :is(input[type="number"], .ssm-price, .ssm-stock-value, .ssm-rating, .ssm-nav-action span),
+.ssm-admin :is(input[type="number"], td, th, .ssm-inventory-stats strong, .ssm-sales-metrics strong) {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.ssm-shop .ssm-price {
+    display: block;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ssm-ui-ink);
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+}
+.ssm-shop .ssm-catalog-main .ssm-price { font-size: 19px; }
+.ssm-shop .ssm-stock-value { font-size: 14px; color: var(--ssm-ui-muted); line-height: 1.5; }
+.ssm-shop .ssm-rating { font-size: 13px; color: var(--ssm-ui-muted); line-height: 1.5; }
+.ssm-shop .ssm-product-meta { display: grid; gap: 6px; margin: 12px 0; }
+.ssm-shop .ssm-product-meta p { margin: 0; }
+.ssm-shop .ssm-product-meta .text-muted { color: var(--ssm-ui-muted) !important; }
+.ssm-shop .ssm-product-staff-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.ssm-shop .ssm-product-staff-actions form { margin: 0; }
+.ssm-shop .ssm-catalog-count { font-size: 14px; color: var(--ssm-ui-muted); }
+.ssm-shop.ssm-cart-page .order-total { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Normal text/select fields. Keep native arrows and the bespoke quantity control.
+   Stripe's card iframe is intentionally not restyled. */
+.ssm-shop:not(.ssm-community-page) :is(
+    input.form-control:not(.qty_input, .ssm-search-input, [type="hidden"], [type="file"], [type="checkbox"], [type="radio"], [type="submit"], [type="button"]),
+    select:not([multiple]), input.stripe-style-input:not([type="hidden"]),
+    input.profile-form-input:not([type="hidden"]),
+    .allauth-form-inner-content input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="submit"], [type="button"], [type="file"]),
+    textarea.form-control
+),
+.ssm-shop .ssm-community :is(
+    input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="file"], [type="submit"], [type="button"]),
+    select:not([multiple]), textarea
+) {
+    box-sizing: border-box;
+    min-height: var(--ssm-ui-height);
+    max-width: 100%;
+    padding: 10px 12px;
+    font-size: var(--ssm-ui-text);
+    line-height: 1.4;
+    color: var(--ssm-ui-ink);
+    background-color: var(--ssm-ui-surface);
+    border: 1px solid var(--ssm-ui-border) !important;
+    border-radius: var(--ssm-ui-radius) !important;
+    box-shadow: none;
+}
+.ssm-shop:not(.ssm-community-page) :is(input.form-control:not(.qty_input, .ssm-search-input), select, textarea):disabled,
+.ssm-shop .ssm-community :is(input, select, textarea):disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+.ssm-shop:not(.ssm-community-page) :is(select:not([multiple]), .custom-select) {
+    padding-right: 28px;
+}
+.ssm-shop:not(.ssm-community-page) .custom-select {
+    height: auto;
+}
+.ssm-shop .ssm-catalog-main #sort-selector {
+    width: 100%;
+    border-color: var(--ssm-ui-border) !important;
+}
+.ssm-shop .ssm-catalog-main #sort-selector:focus-visible {
+    border-color: var(--ssm-ui-focus) !important;
+}
+.ssm-shop .ssm-catalog-main #sort-selector.ssm-selected {
+    border-color: var(--ssm-ui-accent) !important;
+}
+.ssm-shop.ssm-checkout-page select option,
+.ssm-shop #payment-form select option,
+.ssm-shop #id_default_country option {
+    color: var(--ssm-ui-ink) !important;
+}
+.ssm-shop #payment-form select:invalid,
+.ssm-shop #id_default_country:invalid {
+    color: var(--ssm-ui-muted) !important;
+}
+.ssm-shop :is(input, textarea)::placeholder { color: var(--ssm-ui-muted); opacity: 1; }
+.ssm-shop #payment-form .form-control,
+.ssm-shop #card-element {
+    border-color: var(--ssm-ui-border) !important;
+    border-radius: var(--ssm-ui-radius);
+}
+.ssm-shop #payment-form .form-control:focus-visible { border-color: var(--ssm-ui-focus) !important; }
+.ssm-shop #card-element.StripeElement--focus {
+    outline: 2px solid var(--ssm-ui-focus);
+    outline-offset: 3px;
+}
+
+/* Visible labels remain useful after typing. Do not hide required markers. */
+.ssm-shop :is(.form-group label, .ssm-sort-label, .ssm-quantity-label),
+.ssm-shop .ssm-community label {
+    font-size: var(--ssm-ui-label);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ssm-ui-ink);
+    margin-bottom: 6px;
+}
+.ssm-shop .ssm-sort-label { display: block; }
+.ssm-shop .ssm-account-page .allauth-form-inner-content .form-group label:not([for="id_remember"]) {
+    display: inline-block;
+}
+.ssm-shop :is(input[type="checkbox"], input[type="radio"]),
+.ssm-admin :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--ssm-ui-accent);
+}
+.ssm-shop label[for="id-save-info"] { line-height: 1.5; }
+
+/* Clear submenu surfaces, clear hover, clear location. */
+.ssm-shop .shop-header .dropdown-menu {
+    min-width: 180px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--ssm-ui-border) !important;
+    border-radius: var(--ssm-ui-radius);
+    padding: 6px;
+    box-shadow: 0 8px 26px #30202a18;
+}
+.ssm-shop .shop-header .dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    min-height: var(--ssm-ui-height);
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: var(--ssm-ui-text);
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--ssm-ui-ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-shadow: none;
+}
+.ssm-shop .shop-header .dropdown-menu .dropdown-item:is(:hover, :focus-visible, .is-current, [aria-current]) {
+    background-color: var(--ssm-ui-hover);
+    color: var(--ssm-ui-ink);
+    box-shadow: none;
+}
+.ssm-shop .shop-header .ssm-nav-action:is(:hover, [aria-expanded="true"]),
+.ssm-shop .shop-header .navbar > ul > li > .nav-link:is(:hover, [aria-expanded="true"]) {
+    background-color: var(--ssm-ui-hover);
+    color: var(--ssm-control-ink, #1a237e) !important;
+    box-shadow: none;
+}
+.ssm-shop .shop-header .ssm-collection-nav .nav-link:is([aria-current], .is-current, [aria-expanded="true"]),
+.ssm-shop .shop-header .ssm-nav-action:is([aria-current], .is-current),
+.ssm-shop .shop-header .navbar > ul > li > .nav-link:is([aria-current], .is-current) {
+    background-color: var(--ssm-ui-hover);
+    color: var(--ssm-ui-accent) !important;
+    border-radius: 5px;
+    box-shadow: inset 0 -2px 0 var(--ssm-ui-accent);
+}
+.ssm-shop #main-nav .nav-link {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.ssm-shop .shop-header .navbar .ssm-collection-nav { flex-wrap: wrap; justify-content: center; }
+.ssm-shop .shop-header .navbar .ssm-collection-nav .nav-link { margin: 0; padding-inline: 8px; }
+.ssm-shop .ssm-community .community-header nav a,
+.ssm-shop .ssm-community .community-small-button,
+.ssm-shop .ssm-community .community-button {
+    min-height: var(--ssm-ui-height);
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--ssm-ui-radius);
+    font-weight: 600;
+}
+.ssm-shop .ssm-community .community-header nav a {
+    padding: 7px 10px;
+}
+.ssm-shop .ssm-community .community-header nav a[aria-current] {
+    background: var(--ssm-ui-hover);
+    border-radius: 5px;
+    box-shadow: none;
+}
+.ssm-shop .ssm-community .community-filters > a {
+    display: inline-flex;
+    min-height: var(--ssm-ui-height);
+    align-items: center;
+}
+
+/* Administration: equivalent controls, using Django's light/dark palette. */
+.ssm-admin #content :is(
+    input[type="text"], input[type="email"], input[type="password"],
+    input[type="url"], input[type="tel"], input[type="search"],
+    input[type="number"], input[type="date"], input[type="time"], input[type="datetime-local"],
+    select:not([multiple]), textarea
+) {
+    box-sizing: border-box;
+    min-height: var(--ssm-ui-height);
+    max-width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--ssm-ui-radius);
+    border-color: var(--ssm-ui-border);
+    font-size: var(--ssm-ui-text);
+    line-height: 1.45;
+    color: var(--ssm-ui-ink);
+    background-color: var(--ssm-ui-surface);
+}
+.ssm-admin #content select[multiple] {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 120px;
+    padding: 6px;
+    border-radius: var(--ssm-ui-radius);
+    font-size: var(--ssm-ui-text);
+}
+.ssm-admin #content .select2-container--admin-autocomplete .select2-selection--single {
+    min-height: var(--ssm-ui-height);
+    border-radius: var(--ssm-ui-radius);
+    border-color: var(--ssm-ui-border);
+}
+.ssm-admin #content .select2-container--admin-autocomplete .select2-selection--single .select2-selection__rendered {
+    line-height: 42px;
+    font-size: var(--ssm-ui-text);
+}
+.ssm-admin #content .select2-container--admin-autocomplete .select2-selection--single .select2-selection__arrow {
+    height: 42px;
+}
+.ssm-admin .select2-results__option {
+    padding: 10px 12px;
+    font-size: var(--ssm-ui-text);
+}
+.ssm-admin #content :is(.form-row label, .ssm-product-field > label, .ssm-inventory-filters > label) {
+    font-size: var(--ssm-ui-label);
+    font-weight: 600;
+    line-height: 1.5;
+}
+.ssm-admin #content :is(.ssm-admin-action, .ssm-admin-shortcuts a, input[type="submit"], .object-tools a, .submit-row a.deletelink, .actions button) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--ssm-ui-height);
+    padding: 9px 13px;
+    font-size: var(--ssm-ui-text);
+    font-weight: 600;
+    line-height: 1.45;
+    border-radius: var(--ssm-ui-radius);
+    text-transform: none;
+}
+.ssm-admin #content #toolbar #searchbar,
+.ssm-admin #content #toolbar input[type="submit"] {
+    min-height: var(--ssm-ui-height);
+}
+.ssm-admin #content .ssm-inventory-stock input[type="number"] {
+    width: 94px;
+    min-height: var(--ssm-ui-height);
+    text-align: right;
+}
+.ssm-admin #content .ssm-inventory-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+.ssm-admin #content .ssm-inventory-filters .form-control {
+    min-height: var(--ssm-ui-height);
+}
+.ssm-admin #content .ssm-inventory-price,
+.ssm-admin #content :is(td, th).ssm-number,
+.ssm-admin #result_list :is(
+    .field-price, .column-price, .field-rating, .column-rating,
+    .field-inventory, .column-inventory,
+    .field-order_total, .column-order_total,
+    .field-delivery_cost, .column-delivery_cost,
+    .field-grand_total, .column-grand_total,
+    .field-supplier_stock, .column-supplier_stock,
+    .field-supplier_cost_sek, .column-supplier_cost_sek,
+    .field-store_price, .column-store_price
+) {
+    text-align: right;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.ssm-admin #content .ssm-sales-table :is(td, th) { font-size: 13px; }
+.ssm-admin #content .ssm-sales-panel:first-child .ssm-sales-table :is(td, th):nth-child(2) { text-align: right; }
+.ssm-admin #content .ssm-sales-range a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+.ssm-admin #content .ssm-sales-metrics span,
+.ssm-admin #content .ssm-sales-metrics small,
+.ssm-admin #content .ssm-sales-note { font-size: 13px; line-height: 1.5; }
+.ssm-admin #content .ssm-sales-tick { font-size: 11px; }
+.ssm-admin #content .ssm-sales-status a { font-size: 13px; }
+
+/* Keep the filter bar top-down with visible opened and selected states. */
+.ssm-admin #changelist-filter .ssm-filter-options details { padding: 4px; }
+.ssm-admin #changelist-filter .ssm-filter-options summary {
+    box-sizing: border-box;
+    min-height: 40px;
+    font-size: var(--ssm-ui-text);
+    padding: 10px;
+    line-height: 1.4;
+    border-radius: 5px;
+}
+.ssm-admin #changelist-filter .ssm-filter-options details[open] summary { background: var(--ssm-ui-hover); }
+.ssm-admin #changelist-filter .ssm-filter-options ul { max-height: 210px; padding: 4px 2px; }
+.ssm-admin #changelist-filter .ssm-filter-options li { padding: 0; }
+.ssm-admin #changelist-filter .ssm-filter-options li a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: var(--ssm-ui-label);
+    padding: 7px 10px;
+    margin: 0;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.ssm-admin #changelist-filter .ssm-filter-options li.selected {
+    background: var(--ssm-ui-hover);
+    border-inline-start: 3px solid var(--ssm-ui-accent);
+}
+.ssm-admin #changelist-filter .ssm-filter-options li a:hover { background: var(--ssm-ui-hover); }
+.ssm-admin #header .ssm-admin-nav-link,
+.ssm-admin #header .ssm-admin-menu summary {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--ssm-ui-height);
+    font-size: var(--ssm-ui-text);
+}
+.ssm-admin #header .ssm-admin-menu.is-current > summary,
+.ssm-admin #header .ssm-admin-nav-link[aria-current] {
+    background: #ffffff19;
+    color: #fff;
+    box-shadow: inset 0 -3px 0 var(--accent);
+}
+.ssm-admin #header .ssm-admin-menu-items {
+    box-sizing: border-box;
+    min-width: 220px;
+    max-width: min(340px, calc(100vw - 32px));
+    max-height: min(65vh, 440px);
+    overflow: auto;
+    border-radius: var(--ssm-ui-radius);
+}
+.ssm-admin #header .ssm-admin-menu-items a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: var(--ssm-ui-height);
+    line-height: 1.45;
+    font-size: var(--ssm-ui-text);
+    overflow-wrap: anywhere;
+}
+.ssm-admin #header .ssm-admin-menu-items a[aria-current],
+.ssm-admin #header .ssm-admin-menu-items a.is-current {
+    background: var(--ssm-ui-hover);
+    border-inline-start: 3px solid var(--ssm-ui-accent);
+    font-weight: 600;
+}
+
+/* Validation stays visually distinct; preserve explicit error borders. */
+.ssm-shop :is(input, select, textarea):is(.is-invalid, [aria-invalid="true"]),
+.ssm-shop #payment-form :is(input, select, textarea):is(.is-invalid, [aria-invalid="true"]) {
+    border-color: #b12d42 !important;
+}
+
+/* A visible focus ring with no reliance on a change of colour alone. */
+.ssm-shop :is(a, button, input, select, textarea, summary):focus-visible,
+.ssm-admin :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--ssm-ui-focus);
+    outline-offset: 3px;
+}
+.ssm-shop .input-group:has(> .qty_input) :is(button,input):focus-visible {
+    outline-offset: -3px;
+}
+@media (max-width: 991px) {
+    .ssm-shop > .shop-header { position: relative; top: auto; }
+    .ssm-shop #main-nav .nav-link { min-height: var(--ssm-ui-height); }
+    .ssm-shop .shop-header .navbar .ssm-collection-nav { justify-content: flex-start; }
+    .ssm-shop .shop-header #user-options + .dropdown-menu { left: auto; right: 0; }
+    .ssm-shop .shop-header .navbar > ul > li > .nav-link:not([aria-current], .is-current) { box-shadow: none; }
+    .ssm-shop .ssm-catalog-count { text-align: left !important; }
+    .ssm-shop .ssm-account-page .header-container { padding-top: 12px; }
+}
+@media (max-width: 850px) {
+    .ssm-admin #header .ssm-admin-menu-items { min-width: 0; width: min(280px, calc(100vw - 32px)); }
+}
+@media (pointer: coarse) {
+    .ssm-shop :is(.form-control:not(.qty_input), select, .ssm-community input:not([type="checkbox"], [type="radio"], [type="hidden"]), .ssm-community select) {
+        font-size: 16px;
+    }
+    .ssm-admin #changelist-filter .ssm-filter-options li a,
+    .ssm-admin #changelist-filter .ssm-filter-options summary { min-height: var(--ssm-ui-height); }
+}

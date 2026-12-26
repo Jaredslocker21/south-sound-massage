@@ -1,29 +1,32 @@
+{% with route=request.resolver_match.url_name category=request.GET.category %}
 <div class="collapse navbar-collapse" id="main-nav">
     <ul class="navbar-nav w-auto mx-auto ssm-collection-nav">
-        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}" id="home-link">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}" id="home-link"{% if route == 'home' %} aria-current="page"{% endif %}>Home</a></li>
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="all-products-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">All Products</a>
+            <a class="nav-link dropdown-toggle{% if route == 'products' and not category %} is-current{% endif %}" href="#" id="all-products-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">All Products</a>
             <div class="dropdown-menu" aria-labelledby="all-products-link">
-                <a href="{% url 'products' %}" class="dropdown-item">All Products</a>
-                <a href="{% url 'products' %}?sort=price&amp;direction=asc" class="dropdown-item">By Price</a>
-                <a href="{% url 'products' %}?sort=rating&amp;direction=desc" class="dropdown-item">By Rating</a>
-                <a href="{% url 'products' %}?sort=category&amp;direction=asc" class="dropdown-item">By Category</a>
+                <a href="{% url 'products' %}" class="dropdown-item"{% if route == 'products' and not category and not request.GET.sort and not request.GET.q %} aria-current="page"{% endif %}>All Products</a>
+                <a href="{% url 'products' %}?sort=price&amp;direction=asc" class="dropdown-item"{% if route == 'products' and not category and not request.GET.q and request.GET.sort == 'price' and request.GET.direction == 'asc' %} aria-current="page"{% endif %}>By Price</a>
+                <a href="{% url 'products' %}?sort=rating&amp;direction=desc" class="dropdown-item"{% if route == 'products' and not category and not request.GET.q and request.GET.sort == 'rating' and request.GET.direction == 'desc' %} aria-current="page"{% endif %}>By Rating</a>
+                <a href="{% url 'products' %}?sort=category&amp;direction=asc" class="dropdown-item"{% if route == 'products' and not category and not request.GET.q and request.GET.sort == 'category' and request.GET.direction == 'asc' %} aria-current="page"{% endif %}>By Category</a>
             </div>
         </li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=massage">Massage</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=recovery">Recovery</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=wellbeing">Wellbeing</a></li>
-        <li class="nav-item"><a class="nav-link nav-for-her" href="{% url 'products' %}?category=for_her">For Her</a></li>
-        <li class="nav-item"><a class="nav-link nav-for-him" href="{% url 'products' %}?category=for_him">For Him</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=professional,massage,recovery">For Therapists</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=massage"{% if route == 'products' and category == 'massage' %} aria-current="page"{% endif %}>Massage</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=recovery"{% if route == 'products' and category == 'recovery' %} aria-current="page"{% endif %}>Recovery</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=wellbeing"{% if route == 'products' and category == 'wellbeing' %} aria-current="page"{% endif %}>Wellbeing</a></li>
+        <li class="nav-item"><a class="nav-link nav-for-her" href="{% url 'products' %}?category=for_her"{% if route == 'products' and category == 'for_her' %} aria-current="page"{% endif %}>For Her</a></li>
+        <li class="nav-item"><a class="nav-link nav-for-him" href="{% url 'products' %}?category=for_him"{% if route == 'products' and category == 'for_him' %} aria-current="page"{% endif %}>For Him</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'products' %}?category=professional,massage,recovery"{% if route == 'products' and category == 'professional,massage,recovery' %} aria-current="page"{% endif %}>For Therapists</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.resolver_match.namespace == 'community' %} is-current{% endif %}" href="{% url 'community:directory' %}"{% if request.resolver_match.namespace == 'community' and route == 'directory' %} aria-current="page"{% endif %}>Community</a></li>
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle ssm-offers-link" href="#" id="specials-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Offers</a>
+            <a class="nav-link dropdown-toggle ssm-offers-link{% if route == 'products' and category == 'new_arrivals' or route == 'products' and category == 'deals' or route == 'products' and category == 'clearance' or route == 'products' and category == 'new_arrivals,deals,clearance' %} is-current{% endif %}" href="#" id="specials-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Offers</a>
             <div class="dropdown-menu" aria-labelledby="specials-link">
-                <a href="{% url 'products' %}?category=new_arrivals" class="dropdown-item">New Arrivals</a>
-                <a href="{% url 'products' %}?category=deals" class="dropdown-item">Deals</a>
-                <a href="{% url 'products' %}?category=clearance" class="dropdown-item">Clearance</a>
-                <a href="{% url 'products' %}?category=new_arrivals,deals,clearance" class="dropdown-item">All Specials</a>
+                <a href="{% url 'products' %}?category=new_arrivals" class="dropdown-item"{% if route == 'products' and category == 'new_arrivals' %} aria-current="page"{% endif %}>New Arrivals</a>
+                <a href="{% url 'products' %}?category=deals" class="dropdown-item"{% if route == 'products' and category == 'deals' %} aria-current="page"{% endif %}>Deals</a>
+                <a href="{% url 'products' %}?category=clearance" class="dropdown-item"{% if route == 'products' and category == 'clearance' %} aria-current="page"{% endif %}>Clearance</a>
+                <a href="{% url 'products' %}?category=new_arrivals,deals,clearance" class="dropdown-item"{% if route == 'products' and category == 'new_arrivals,deals,clearance' %} aria-current="page"{% endif %}>All Specials</a>
             </div>
         </li>
     </ul>
 </div>
+{% endwith %}

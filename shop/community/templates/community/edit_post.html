@@ -1,0 +1,7 @@
+{% extends "community/base.html" %}
+{% block community_content %}
+<section class="community-card community-public-profile">
+    <h1>Edit post</h1><p>Edited posts return to moderation.</p>
+    <form method="post" class="community-form">{% csrf_token %}{% include "community/components/form.html" %}<button type="submit" class="community-button">Save post</button> <a href="{% url 'community:thread' post.pk %}">Cancel</a></form>
+</section>
+{% endblock %}

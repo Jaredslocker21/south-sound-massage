@@ -26,6 +26,7 @@ class ProductAdmin(admin.ModelAdmin):
     list_display = (
         'name',
         'category',
+        'fulfillment_type',
         'alt_tag',
         'inventory',
         'package_size',
@@ -41,7 +42,7 @@ class ProductAdmin(admin.ModelAdmin):
 
     ordering = ('name',)
     search_fields = ('name', 'sku')
-    list_filter = ('category', 'clearance', 'deals')
+    list_filter = ('category', 'fulfillment_type', 'clearance', 'deals')
     list_per_page = 50
 
 

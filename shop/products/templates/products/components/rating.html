@@ -1,0 +1,7 @@
+{% if product.rating == None %}
+    <span class="ssm-rating">No rating yet</span>
+{% elif product.rating >= 0 and product.rating <= 5 %}
+    <span class="ssm-rating"><i class="fas fa-star" aria-hidden="true"></i> <span>Rating: {{ product.rating|floatformat:2 }} / 5</span></span>
+{% else %}
+    <span class="ssm-rating">Rating unavailable</span>
+{% endif %}

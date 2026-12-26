@@ -1,0 +1,57 @@
+/* Marketing charts use the established administration theme. */
+.marketing-dashboard {
+    display: grid;
+    gap: 18px;
+    color: var(--body-fg);
+    min-width: 0;
+    font-variant-numeric: tabular-nums lining-nums;
+}
+.marketing-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.marketing-tools p, .marketing-period, .marketing-note { margin: 0; color: var(--body-quiet-color); font-size: 13px; line-height: 1.5; }
+.marketing-filters {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+    padding: 16px; border: 1px solid var(--border-color); border-radius: 9px;
+    background: var(--ssm-panel);
+}
+.marketing-filters label { flex: 1; min-width: 160px; font-size: 13px; font-weight: 600; }
+.marketing-filters select { display: block; box-sizing: border-box; margin-top: 6px; width: 100%; min-height: 44px; padding: 9px 12px; }
+.marketing-filters :is(input[type=submit], .ssm-admin-action) { min-height: 44px; box-sizing: border-box; font-size: 14px; }
+.marketing-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 12px; }
+.marketing-kpis article, .marketing-chart, .marketing-panel { background: var(--ssm-panel); border: 1px solid var(--hairline-color); border-radius: 10px; padding: 18px; min-width: 0; }
+.marketing-kpis article { display: flex; gap: 7px; flex-direction: column; }
+.marketing-kpis article span { font-size: 13px; font-weight: 600; color: var(--body-quiet-color); line-height: 1.4; }
+.marketing-kpis article strong { font-size: clamp(20px,2.4vw,27px); line-height: 1.2; overflow-wrap: anywhere; }
+.marketing-kpis article small { color: var(--body-quiet-color); font-size: 12px; }
+.marketing-charts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.marketing-chart h2, .marketing-panel h2 { font-size: 17px; font-weight: 600; line-height: 1.3; margin: 0 0 5px; }
+.marketing-chart p { font-size: 13px; margin: 0 0 12px; color: var(--body-quiet-color); }
+.marketing-graph-scroll, .marketing-table-wrap { width: 100%; overflow-x: auto; }
+.marketing-graph {
+    display: grid; grid-template-columns: repeat(var(--columns),minmax(19px,1fr)); gap: 4px;
+    min-width: calc(var(--columns) * 23px);
+}
+.marketing-column { display: flex; flex-direction: column; min-width: 0; }
+.marketing-track {
+    height: 145px; display: flex; align-items: flex-end;
+    border-bottom: 1px solid var(--border-color);
+    background: repeating-linear-gradient(to top,var(--hairline-color) 0 1px,transparent 1px 25%);
+}
+.marketing-bar { background: linear-gradient(to top,#333c91,#a483b8); width: 100%; min-width: 2px; border-radius: 3px 3px 0 0; }
+.marketing-bar.marketing-zero { min-height: 2px; background: #66518a; border-radius: 0; }
+.marketing-track.marketing-missing { background: repeating-linear-gradient(45deg,transparent 0 6px,var(--hairline-color) 6px 7px); }
+.marketing-column > span { min-height: 18px; font-size: 11px; color: var(--body-quiet-color); white-space: nowrap; padding-top: 5px; }
+.marketing-data { margin-top: 14px; }
+.marketing-data summary { color: var(--link-fg); font-size: 13px; cursor: pointer; min-height: 40px; display: list-item; padding: 9px; box-sizing: border-box; }
+.marketing-data table { width: 100%; }
+.marketing-data table td:last-child, .marketing-data table th:last-child { text-align: right; }
+.marketing-table { width: 100%; min-width: 810px; margin-top: 12px; border-spacing: 0; }
+.marketing-table :is(td,th) { font-size: 13px; padding: 9px 8px; line-height: 1.4; text-align: right; }
+.marketing-table :is(td,th):first-child { text-align: left; }
+.marketing-table td small { display: block; color: var(--body-quiet-color); margin-top: 4px; }
+.marketing-table .marketing-content-table tr :is(td,th), .marketing-content-table tr :is(td,th) { text-align: left; }
+.marketing-panel-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.marketing-panel .marketing-note { margin-top: 12px; }
+.marketing-empty { text-align: center; padding: 40px 18px; }
+.marketing-empty p { color: var(--body-quiet-color); margin: 10px 0 16px; font-size: 14px; }
+@media (max-width: 950px) { .marketing-charts { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .marketing-filters label { flex-basis: 100%; } .marketing-chart, .marketing-panel { padding: 13px; } }

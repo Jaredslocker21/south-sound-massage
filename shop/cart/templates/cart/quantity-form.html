@@ -5,7 +5,7 @@
             <!---minus Button--->
             <div class="input-group-prepend">
                 <button type="button" class="decrement-qty btn btn-sm btn-main rounded-0 decrement-qty_{{ item.item_id }} "  
-                    data-item_id="{{ item.item_id }}">
+                    data-item_id="{{ item.item_id }}" aria-label="Decrease quantity for {{ item.product.name }}">
                     <span>
                         <i class="fas fa-minus fa-sm"></i>
                     </span>
@@ -14,12 +14,12 @@
             <!---Quanitity value-->
             <input class="form-control form-control-sm qty_input id_qty_{{ item.item_id }} 
                 {{ item.item_id }}" type="number"
-                name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.inventory }}"
+                aria-label="Quantity for {{ item.product.name }}" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.inventory }}"
                 data-item_id="{{ item.item_id }}">
             <!-- plus button -->
             <div class="input-group-append">
                 <button type="button" class="increment-qty btn btn-sm btn-main rounded-0 increment-qty_{{ item.item_id }}"
-                    data-item_id="{{ item.item_id }}"data-inventory="{{ item.inventory }}">
+                    data-item_id="{{ item.item_id }}" data-inventory="{{ item.inventory }}" aria-label="Increase quantity for {{ item.product.name }}">
                     <span>
                         <i class="fas fa-plus fa-sm"></i>
                     </span>

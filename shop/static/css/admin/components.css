@@ -1,0 +1,60 @@
+/* Shared panels, tables and actions. No storefront CSS is loaded here. */
+#content .module, #content fieldset.module, #changelist .changelist-form-container {
+    background: var(--ssm-panel); border: 1px solid var(--hairline-color);
+    border-radius: 10px; box-shadow: var(--ssm-shadow);
+}
+#content .module table { border-collapse: separate; border-spacing: 0; }
+#content .module h2, #content fieldset.module h2 {
+    background: var(--primary); color: #fff; border-radius: 9px 9px 0 0;
+    padding: 11px 15px; font-weight: 600;
+}
+#content td, #content th { padding-top: 12px; padding-bottom: 12px; }
+#content table thead th { background: var(--darkened-bg); color: var(--body-fg); }
+#content tbody tr:hover { background: var(--selected-bg); }
+#content .submit-row { background: var(--ssm-panel); border: 1px solid var(--hairline-color); border-radius: 10px; padding: 14px; }
+#content input:not([type=checkbox],[type=radio],[type=submit],[type=button],[type=file],[type=hidden]), #content select, #content textarea { border-radius: 6px; border-color: var(--border-color); }
+#content input[type=submit], #content .button, #content .object-tools a, #content .submit-row a.deletelink { border-radius: 6px; text-transform: none; font-weight: 600; }
+#content .object-tools { display: flex; flex-wrap: wrap; gap: 8px; float: none; margin: 0 0 16px; }
+#content .object-tools li { float: none; margin: 0; }
+#content .object-tools a { display: block; padding: 9px 13px; }
+#content form .form-row { padding: 13px 15px; }
+#content .paginator { background: var(--ssm-panel); border-radius: 8px; padding: 12px; }
+ul.messagelist li { border-radius: 8px; margin: 12px clamp(8px,2vw,24px); }
+:focus-visible { outline: 2px solid #bd8731; outline-offset: 3px; }
+.ssm-admin-shortcuts { display: flex; flex-wrap: wrap; gap: 10px; }
+.ssm-admin-shortcuts a, .ssm-admin-action {
+    display: inline-block; padding: 10px 16px; border: 1px solid var(--border-color);
+    border-radius: 7px; background: var(--ssm-panel); color: var(--link-fg);
+    font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.ssm-admin-shortcuts a.ssm-admin-primary, .ssm-admin-action.ssm-admin-primary { background: #31385f; color: #fff; border-color: #31385f; }
+.ssm-business-sections { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 16px; }
+.ssm-business-section { min-width: 0; border: 1px solid var(--hairline-color); border-radius: 10px; background: var(--ssm-panel); overflow: hidden; }
+.ssm-business-section h2 { padding: 14px; margin: 0; background: var(--darkened-bg); font-size: 1rem; }
+.ssm-business-section ul { padding: 0; margin: 0; }
+.ssm-business-section li { list-style: none; display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--hairline-color); }
+.ssm-add-link { font-size: 12px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Order editor only. Keep other admin forms and inlines untouched. */
+.ssm-admin.app-checkout.model-order.change-form #content form .form-row {
+    padding: 8px 14px;
+}
+.ssm-admin.app-checkout.model-order.change-form #content fieldset.module {
+    margin-bottom: 12px;
+}
+.ssm-admin.app-checkout.model-order.change-form #content .form-multiline {
+    gap: 8px 20px;
+    flex-wrap: wrap;
+}
+/* Django repeats the line item's object label above its actual fields. */
+.ssm-admin.app-checkout.model-order.change-form #lineitems-group td.original p {
+    display: none;
+}
+.ssm-admin.app-checkout.model-order.change-form #lineitems-group tr.has_original td {
+    padding-block: 12px;
+    vertical-align: middle;
+}
+.ssm-admin.app-checkout.model-order.change-form #lineitems-group :is(.field-quantity,.field-unit_price,.field-lineitem_total) {
+    font-variant-numeric: tabular-nums;
+}

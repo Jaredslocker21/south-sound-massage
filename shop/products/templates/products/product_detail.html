@@ -16,42 +16,50 @@
                     <img class="card-img-top img-fluid" src="{{ product.image.url }}" alt="{{ product.alt_tag }}">
                 </a>
                 {% else %}
-                <a href="">
-                    <img class="card-img-top img-fluid" src="{{ MEDIA_URL }}noimage.png" alt="{{ product.alt_tag }}">
-                </a>
+                <img class="card-img-top img-fluid" src="{% static 'design/product-placeholder.png' %}" alt="Image unavailable">
                 {% endif %}
             </div>
         </div>
         <div class="col-12 col-md-6 col-lg-4">
             <div class="product-details-container mb-5 mt-md-5">
                 <h1 class="ssm-product-title">{{ product.name }}</h1>
-                <p class="lead mb-0 text-left font-weight-bold">{{ product.price|floatformat:2 }} SEK</p>
-                {% if product.package_size %}<p class="small text-muted mb-1">Sales unit: {{ product.package_size }}{% if product.units_per_pack %} · {{ product.units_per_pack }} units per pack{% endif %}</p>{% elif product.units_per_pack %}<p class="small text-muted mb-1">{{ product.units_per_pack }} units per pack</p>{% endif %}
-                {% if product.inventory == 0 %}
-                <p class="lead mb-0 text-left font-weight-bold text-danger">Out of Stock</p>
-                {% else %}
-                <span data-inventory="{{ product.inventory }}">{{ product.inventory }}</span>
-                {% endif %}
-                {% if product.category %}
-                <p class="small mt-1 mb-0">
-                    <a class="text-muted" href="{% url 'products' %}?category={{ product.category.name }}">
-                        <i class="fas fa-tag mr-1"></i>{{ product.category.friendly_name }}
-                    </a>
-                </p>
-                {% endif %}
-                {% if product.rating %}
-                <small class="text-muted"><i class="fas fa-star mr-1"></i>{{ product.rating }} / 5</small>
-                {% else %}
-                <small class="text-muted">No Rating</small>
-                {% endif %}
-                {% if request.user.is_staff and perms.products.change_product %}
-                <a class="btn btn-outline-secondary btn-sm" href="{% url 'edit_product' product.id %}">Edit product</a>
-                {% endif %}
-                {% if request.user.is_staff and perms.products.delete_product %}
-                <form method="post" class="d-inline" action="{% url 'delete_product' product.id %}" onsubmit="return confirm('Delete this product?');">
-                    {% csrf_token %}
-                    <button class="btn btn-outline-danger btn-sm" type="submit">Delete product</button>
-                </form>
+                <p class="ssm-price mb-0">{{ product.price|floatformat:2 }} SEK</p>
+                <div class="ssm-product-meta">
+                    {% if product.fulfillment_type == "service" %}
+                        <p class="ssm-stock-value">Service · No shipping required</p>
+                    {% elif product.package_size %}
+                        <p class="ssm-stock-value">Sales unit: {{ product.package_size }}{% if product.units_per_pack %} · {{ product.units_per_pack }} unit{{ product.units_per_pack|pluralize }} per pack{% endif %}</p>
+                    {% elif product.units_per_pack %}
+                        <p class="ssm-stock-value">{{ product.units_per_pack }} unit{{ product.units_per_pack|pluralize }} per pack</p>
+                    {% endif %}
+                    {% if product.inventory == 0 %}
+                        <p class="ssm-stock-value text-danger">{% if product.fulfillment_type == "service" %}Unavailable{% else %}Out of stock{% endif %}</p>
+                    {% else %}
+                        <p class="ssm-stock-value">{% if product.fulfillment_type == "service" %}Available purchases:{% else %}In stock:{% endif %} <strong data-inventory="{{ product.inventory }}">{{ product.inventory }}</strong></p>
+                    {% endif %}
+                    {% if product.category %}
+                        <p class="ssm-stock-value">
+                            <a class="text-muted" href="{% url 'products' %}?category={{ product.category.name }}">
+                                <i class="fas fa-tag mr-1" aria-hidden="true"></i>{{ product.category.friendly_name|default:product.category.name }}
+                            </a>
+                        </p>
+                    {% endif %}
+                    <p>{% include 'products/components/rating.html' %}</p>
+                </div>
+                {% if request.user.is_staff %}
+                    {% if perms.products.change_product or perms.products.delete_product %}
+                    <div class="ssm-product-staff-actions">
+                        {% if perms.products.change_product %}
+                            <a class="btn btn-outline-secondary btn-sm" href="{% url 'edit_product' product.id %}">Edit product</a>
+                        {% endif %}
+                        {% if perms.products.delete_product %}
+                            <form method="post" action="{% url 'delete_product' product.id %}" onsubmit="return confirm('Delete this product?');">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-danger btn-sm" type="submit">Delete product</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                    {% endif %}
                 {% endif %}
                 <p class="mt-3">{{ product.description }}</p>
                 <!-- Quantity input -->
@@ -59,23 +67,23 @@
                     {% csrf_token %}
                     <div class="form-row">
                         <div class="col-12">
-                            <p class="mt-3"><strong>Quantity:</strong></p>
+                            <label class="ssm-quantity-label mt-3 d-block" for="quantity-{{ product.id }}">Quantity</label>
                             <div class="form-group w-50">
                                 <div class="input-group input-group-{{ product.id }}">
                                     <div class="input-group-prepend">
                                         <button type="button"
-                                            class="decrement-qty btn btn-main rounded-0 decrement-qty_{{ product.id }}"
+                                            class="decrement-qty btn btn-main rounded-0 decrement-qty_{{ product.id }}" aria-label="Decrease quantity"
                                             data-item_id="{{ product.id }}">
                                             <span class="icon">
                                                 <i class="fas fa-minus"></i>
                                             </span>
                                         </button>
                                     </div>
-                                    <input class="form-control qty_input id_qty_{{ product.id }}" type="number"
+                                    <input id="quantity-{{ product.id }}" class="form-control qty_input id_qty_{{ product.id }}" type="number"
                                         name="quantity" value="1" min="1" max="{{ product.inventory|default:0 }}" data-item_id="{{ product.id }}">
                                     <div class="input-group-append">
                                         <button type="button"
-                                            class="increment-qty btn btn-main rounded-0 increment-qty_{{ product.id }}"
+                                            class="increment-qty btn btn-main rounded-0 increment-qty_{{ product.id }}" aria-label="Increase quantity"
                                             data-item_id="{{ product.id }}">
                                             <span class="icon">
                                                 <i class="fas fa-plus"></i>

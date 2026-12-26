@@ -1,0 +1,20 @@
+{% extends "community/base.html" %}
+{% block community_content %}
+<div class="community-page-heading"><h1>{% if member %}My therapist profile{% else %}Join the community{% endif %}</h1><p>Your existing South Sound account stays the same. Add only your professional details here.</p></div>
+<div class="community-feed-layout">
+    <section class="community-card">
+        {% if member %}<div class="community-author">{% include "community/components/avatar.html" with person=member %}<div><strong>{{ member.display_name }}</strong><p>{% if member.approved %}Membership approved{% else %}Awaiting approval{% endif %}</p></div></div>{% endif %}
+        <form method="post" enctype="multipart/form-data" class="community-form">
+            {% csrf_token %}{% include "community/components/form.html" %}
+            <button type="submit" class="community-button">Save profile</button>
+        </form>
+    </section>
+    <aside class="community-card community-side">
+        <h2>Your membership</h2>
+        <p>Profiles are reviewed by the South Sound team before access is granted. Changes to your profile are reviewed again.</p>
+        <h2>Directory privacy</h2>
+        <p>Your profile is not publicly listed unless you choose the directory option and your profile is approved. Account email and delivery address stay separate.</p>
+        {% if member.approved %}<a class="community-button" href="{% url 'community:feed' %}">Go to discussions</a>{% endif %}
+    </aside>
+</div>
+{% endblock %}

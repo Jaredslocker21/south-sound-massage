@@ -1,0 +1,316 @@
+/* South Sound storefront controls
+   Loaded after the original theme. No admin or community-content selectors.
+   A 44px standard target stays easy to use without oversized typography. */
+
+.ssm-shop {
+    --ssm-control-height: 44px;
+    --ssm-control-radius: 7px;
+    --ssm-control-border: #d7cecf;
+    --ssm-control-primary: var(--ssm-plum, #542d46);
+    --ssm-control-hover: var(--ssm-bordeaux, #793d50);
+    --ssm-control-ink: var(--ssm-blue, #1a237e);
+    --ssm-control-paper: #fffdfa;
+    --ssm-control-focus: #a76b30;
+    --ssm-control-font: 14px;
+}
+
+/* Shared customer-facing buttons. Keep existing semantic button colours. */
+.ssm-shop:not(.ssm-community-page) .btn,
+.ssm-shop:not(.ssm-community-page) .allauth-form-inner-content button,
+.ssm-shop:not(.ssm-community-page) .allauth-form-inner-content input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: var(--ssm-control-height);
+    padding: 9px 16px;
+    border-radius: var(--ssm-control-radius) !important; /* replaces legacy rounded-0 and pill utilities */
+    font-family: var(--ssm-font-primary);
+    font-size: var(--ssm-control-font);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: .015em;
+    text-transform: none !important;
+    vertical-align: middle;
+    white-space: normal;
+    box-shadow: none;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn-sm {
+    min-height: 38px;
+    font-size: 13px;
+    padding: 7px 12px;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn .text-uppercase {
+    text-transform: none !important;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn .font-weight-bold {
+    font-weight: 600 !important;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn .icon {
+    width: auto;
+    height: auto;
+    min-width: 13px;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn-main,
+.ssm-shop:not(.ssm-community-page) .btn-primary,
+.ssm-shop:not(.ssm-community-page) .btn-black,
+.ssm-shop:not(.ssm-community-page) .primaryAction {
+    background: var(--ssm-control-primary) !important;
+    border-color: var(--ssm-control-primary);
+    color: #fff8ef !important;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn-main:hover:not(:disabled):not(.disabled),
+.ssm-shop:not(.ssm-community-page) .btn-primary:hover:not(:disabled):not(.disabled),
+.ssm-shop:not(.ssm-community-page) .btn-black:hover:not(:disabled):not(.disabled),
+.ssm-shop:not(.ssm-community-page) .primaryAction:hover:not(:disabled) {
+    background: var(--ssm-control-hover) !important;
+    border-color: var(--ssm-control-hover);
+    color: #fff !important;
+    box-shadow: none;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn-outline-secondary {
+    background: transparent;
+    color: #4c4652;
+    border-color: var(--ssm-control-border);
+}
+.ssm-shop:not(.ssm-community-page) .btn-outline-secondary:hover:not(:disabled) {
+    background: #f0ecea;
+    color: #2f2935;
+    border-color: #b7a9ac;
+}
+.ssm-shop:not(.ssm-community-page) .btn-outline-danger {
+    background: transparent;
+    color: #a03042;
+    border-color: #dab6bc;
+}
+.ssm-shop:not(.ssm-community-page) .btn-outline-danger:hover:not(:disabled) {
+    background: #f9eeef;
+    color: #8a2637;
+    border-color: #bb7884;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn:not(:disabled):not(.disabled):focus-visible,
+.ssm-shop:not(.ssm-community-page) .allauth-form-inner-content button:focus-visible,
+.ssm-shop .shop-header :is(a, button, input):focus-visible {
+    outline: 2px solid var(--ssm-control-focus);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.ssm-shop:not(.ssm-community-page) .btn:disabled,
+.ssm-shop:not(.ssm-community-page) .btn.disabled,
+.ssm-shop:not(.ssm-community-page) .allauth-form-inner-content button:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Back/continue links: a balanced secondary action instead of a large label. */
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page, .ssm-checkout-page) a.btn.rounded-0:not(.btn-main):not([class*="btn-outline"]) {
+    border: 1px solid var(--ssm-control-border);
+    color: var(--ssm-control-ink);
+    background: transparent;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page, .ssm-checkout-page) a.btn.rounded-0:not(.btn-main):not([class*="btn-outline"]):hover {
+    background: #f3eeec;
+    color: var(--ssm-control-ink) !important;
+    border-color: #b8a8aa;
+    box-shadow: none;
+}
+
+/* Keep quantity, Add to Cart and Keep Shopping together on product pages. */
+.ssm-shop.ssm-product-detail .form-row > div:has(> input.btn[type="submit"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+.ssm-shop.ssm-product-detail .form-row > div:has(> input.btn[type="submit"]) > .btn {
+    margin-top: 0 !important;
+}
+
+/* Integrated quantity selector: three clear 44px targets, one slim outline.
+   Existing form names, IDs, data attributes and JavaScript remain unchanged. */
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 144px;
+    max-width: 100%;
+    min-width: 134px;
+    border: 1px solid var(--ssm-control-border);
+    border-radius: var(--ssm-control-radius);
+    background: var(--ssm-control-paper);
+    vertical-align: middle;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) > :is(.input-group-prepend, .input-group-append) {
+    flex: 0 0 44px;
+    margin: 0;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) :is(.increment-qty, .decrement-qty) {
+    width: 44px;
+    height: var(--ssm-control-height);
+    min-height: var(--ssm-control-height);
+    padding: 0;
+    border: 0;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--ssm-control-primary) !important;
+    box-shadow: none;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) .decrement-qty {
+    border-radius: 6px 0 0 6px !important;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) .increment-qty {
+    border-radius: 0 6px 6px 0 !important;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) :is(.increment-qty, .decrement-qty):hover:not(:disabled) {
+    background: #ede5e8 !important;
+    color: var(--ssm-control-primary) !important;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) :is(.increment-qty, .decrement-qty):disabled {
+    background: transparent !important;
+    color: #9c9398 !important;
+    opacity: 1;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group > .qty_input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: var(--ssm-control-height);
+    padding: 0 4px;
+    border: 0;
+    border-inline: 1px solid var(--ssm-control-border);
+    border-radius: 0;
+    text-align: center;
+    font: 500 14px/1.35 var(--ssm-font-primary);
+    color: #26202a;
+    background: transparent;
+    box-shadow: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .qty_input::-webkit-outer-spin-button,
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .qty_input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.ssm-shop:is(.ssm-product-detail, .ssm-cart-page) .input-group:has(> .qty_input) :is(button, input):focus-visible {
+    outline: 2px solid var(--ssm-control-focus);
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+/* Header components are shared by all storefront pages, including community. */
+.ssm-shop .ssm-account-nav #topnav {
+    padding-block: 15px;
+}
+.ssm-shop .ssm-account-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.ssm-shop .ssm-account-nav .ssm-nav-action {
+    flex-direction: row;
+    gap: 8px;
+    min-height: var(--ssm-control-height);
+    padding: 8px 11px;
+    border: 1px solid transparent;
+    border-radius: var(--ssm-control-radius);
+    color: var(--ssm-control-ink);
+}
+.ssm-shop .ssm-account-nav .ssm-nav-action i {
+    font-size: 18px;
+    line-height: 1;
+}
+.ssm-shop .ssm-account-nav .ssm-nav-action span {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.ssm-shop .ssm-account-nav .ssm-nav-action:hover,
+.ssm-shop .ssm-account-nav .ssm-nav-action[aria-expanded="true"] {
+    background: #f3eeec;
+    border-color: #e4dad9;
+}
+.ssm-shop .ssm-search-group {
+    padding: 3px;
+    border-radius: 8px;
+}
+.ssm-shop .ssm-search-input {
+    height: 44px;
+    padding-inline: 12px;
+    border-radius: 6px;
+}
+.ssm-shop .ssm-search-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--ssm-control-primary);
+    color: #fff8ef;
+}
+.ssm-shop .ssm-search-button:hover:not(:disabled) {
+    background: var(--ssm-control-hover);
+    color: #fff;
+}
+
+/* The mobile header keeps its compact stacked labels so nothing overflows. */
+@media (max-width: 991px) {
+    .ssm-shop .shop-header .navbar > ul {
+        margin: 0;
+        padding: 0;
+    }
+    .ssm-shop .shop-header .navbar > ul > li {
+        margin: 0 2px;
+    }
+    .ssm-shop .shop-header .navbar > ul > li > .nav-link {
+        box-sizing: border-box;
+        min-width: 44px;
+        min-height: 48px;
+        padding: 5px 6px;
+        border-radius: var(--ssm-control-radius);
+        color: var(--ssm-control-ink) !important;
+    }
+    .ssm-shop .shop-header .navbar > ul > li > .nav-link:hover,
+    .ssm-shop .shop-header .navbar > ul > li > .nav-link[aria-expanded="true"] {
+        background: #f3eeec;
+    }
+    .ssm-shop .shop-header .navbar > ul > li > .nav-link i {
+        font-size: 17px;
+        line-height: 1.25;
+    }
+    .ssm-shop .shop-header .navbar > ul > li > .nav-link p {
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+    .ssm-shop .shop-header .navbar-toggler {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 7px;
+        border-radius: var(--ssm-control-radius);
+    }
+}
+@media (pointer: coarse) {
+    .ssm-shop:not(.ssm-community-page) .btn-sm {
+        min-height: var(--ssm-control-height);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ssm-shop:not(.ssm-community-page) .btn,
+    .ssm-shop .ssm-nav-action,
+    .ssm-shop .ssm-search-button {
+        transition: none;
+    }
+}

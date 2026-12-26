@@ -13,10 +13,11 @@
         {% include 'includes/study06-category-banner.html' %}
         <div class="row">
             <div class="product-container col-10 offset-1">
-                <div class="row mt-1 mb-2">
+                <div class="row ssm-catalog-toolbar mt-1 mb-2">
                     <div class="col-12 col-md-6 my-auto order-md-last d-flex justify-content-center justify-content-md-end">
                         <div class="sort-select-wrapper w-50">
-                            <select id="sort-selector" class="custom-select custom-select-sm rounded-0 border border-{% if current_sorting != 'None_None' %}info{% else %}black{% endif %}">
+                            <label for="sort-selector" class="ssm-sort-label">Sort products</label>
+                            <select id="sort-selector" class="custom-select{% if current_sorting != 'None_None' %} ssm-selected{% endif %}">
                                 <option value="reset" {% if current_sorting == 'None_None' %}selected{% endif %}>Sort by...</option>
                                 <option value="price_asc" {% if current_sorting == 'price_asc' %}selected{% endif %}>Price (low to high)</option>
                                 <option value="price_desc" {% if current_sorting == 'price_desc' %}selected{% endif %}>Price (high to low)</option>
@@ -30,17 +31,17 @@
                         </div>
                     </div>
                     <div class="col-12 col-md-6 order-md-first">
-                        <p class="text-muted mt-3 text-center text-md-left">
+                        <p class="ssm-catalog-count mt-3 text-center text-md-left">
                             {% if search_term or current_categories or current_sorting != 'None_None' %}
                                 <span class="small"><a href="{% url 'products' %}">Products Home</a> | </span>
                             {% endif %}
-                            {{ products|length }} Products{% if search_term %} found for <strong>"{{ search_term }}"</strong>{% endif %}
+                            {{ products|length }} product{{ products|length|pluralize }}{% if search_term %} found for <strong>"{{ search_term }}"</strong>{% endif %}
                         </p>
                     </div>
                 </div>
-                <div class="row">
+                <div class="ssm-product-grid">
                     {% for product in products %}
-                        <div class="col-sm-6 col-md-6 col-lg-4 col-xl-3">
+                        <div class="ssm-product-tile">
                             <div class="card h-100 border-0">
                                 {% if product.image %}
                                 <a href="{% url 'product_detail' product.id %}">
@@ -48,15 +49,15 @@
                                 </a>
                                 {% else %}
                                 <a href="{% url 'product_detail' product.id %}">
-                                    <img class="card-img-top img-fluid" src="{{ MEDIA_URL }}noimage.png" alt="{{ product.alt_tag}}">
+                                    <img class="card-img-top img-fluid" src="{% static 'design/product-placeholder.png' %}" alt="Image unavailable">
                                 </a>
                                 {% endif %}
                                 <div class="card-footer bg-white pt-0 border-0 text-left">
                                     <div class="row">
                                         <div class="col">
-                                            <p class="mb-0">{{ product.name }}</p>
-                                            <p class="lead mb-0 text-left font-weight-bold">{{ product.price|floatformat:2 }} SEK</p>
-                                            <p class="small mt-1 mb-0">{{ product.inventory }} Items In stock</p>
+                                            <p class="ssm-catalog-product-name"><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></p>
+                                            <p class="ssm-price mb-0">{{ product.price|floatformat:2 }} SEK</p>
+                                            <p class="ssm-stock-value mt-1 mb-0">{% if product.inventory %}In stock: {{ product.inventory }}{% else %}Out of stock{% endif %}</p>
                                             {% if product.category %}
                                             <p class="small mt-1 mb-0">
                                                 <a class="text-muted" href="{% url 'products' %}?category={{ product.category.name }}">
@@ -64,38 +65,14 @@
                                                 </a>
                                             </p>
                                             {% endif %}
-                                            {% if product.rating %}
-                                                <small class="text-muted"><i class="fas fa-star mr-1"></i>{{ product.rating }} / 5</small>
-                                            {% else %}
-                                                <small class="text-muted">No Rating</small>
-                                            {% endif %}
+                                            {% include 'products/components/rating.html' %}
                                             
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        {% if forloop.counter|divisibleby:1 %}
-                            <div class="col-12 d-sm-none mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}                        
-                        {% if forloop.counter|divisibleby:2 %}
-                            <div class="col-12 d-none d-sm-block d-md-block d-lg-none mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}
-                        {% if forloop.counter|divisibleby:3 %}
-                            <div class="col-12 d-none d-lg-block d-xl-none mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}
-                        {% if forloop.counter|divisibleby:4 %}
-                            <div class="col-12 d-none d-xl-block mb-5">
-                                <hr>
-                            </div>
-                        {% endif %}
-                    {% empty %}<div class="col-12 py-5 text-center">No products found. <a href="{% url 'products' %}">Explore all products</a></div>{% endfor %}
+                    {% empty %}<div class="ssm-product-grid-empty py-5 text-center">No products found. <a href="{% url 'products' %}">Explore all products</a></div>{% endfor %}
                 </div>
             </div>
         </div>

@@ -1,0 +1,74 @@
+<div class="ssm-inventory-table" tabindex="0" role="region" aria-label="Product inventory">
+    <table class="ssm-inventory-results">
+        <thead>
+            <tr>
+                <th scope="col">Product / SKU</th>
+                <th scope="col">Category</th>
+                <th class="ssm-number" scope="col">Price (SEK)</th>
+                <th scope="col">Availability</th>
+                <th scope="col">Local stock</th>
+                {% if can_view_supplier %}<th scope="col">Supplier (staging)</th>{% endif %}
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for product in page %}
+            <tr>
+                <td>
+                    <div class="ssm-inventory-product">
+                        {% if product.image %}<img src="{{ product.image.url }}" alt="" loading="lazy">{% endif %}
+                        <div>
+                            <a href="{% url 'product_detail' product.pk %}"><strong>{{ product.name }}</strong></a>
+                            <small>{{ product.sku|default:"No SKU" }}</small>
+                            {% if product.package_size %}<small>{{ product.package_size }}</small>{% endif %}
+                            {% if product.units_per_pack %}<small>{{ product.units_per_pack }} units per pack</small>{% endif %}
+                        </div>
+                    </div>
+                </td>
+                <td>{% if product.category %}{{ product.category.friendly_name|default:product.category.name }}{% else %}—{% endif %}</td>
+                <td class="ssm-inventory-price">{{ product.price|floatformat:2 }}</td>
+                <td>
+                    {% if product.inventory == 0 or product.price <= 0 %}
+                        <span class="ssm-inventory-status ssm-unavailable">Unavailable</span>
+                    {% elif product.inventory <= 5 %}
+                        <span class="ssm-inventory-status ssm-low">Low stock</span>
+                    {% else %}
+                        <span class="ssm-inventory-status ssm-available">In stock</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if perms.products.change_product %}
+                    <form class="ssm-inventory-stock" method="post" action="{% url 'update_stock' product.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="previous_inventory" value="{{ product.inventory }}">
+                        <input type="hidden" name="q" value="{{ query }}">
+                        <input type="hidden" name="category" value="{{ selected_category }}">
+                        <input type="hidden" name="stock" value="{{ selected_stock }}">
+                        <input type="hidden" name="page" value="{{ page.number }}">
+                        <input class="form-control" aria-label="Stock for {{ product.name }}" type="number" min="0" max="32767" step="1" name="inventory" value="{{ product.inventory }}" required>
+                        <button class="ssm-admin-action" type="submit">Save</button>
+                    </form>
+                    {% else %}{{ product.inventory }}{% endif %}
+                </td>
+                {% if can_view_supplier %}
+                <td class="ssm-supplier-cell">
+                    {% for listing in product.supplier_listings.all %}
+                        <a href="{% url 'admin:products_supplierlisting_change' listing.pk %}"><strong>{{ listing.supplier.name }}</strong> · {{ listing.supplier_sku }}</a>
+                        <small>Stock: {{ listing.supplier_stock|default_if_none:"Unknown" }} · Cost: {{ listing.supplier_cost_sek|default_if_none:"Unknown" }} SEK</small>
+                        <small>{% if listing.reviewed %}Reviewed{% else %}Unreviewed{% endif %} · Never counted as local stock</small>
+                    {% empty %}—{% endfor %}
+                </td>
+                {% endif %}
+                <td>
+                    <div class="ssm-inventory-actions">
+                        {% if perms.products.change_product %}<a class="ssm-admin-action" href="{% url 'edit_product' product.pk %}">Edit</a>{% endif %}
+                        <a class="ssm-admin-action" href="{% url 'product_detail' product.pk %}">View</a>
+                    </div>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="{% if can_view_supplier %}7{% else %}6{% endif %}">No products match your filters.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

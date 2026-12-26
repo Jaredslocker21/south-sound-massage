@@ -12,10 +12,13 @@ class OrderForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         """
-        Add placeholders and classes, remove auto-generated
-        labels and set autofocus on first field
+        Add visible labels, placeholders and classes, and autofocus the first field.
         """
+        requires_shipping = kwargs.pop('requires_shipping', True)
         super().__init__(*args, **kwargs)
+        if not requires_shipping:
+            for field in ('street_address1', 'street_address2', 'town_or_city', 'postcode'):
+                self.fields[field].required = False
         placeholders = {
             'full_name': 'Full Name',
             'email': 'Email Address',
@@ -36,4 +39,4 @@ class OrderForm(forms.ModelForm):
                     placeholder = placeholders[field]
                 self.fields[field].widget.attrs['placeholder'] = placeholder
             self.fields[field].widget.attrs['class'] = 'stripe-style-input'
-            self.fields[field].label = False
+            self.fields[field].label = placeholders[field]

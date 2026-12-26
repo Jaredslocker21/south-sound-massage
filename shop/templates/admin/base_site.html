@@ -1,11 +1,23 @@
 {% extends "admin/base.html" %}
-{% load i18n static %}
-{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | South Sound Administration{% endblock %}
+{% load i18n static admin_navigation %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{% business_title %} | South Sound Administration{% endblock %}
+{% block bodyclass %}{{ block.super }} ssm-admin{% endblock %}
 {% block branding %}
 <div id="site-name" class="ssm-admin-brand">
-  <a href="{% url 'admin:index' %}"><span class="ssm-admin-wordmark">SOUTH SOUND</span><span class="ssm-admin-brand-caption">MASSAGE &amp; SUPPLY · ADMINISTRATION</span></a>
+    <a href="{% url 'admin:index' %}">
+        <span class="ssm-admin-wordmark">SOUTH SOUND</span>
+        <span class="ssm-admin-brand-caption">MASSAGE &amp; SUPPLY · ADMINISTRATION</span>
+    </a>
 </div>
 {% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
 {% endblock %}
-{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/south-sound-admin.css' %}">{% endblock %}
-{% block nav-global %}{% endblock %}
+{% block responsive %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/south-sound-admin.css' %}">
+{% endblock %}
+{% block extrahead %}{{ block.super }}<script src="{% static 'js/admin/navigation.js' %}" defer></script>{% endblock %}
+{% block nav-global %}
+    {% if has_permission %}{% include "admin/components/navigation.html" %}{% endif %}
+{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% if title %}<h1>{% business_title %}</h1>{% endif %}{% endblock %}

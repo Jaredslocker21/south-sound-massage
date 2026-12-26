@@ -1,5 +1,6 @@
+{% load static %}
 {% if item.product.image %}
 <img class="img-fluid rounded" src="{{ item.product.image.url }}" alt="{{ item.product.alt_tag }}">
 {% else %}
-<img class="img-fluid rounded" src="{{ MEDIA_URL }}noimage.png" alt="{{ item.product.name }}">
+<img class="img-fluid rounded" src="{% static 'design/product-placeholder.png' %}" alt="Image unavailable">
 {% endif %}

@@ -1,0 +1,64 @@
+/* Header, navigation and full-width workspace. Native Django behavior retained. */
+#header {
+    padding: 18px clamp(16px, 2.5vw, 36px) 0;
+    border-bottom: 3px solid #d5ab64;
+    gap: 14px;
+    flex-wrap: wrap;
+    overflow: visible;
+}
+#site-name.ssm-admin-brand { margin: 0; padding: 0; line-height: 1.15; font-size: inherit; }
+.ssm-admin-brand a { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: #fff; }
+.ssm-admin-wordmark { font: 400 clamp(22px, 3vw, 32px)/1.1 Georgia, serif; letter-spacing: .11em; }
+.ssm-admin-brand-caption { font: 600 10px/1.3 var(--font-family-primary); letter-spacing: .15em; color: #fecb67; }
+#user-tools { font-size: 12px; line-height: 1.8; }
+.ssm-admin-nav {
+    flex: 1 0 100%; min-width: 0; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 6px; padding: 9px 0; border-top: 1px solid #ffffff26;
+}
+.ssm-admin-menu { position: relative; }
+.ssm-admin-nav-link, .ssm-admin-menu summary {
+    display: block; padding: 9px 12px; color: #f8e1ae; cursor: pointer;
+    font-size: .875rem; font-weight: 600; border-radius: 6px;
+}
+.ssm-admin-menu summary { list-style: none; }
+.ssm-admin-menu summary::-webkit-details-marker { display: none; }
+.ssm-admin-menu summary::after { content: " ▾"; }
+.ssm-admin-menu[open] summary, .ssm-admin-nav-link[aria-current], .ssm-admin-nav-link:hover { background: #ffffff19; color: #fff; }
+.ssm-admin-menu-items {
+    position: absolute; top: 100%; left: 0; z-index: 20; min-width: 210px;
+    background: var(--ssm-panel); border: 1px solid var(--border-color);
+    border-radius: 8px; padding: 6px; box-shadow: 0 12px 30px #0003;
+}
+#header .ssm-admin-menu-items a { display: block; padding: 11px 12px; color: var(--link-fg); border-radius: 5px; }
+#header .ssm-admin-menu-items a:hover, #header .ssm-admin-menu-items a:focus-visible { background: var(--selected-bg); }
+.ssm-admin-menu:last-child .ssm-admin-menu-items { left: auto; right: 0; }
+#main > main.content { min-width: 0; width: 100%; flex: 1 1 100%; }
+body:not(.login) #content {
+    box-sizing: border-box; width: 100%; max-width: none; min-width: 0;
+    margin: 0; padding: clamp(16px, 2.5vw, 36px);
+}
+body:not(.login) #content-main { width: 100%; min-width: 0; float: none; }
+div.breadcrumbs { padding: 12px clamp(16px, 2.5vw, 36px); font-size: 12px; border-bottom: 1px solid var(--hairline-color); }
+#content h1 { font: 400 clamp(26px, 3vw, 38px)/1.15 Georgia, serif; color: var(--body-loud-color); margin: 0 0 20px; }
+#content h2 { color: var(--body-fg); }
+.dashboard #content { display: block; }
+.dashboard #content-main { display: grid; gap: 20px; }
+.dashboard #content-related {
+    float: none; width: 100%; max-width: none; margin: 24px 0 0; position: static;
+    background: var(--ssm-panel); border-radius: 12px; border: 1px solid var(--hairline-color);
+}
+.dashboard #content-related .module { border: none; box-shadow: none; }
+.dashboard #content-related .module h2 { color: var(--body-fg); background: var(--darkened-bg); }
+.dashboard #content > br.clear { display: none; }
+.login #container { background: var(--ssm-panel); border-radius: 14px; border: 1px solid var(--hairline-color); box-shadow: var(--ssm-shadow); overflow: hidden; }
+.login #header { justify-content: center; text-align: center; padding: 20px 12px; }
+.login #content { padding: 24px; }
+@media (max-width: 850px) {
+    .ssm-admin-menu-items { position: static; min-width: 0; box-shadow: none; }
+    .ssm-admin-nav { align-items: flex-start; }
+    .ssm-admin-menu:last-child .ssm-admin-menu-items { right: auto; }
+}
+@media (max-width: 1024px) {
+    #header { flex-direction: row; align-items: flex-start; }
+    .ssm-admin-nav { flex-basis: 100%; width: 100%; }
+}

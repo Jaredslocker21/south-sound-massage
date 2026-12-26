@@ -1,0 +1,9 @@
+{% extends "admin/base_site.html" %}
+{% load static sales_dashboard %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/sales-dashboard.css' %}">{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Overview</a> &rsaquo; Sales &amp; Orders &rsaquo; Sales</div>{% endblock %}
+{% block content %}
+<div id="content-main">
+    {% sales_dashboard %}
+</div>
+{% endblock %}

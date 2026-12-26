@@ -1,0 +1,31 @@
+{% extends "admin/change_list.html" %}
+{% load admin_urls %}
+{% block content_title %}
+    <div class="ssm-marketing-heading">
+        <h1>Promotional Banners</h1>
+        <p>Manage the three images and captions in each promotional banner set.</p>
+    </div>
+{% endblock %}
+{% block object-tools-items %}
+    {% if has_add_permission %}
+        <li><a href="{% url opts|admin_urlname:'add' %}" class="addlink">Add banner set</a></li>
+    {% endif %}
+{% endblock %}
+{% block search %}
+    {{ block.super }}
+    {% include "admin/offers/components/storefront_notice.html" %}
+    {% if not cl.result_count %}
+        <section class="ssm-marketing-empty" aria-label="Banner sets">
+            {% if cl.full_result_count %}
+                <h2>No matching banner sets</h2>
+                <p>Try a different caption search or clear the search.</p>
+            {% else %}
+                <h2>Create your first banner set</h2>
+                <p>Upload up to three images and enter their captions. You can then edit and preview them here.</p>
+                {% if has_add_permission %}
+                    <a class="ssm-admin-action ssm-admin-primary" href="{% url opts|admin_urlname:'add' %}">Add banner set</a>
+                {% endif %}
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

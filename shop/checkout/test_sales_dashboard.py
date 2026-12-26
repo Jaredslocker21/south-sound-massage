@@ -65,6 +65,10 @@ class SalesDashboardTests(TestCase):
         self.assertContains(response,'110.00 SEK')
         self.assertContains(response,'Example massage oil')
         self.assertNotContains(response,'private@example.invalid')
+        sales = self.client.get(reverse('admin:checkout_sales'), {'sales_period': '7'})
+        self.assertContains(sales, '110.00 SEK')
+        self.assertContains(sales, 'Example massage oil')
+        self.assertNotContains(sales, 'private@example.invalid')
         response=self.client.post(reverse('admin:checkout_order_changelist'),{
             'action':'export_verified_sales','_selected_action':[paid.pk,pending.pk]})
         self.assertEqual(response.status_code,200)

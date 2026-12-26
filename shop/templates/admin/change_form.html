@@ -1,0 +1,10 @@
+{% extends "admin/change_form.html" %}
+{% load admin_urls admin_navigation %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Overview</a>
+    &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_label|business_app }}</a>
+    &rsaquo; {% if has_view_permission %}<a href="{% url opts|admin_urlname:'changelist' %}">{{ opts|business_model }}</a>{% else %}{{ opts|business_model }}{% endif %}
+    &rsaquo; {% if add %}Add{% else %}{{ original|truncatewords:18 }}{% endif %}
+</div>
+{% endblock %}

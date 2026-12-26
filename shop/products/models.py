@@ -24,6 +24,12 @@ class Category(models.Model):
 
 
 class Product(models.Model):
+    class FulfillmentType(models.TextChoices):
+        PHYSICAL = 'physical', 'Physical product (ships)'
+        SERVICE = 'service', 'Service (no shipping)'
+
+    fulfillment_type = models.CharField(max_length=8, choices=FulfillmentType.choices,
+        default=FulfillmentType.PHYSICAL, help_text='Services are purchased without shipping; appointments are arranged separately.')
     category = models.ForeignKey(
         'Category', null=True, blank=True, on_delete=models.SET_NULL)
     sku = models.CharField(max_length=254, null=True, blank=True)

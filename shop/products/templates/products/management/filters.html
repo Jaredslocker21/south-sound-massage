@@ -1,0 +1,29 @@
+<form method="get" class="ssm-inventory-filters">
+    <label>
+        Search products
+        <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Product name or SKU">
+    </label>
+    <label>
+        Category
+        <select class="form-control" name="category">
+            <option value="">All categories</option>
+            <option value="none" {% if selected_category == 'none' %}selected{% endif %}>Uncategorised</option>
+            {% for category in categories %}
+                <option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:"s" %}selected{% endif %}>
+                    {{ category.friendly_name|default:category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        Stock
+        <select class="form-control" name="stock">
+            <option value="">All stock</option>
+            <option value="available" {% if selected_stock == 'available' %}selected{% endif %}>Available</option>
+            <option value="low" {% if selected_stock == 'low' %}selected{% endif %}>Low stock (1–5)</option>
+            <option value="unavailable" {% if selected_stock == 'unavailable' %}selected{% endif %}>Unavailable</option>
+        </select>
+    </label>
+    <button class="ssm-admin-action ssm-admin-primary" type="submit">Filter</button>
+    <a href="{% url 'manage_products' %}" class="ssm-admin-action">Reset</a>
+</form>

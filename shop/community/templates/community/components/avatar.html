@@ -1,0 +1,4 @@
+<span class="community-avatar" aria-hidden="true">
+    {% if person.photo %}<img src="{% url 'community:photo' person.pk %}" alt="">
+    {% else %}{{ person.display_name|slice:":1"|upper }}{% endif %}
+</span>

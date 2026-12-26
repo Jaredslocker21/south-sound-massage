@@ -34,7 +34,7 @@
     <meta name="keywords"
           content="massage, massage supplies, recovery, wellness, mobility, Sweden, Lund">
 
-    <meta name="theme-color" content="#FFF8EF">
+    <meta name="theme-color" content="#FFFFFF">
 
     <!-- Prevent search engine indexing during development -->
     <meta name="robots" content="noindex, nofollow">
@@ -92,8 +92,11 @@
 
 
     <link rel="stylesheet" href="{% static 'css/study06-catalog.css' %}">
+    <link rel="stylesheet" href="{% static 'css/storefront-controls.css' %}">
     {% block extra_css %}
     {% endblock %}
+    <link rel="stylesheet" href="{% static 'css/shared-controls.css' %}">
+    <link rel="stylesheet" href="{% static 'css/storefront-signature.css' %}">
 
 
     {% block corejs %}
@@ -147,7 +150,7 @@
 
     <header class="container-fluid shop-header">
 
-        <a class="ssm-mobile-wordmark" href="{% url 'home' %}">South Sound <span class="sr-only">Massage Supply</span></a>
+        {% include 'includes/brand/wordmark.html' with wordmark_class='ssm-mobile-wordmark' %}
 
         {% include 'includes/main-nav.html' %}
 
