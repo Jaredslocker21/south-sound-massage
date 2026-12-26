@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth import get_user_model
 from .models import UserProfile
 
 
@@ -9,7 +10,7 @@ class UserProfileForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         """
-        Add visible labels, placeholders and classes, and autofocus the first field.
+        Add visible labels, placeholders and classes,.
         """
         super().__init__(*args, **kwargs)
         placeholders = {
@@ -21,7 +22,6 @@ class UserProfileForm(forms.ModelForm):
             'default_country': 'Country',
         }
 
-        self.fields['default_phone_number'].widget.attrs['autofocus'] = True
         for field in self.fields:
             if field != 'default_country':
                 if self.fields[field].required:
@@ -32,3 +32,14 @@ class UserProfileForm(forms.ModelForm):
             self.fields[field].widget.attrs[
                 'class'] = 'border-black rounded-0 profile-form-input'
             self.fields[field].label = placeholders[field]
+
+
+class CustomerNameForm(forms.ModelForm):
+    class Meta:
+        model = get_user_model()
+        fields = ('first_name', 'last_name')
+        labels = {'first_name': 'First and middle names', 'last_name': 'Surname'}
+        widgets = {
+            'first_name': forms.TextInput(attrs={'autocomplete': 'given-name'}),
+            'last_name': forms.TextInput(attrs={'autocomplete': 'family-name'}),
+        }

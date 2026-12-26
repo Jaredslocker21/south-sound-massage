@@ -28,7 +28,9 @@ def create_or_update_user_profile(sender, instance, created, **kwargs):
     """
     Create or update the user profile
     """
-    if created:
-        UserProfile.objects.create(user=instance)
-    # Existing users: just save the profile
-    instance.userprofile.save()
+    if kwargs.get('raw'):
+        return
+    # The OneToOneField enforces one profile. Repair a missing legacy profile
+    # on the normal user save (including password reset or login), but never
+    # overwrite an existing customer's saved delivery information.
+    UserProfile.objects.get_or_create(user=instance)

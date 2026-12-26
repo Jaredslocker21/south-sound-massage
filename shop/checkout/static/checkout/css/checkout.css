@@ -75,3 +75,15 @@ select option[value=""] {
     height: auto;
     box-shadow: none;
 }
+
+
+.ssm-checkout-page .ssm-checkout-summary .row > div { min-width: 0; overflow-wrap: anywhere; }
+.ssm-checkout-page .ssm-checkout-amount { font-variant-numeric: tabular-nums; }
+.ssm-checkout-page .ssm-checkout-charge { font-size: .95rem; color: #25213b; }
+.ssm-checkout-page .order-confirmation-wrapper { overflow-wrap: anywhere; }
+@media (max-width: 575px) {
+    .ssm-checkout-page .ssm-checkout-summary .row > .col-3 { flex: 0 0 33.333%; max-width: 33.333%; }
+    .ssm-checkout-page .ssm-checkout-summary .row > .col-7 { flex: 0 0 50%; max-width: 50%; }
+    .ssm-checkout-page .submit-button { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+    .ssm-checkout-page .ssm-checkout-charge { flex: 0 0 100%; }
+}

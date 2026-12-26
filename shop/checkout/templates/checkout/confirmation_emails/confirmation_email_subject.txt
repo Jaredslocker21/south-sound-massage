@@ -1,1 +1,1 @@
-South Sound Massage & Supply — Order {{ order.order_number }}
+{% if order.is_public_test %}[TEST — no real payment] {% endif %}South Sound Massage & Supply — Order {{ order.order_number }}

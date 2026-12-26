@@ -1,0 +1,57 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Payment confirmation | South Sound Massage &amp; Supply</title>
+    <link rel="stylesheet" href="{% static 'checkout/css/payment-confirmation.css' %}">
+    <script src="{% static 'checkout/js/payment-confirmation.js' %}" defer></script>
+</head>
+<body>
+<main class="confirmation">
+    <nav class="actions" aria-label="Confirmation actions">
+        {% if admin_confirmation %}
+        <a href="{% url 'admin:checkout_order_change' order.pk %}">Back to order</a>
+        {% else %}
+        <a href="{% url 'checkout_success' order.order_number %}">Back to order</a>
+        {% endif %}
+        <button type="button" id="print-confirmation">Print / Save PDF</button>
+    </nav>
+    <header>
+        <p class="wordmark">South Sound</p>
+        <p class="brand-caption">Massage &amp; Supply</p>
+        <h1>{% if order.is_public_test %}Test payment confirmation{% else %}Payment confirmation{% endif %}</h1>
+        {% if order.is_public_test %}<p class="test-notice">SANDBOX — NO REAL PAYMENT OR FULFILLMENT</p>{% endif %}
+        <dl class="metadata">
+            <dt>Order number</dt><dd>{{ order.order_number }}</dd>
+            <dt>Order date</dt><dd>{{ order.date|date:"j M Y, H:i T" }}</dd>
+            <dt>Customer</dt><dd>{{ order.full_name }}</dd>
+            <dt>Payment status</dt><dd>{% if order.is_public_test %}Verified test payment{% else %}Verified payment{% endif %}{% if order.refunded_total %} · {{ order.refund_status }}{% endif %}</dd>
+        </dl>
+    </header>
+    <table>
+        <thead><tr><th scope="col">Item</th><th scope="col" class="number">Qty</th><th scope="col" class="number">Amount (SEK)</th></tr></thead>
+        <tbody>
+            {% for item in order.lineitems.all %}
+            <tr><td>{{ item.product.name }}</td><td class="number">{{ item.quantity }}</td><td class="number">{{ item.lineitem_total|floatformat:2 }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <dl class="totals">
+        <dt>Subtotal</dt><dd>{{ order.order_total|floatformat:2 }} SEK</dd>
+        <dt>Delivery</dt><dd>{% if order.requires_shipping %}{{ order.delivery_cost|floatformat:2 }} SEK{% else %}Not required{% endif %}</dd>
+        <dt>Total {% if order.is_public_test %}(simulated){% else %}paid{% endif %}</dt><dd>{{ order.grand_total|floatformat:2 }} SEK</dd>
+        {% if order.refunded_total %}
+        <dt>Refunded{% if order.is_public_test %} (simulated){% endif %}</dt><dd>{{ order.refunded_total|floatformat:2 }} SEK</dd>
+        <dt>Remaining paid amount</dt><dd>{{ order.net_paid_total|floatformat:2 }} SEK</dd>
+        {% endif %}
+    </dl>
+    <footer>
+        <p>For assistance: <a href="{% url 'contact' %}">southsoundmassage.se/shop/contact/</a>.</p>
+        <p>This confirms the recorded order and payment status. It is not a VAT invoice or fiscal receipt.</p>
+    </footer>
+</main>
+</body>
+</html>

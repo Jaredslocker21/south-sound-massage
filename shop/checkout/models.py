@@ -11,7 +11,24 @@ from products.models import Product
 from profiles.models import UserProfile
 
 
+PUBLIC_TEST_ORDER_PREFIX = 'TEST-'
+
+
+def orders_for_environment(queryset):
+    if settings.PUBLIC_CHECKOUT_TEST_MODE:
+        return queryset.filter(order_number__startswith=PUBLIC_TEST_ORDER_PREFIX)
+    return queryset.exclude(order_number__startswith=PUBLIC_TEST_ORDER_PREFIX)
+
+
 class Order(models.Model):
+    @property
+    def is_public_test(self):
+        return self.order_number.startswith(PUBLIC_TEST_ORDER_PREFIX)
+
+    @staticmethod
+    def public_test_order_number():
+        return PUBLIC_TEST_ORDER_PREFIX + uuid.uuid4().hex.upper()[:27]
+
     class PaymentStatus(models.TextChoices):
         LEGACY = 'legacy', 'Historical — not verified by new flow'
         PENDING = 'pending', 'Awaiting payment'

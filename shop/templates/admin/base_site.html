@@ -3,6 +3,7 @@
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{% business_title %} | South Sound Administration{% endblock %}
 {% block bodyclass %}{{ block.super }} ssm-admin{% endblock %}
 {% block branding %}
+{% if public_checkout_test_mode %}<div role="status" style="color:#ffdc81;font-weight:600;">TEST MODE · Shared database · No real payments</div>{% endif %}
 <div id="site-name" class="ssm-admin-brand">
     <a href="{% url 'admin:index' %}">
         <span class="ssm-admin-wordmark">SOUTH SOUND</span>

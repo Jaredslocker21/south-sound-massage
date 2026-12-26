@@ -37,9 +37,9 @@ def _payment_mode():
     if not settings.STRIPE_WH_SECRET.startswith('whsec_'):
         return None
     if public.startswith('pk_test_') and secret.startswith(('sk_test_', 'rk_test_')):
-        return None if settings.PUBLIC_HOSTING else 'test'
+        return 'test' if not settings.PUBLIC_HOSTING or settings.PUBLIC_CHECKOUT_TEST_MODE else None
     if public.startswith('pk_live_') and secret.startswith(('sk_live_', 'rk_live_')):
-        return 'live' if settings.PUBLIC_HOSTING else None
+        return 'live' if settings.PUBLIC_HOSTING and not settings.PUBLIC_CHECKOUT_TEST_MODE else None
     return None
 
 
@@ -86,21 +86,23 @@ def cache_checkout_data(request):
             order = Order.objects.select_for_update().filter(stripe_pid=pid).first()
             original_cart = json.dumps(cart, sort_keys=True)
             if order:
-                if not _can_view(request, order) or order.payment_status != Order.PaymentStatus.PENDING or order.original_cart != original_cart or order.grand_total != grand or order.requires_shipping != shipping:
+                if order.is_public_test != settings.PUBLIC_CHECKOUT_TEST_MODE or not _can_view(request, order) or order.payment_status != Order.PaymentStatus.PENDING or order.original_cart != original_cart or order.grand_total != grand or order.requires_shipping != shipping:
                     raise CheckoutError('Order has changed. Reopen checkout.')
                 for name in form.Meta.fields:
                     setattr(order, name, form.cleaned_data[name])
-                order.save_delivery_info = bool(shipping and profile and request.POST.get('save_info') == 'true')
+                order.save_delivery_info = bool(not settings.PUBLIC_CHECKOUT_TEST_MODE and shipping and profile and request.POST.get('save_info') == 'true')
                 order.save()
             else:
                 order = form.save(commit=False)
+                if settings.PUBLIC_CHECKOUT_TEST_MODE:
+                    order.order_number = Order.public_test_order_number()
                 order.stripe_pid = pid
                 order.user_profile = profile
                 order.original_cart = original_cart
                 order.payment_status = Order.PaymentStatus.PENDING
                 order.payment_currency = currency
                 order.requires_shipping = shipping
-                order.save_delivery_info = bool(shipping and profile and request.POST.get('save_info') == 'true')
+                order.save_delivery_info = bool(not settings.PUBLIC_CHECKOUT_TEST_MODE and shipping and profile and request.POST.get('save_info') == 'true')
                 order.order_total, order.delivery_cost, order.grand_total = total, delivery, grand
                 order.save()
                 # Snapshot line totals without triggering legacy total recalculation.
@@ -155,7 +157,7 @@ def checkout(request):
                    'postcode': profile.default_postcode, 'town_or_city': profile.default_town_or_city,
                    'street_address1': profile.default_street_address1,
                    'street_address2': profile.default_street_address2}
-    if getattr(settings, 'PHASE3_SANDBOX', False) and not initial.get('country'):
+    if not initial.get('country'):
         initial['country'] = 'SE'
     secret = ''
     mode = _payment_mode()
@@ -247,3 +249,16 @@ def checkout_success(request, order_number):
         request.session.pop('checkout_client_secret', None)
         request.session.pop('checkout_cart', None)
     return render(request, 'checkout/checkout_success.html', {'order': order})
+
+
+@never_cache
+@require_http_methods(['GET'])
+def payment_confirmation(request, order_number):
+    # A printable confirmation is not proof of payment until the server has
+    # verified the provider's payment. Use the same ownership gate as checkout.
+    order = get_object_or_404(Order.objects.prefetch_related('lineitems__product'),
+                              order_number=order_number,
+                              payment_status=Order.PaymentStatus.PAID)
+    if not _can_view(request, order):
+        raise Http404
+    return render(request, 'checkout/payment_confirmation.html', {'order': order})

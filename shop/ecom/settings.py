@@ -198,10 +198,15 @@ ACCOUNT_SIGNUP_FIELDS = [
 ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
 
 ACCOUNT_USERNAME_MIN_LENGTH = 4
+ACCOUNT_SIGNUP_FORM_CLASS = 'profiles.signup.CustomerSignupNames'
 
-LOGIN_URL = '/accounts/login/'
-
-LOGIN_REDIRECT_URL = '/'
+# Use URL names so Django keeps the /shop mount prefix in production.
+LOGIN_URL = 'account_login'
+LOGIN_REDIRECT_URL = 'profile'
+LOGOUT_REDIRECT_URL = 'home'
+ACCOUNT_LOGOUT_REDIRECT_URL = 'home'
+ACCOUNT_SIGNUP_REDIRECT_URL = 'profile'
+ACCOUNT_ADAPTER = 'ecom.account_adapter.ShopAccountAdapter'
 
 
 # ==================================================
@@ -325,11 +330,21 @@ STANDARD_DELIVERY_PERCENTAGE = 10
 
 STRIPE_CURRENCY = 'sek'
 
-STRIPE_PUBLIC_KEY = os.getenv('STRIPE_PUBLIC_KEY', '')
+from .stripe_configuration import load_stripe_configuration
+from .public_checkout_test import load_public_checkout_test
 
-STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY', '')
-
-STRIPE_WH_SECRET = os.getenv('STRIPE_WH_SECRET', '')
+_public_hosting = os.getenv('PUBLIC_HOSTING', 'False').lower() == 'true'
+_public_test = load_public_checkout_test(BASE_DIR.parent, _public_hosting)
+PUBLIC_CHECKOUT_TEST_MODE = _public_test is not None
+SSM_PUBLIC_TEST_ACCESS_SECRET = _public_test[1] if _public_test else ''
+_stripe_configuration = _public_test[0] if _public_test else load_stripe_configuration(
+    BASE_DIR.parent, public_hosting=_public_hosting
+)
+STRIPE_PUBLIC_KEY = _stripe_configuration.public_key
+STRIPE_SECRET_KEY = _stripe_configuration.secret_key
+STRIPE_WH_SECRET = _stripe_configuration.webhook_secret
+STRIPE_CONFIG_SOURCE = _stripe_configuration.source
+STRIPE_CONFIG_ERROR = _stripe_configuration.error
 
 
 # ==================================================
@@ -393,3 +408,18 @@ if PUBLIC_HOSTING:
 
     SESSION_COOKIE_PATH = '/shop/'
     CSRF_COOKIE_PATH = '/shop/'
+
+# Explicit temporary public Stripe sandbox. Keep DATABASES and MEDIA_ROOT unchanged.
+if PUBLIC_CHECKOUT_TEST_MODE:
+    MIDDLEWARE.insert(1, 'ecom.public_checkout_test.PublicCheckoutTestGate')
+    TEMPLATES[0]['OPTIONS']['context_processors'].append(
+        'ecom.public_checkout_test.test_context')
+    SESSION_COOKIE_NAME = 'ssm_public_test_session'
+    CSRF_COOKIE_NAME = 'ssm_public_test_csrf'
+    # Never email customers during a public sandbox session. Inspect test emails locally.
+    EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+    EMAIL_FILE_PATH = BASE_DIR.parent / '.local' / 'public-test-mail'
+    if EMAIL_FILE_PATH.is_symlink():
+        from django.core.exceptions import ImproperlyConfigured
+        raise ImproperlyConfigured('Refusing symlinked test email directory.')
+    DEFAULT_FROM_EMAIL = 'sandbox@example.invalid'

@@ -40,6 +40,9 @@ def cart_snapshot(cart):
     physical_total = sum((line[2] for line in items if line[0].fulfillment_type == Product.FulfillmentType.PHYSICAL), Decimal('0.00'))
     delivery = delivery_for(physical_total) if requires_shipping(items) else Decimal('0.00')
     grand_total = total + delivery
+    # SEK settlement: Stripe's published minimum card charge is 3.00 SEK.
+    if grand_total < Decimal('3.00'):
+        raise CheckoutError('The minimum checkout total is 3.00 SEK.')
     # Match the existing DecimalField limits and Stripe's positive amount requirements.
     if any(line[2] > Decimal('9999.99') for line in items) or delivery > Decimal('9999.99') or grand_total > Decimal('99999999.99'):
         raise CheckoutError('Your cart exceeds the maximum order value. Please contact the shop.')
@@ -61,6 +64,8 @@ def intent_matches(intent, amount, currency):
 def send_confirmation(order_id):
     try:
         order = Order.objects.get(pk=order_id)
+        if order.is_public_test and not settings.PUBLIC_CHECKOUT_TEST_MODE:
+            return  # never send sandbox confirmations using live mail settings
         subject = render_to_string('checkout/confirmation_emails/confirmation_email_subject.txt', {'order': order})
         body = render_to_string('checkout/confirmation_emails/confirmation_email_body.txt',
                                 {'order': order, 'contact_email': settings.DEFAULT_FROM_EMAIL})
@@ -92,6 +97,10 @@ def finalize_payment(intent):
             logger.warning('Historical payment event requires existing order reconciliation: %s', intent.id)
             return None
         raise CheckoutError('Payment has no prepared order. Reconcile manually in Stripe.')
+    if order.is_public_test != settings.PUBLIC_CHECKOUT_TEST_MODE:
+        raise CheckoutError('Order environment mismatch.')
+    if order.is_public_test and getattr(intent, 'livemode', None) is not False:
+        raise CheckoutError('Public sandbox requires a test PaymentIntent.')
     if order.payment_status != Order.PaymentStatus.PENDING:
         return order
     if intent.status != 'succeeded':
@@ -111,14 +120,14 @@ def finalize_payment(intent):
             if not lines:
                 raise StockConflict()
             for line in lines:
-                if line.quantity <= 0 or not Product.objects.filter(
-                    pk=line.product_id, inventory__gte=line.quantity
-                ).update(inventory=F('inventory') - line.quantity):
+                available = Product.objects.filter(pk=line.product_id, inventory__gte=line.quantity)
+                if line.quantity <= 0 or not (available.exists() if order.is_public_test else
+                        available.update(inventory=F('inventory') - line.quantity)):
                     raise StockConflict()
     except StockConflict:
         return _review(order, 'Paid but inventory unavailable; contact customer and arrange fulfillment or refund.')
     order.payment_status = Order.PaymentStatus.PAID
-    if order.save_delivery_info and order.user_profile_id:
+    if not order.is_public_test and order.save_delivery_info and order.user_profile_id:
         profile = order.user_profile
         profile.default_phone_number = order.phone_number
         profile.default_country = order.country
@@ -143,7 +152,9 @@ def stripe_value(obj, key, default=None):
 
 
 def refund_order(pid):
-    return Order.objects.filter(stripe_pid=pid).exclude(payment_status=Order.PaymentStatus.LEGACY).first()
+    from .models import orders_for_environment
+    return orders_for_environment(Order.objects.filter(stripe_pid=pid)).exclude(
+        payment_status=Order.PaymentStatus.LEGACY).first()
 
 
 @transaction.atomic
@@ -157,6 +168,8 @@ def record_refund(pid, refunds, observed_at=None):
         payment_status=Order.PaymentStatus.LEGACY).first()
     if order is None:
         return None
+    if order.is_public_test != settings.PUBLIC_CHECKOUT_TEST_MODE:
+        raise CheckoutError('Refund order environment mismatch.')
     if order.payment_status == Order.PaymentStatus.PENDING:
         raise CheckoutError('Refund received before payment finalization.')
     successful = {}

@@ -87,7 +87,8 @@ def public_profile(request, pk):
 @never_cache
 def profile(request):
     member = member_for(request.user)
-    form = ProfileForm(request.POST or None, request.FILES or None, instance=member)
+    initial = {'display_name': request.user.get_full_name()} if member is None else None
+    form = ProfileForm(request.POST or None, request.FILES or None, instance=member, initial=initial)
     if request.method == 'POST' and form.is_valid():
         if member and not form.has_changed():
             return redirect('community:profile')

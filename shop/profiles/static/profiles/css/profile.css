@@ -19,3 +19,16 @@
 #id_default_country option:first-child {
     color: #aab7c4;
 }
+.ssm-customer-account { padding-bottom: 2rem; }
+.ssm-customer-account .ssm-account-panel {
+    background: #fff; border: 1px solid #e6e3ea; padding: clamp(1rem, 3vw, 1.6rem);
+    border-radius: 12px; margin-bottom: 1.25rem; overflow-wrap: anywhere;
+}
+.ssm-customer-account .ssm-account-panel h3 { font-size: 1.35rem; margin-bottom: 1rem; }
+.ssm-account-identity { display: grid; grid-template-columns: minmax(5rem, auto) minmax(0, 1fr); gap: .35rem 1rem; }
+.ssm-account-identity dd { margin: 0; }
+.ssm-account-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+.ssm-account-orders td { vertical-align: middle; font-variant-numeric: tabular-nums; }
+.ssm-account-orders td:first-child { min-width: 8rem; }
+.ssm-test-label { font-weight: 700; color: #754a00; }
+.ssm-profile-page .ssm-account-panel form { border: 0; padding: 0; border-radius: 0; }

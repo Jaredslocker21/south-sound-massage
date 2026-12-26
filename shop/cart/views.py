@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from products.models import Product
+from ecom.redirects import is_shop_path
 
 
 def view_cart(request):
@@ -20,8 +21,8 @@ def _quantity(request):
 
 def _destination(request, product):
     url = request.POST.get('redirect_url', '')
-    # Keep redirects on this site's relative paths only.
-    if url.startswith('/') and not url.startswith('//') and url_has_allowed_host_and_scheme(
+    # Stay inside the shop mount, even on the shared production domain.
+    if is_shop_path(url) and url_has_allowed_host_and_scheme(
         url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
     ):
         return url

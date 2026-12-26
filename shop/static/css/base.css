@@ -21,8 +21,8 @@ li>a:hover {
     box-shadow: inset 200px 0 0 0 #6d589f;
 }
 
-/* Header */
-header {
+/* Only the storefront shell is sticky; content headings must scroll normally. */
+.ssm-shop > .shop-header {
     position: sticky;
     top: 0;
     z-index: 999;

@@ -18,13 +18,13 @@
         </div>
 
         <div class="row">
-            <div class="col-12 col-lg-6 order-lg-last mb-5">
+            <div class="col-12 col-lg-6 order-lg-last mb-5 ssm-checkout-summary">
                 <p class="text-muted">Order Summary ({{ product_count }})</p>
                 <div class="row">
                     <div class="col-7 offset-2">
                         <p class="mb-1 mt-0 small text-muted">Item</p>
                     </div>
-                    <div class="col-3 text-right">
+                    <div class="col-3 text-right ssm-checkout-amount">
                         <p class="mb-1 mt-0 small text-muted">Subtotal</p>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
 
                             <p class="my-0 small text-muted">Qty: {{ item.quantity }}</p>
                         </div>
-                        <div class="col-3 text-right">
+                        <div class="col-3 text-right ssm-checkout-amount">
                             <p class="my-0 small text-muted">{{ item.product.price | calc_subtotal:item.quantity }} SEK</p>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                         <p class="my-0">{% if requires_shipping %}Delivery:{% else %}Shipping:{% endif %}</p>
                         <p class="my-0">Grand Total:</p>
                     </div>
-                    <div class="col-3">
+                    <div class="col-3 ssm-checkout-amount">
                         <p class="my-0">{{ total | floatformat:2 }} SEK</p>
                         <p class="my-0">{% if requires_shipping %}{{ delivery | floatformat:2 }} SEK{% else %}Not required{% endif %}</p>
                         <p class="my-0"><strong>{{ grand_total | floatformat:2 }} SEK</strong></p>
@@ -66,6 +66,10 @@
             <div class="col-12 col-lg-6">
                 {% if stripe_test_mode %}<p class="alert alert-info" role="status"><strong>Stripe sandbox</strong> · Test payments only. No real money is charged.</p>{% endif %}
                 <p class="text-muted">Complete your contact details and choose your payment method.</p>
+                {% if not user.is_authenticated %}
+                    {% url 'checkout' as checkout_url %}
+                    <p class="small">Already have an account? <a href="{% url 'account_login' %}?next={{ checkout_url|urlencode }}">Sign in</a> or <a href="{% url 'account_signup' %}?next={{ checkout_url|urlencode }}">register</a>. Guest checkout is also available.</p>
+                {% endif %}
                 <form action="{% url 'checkout' %}" method="POST" id="payment-form" data-cache-url="{% url 'cache_checkout_data' %}" data-shipping="{{ requires_shipping|yesno:'true,false' }}">
                     {% csrf_token %}
                     <fieldset class="rounded px-3 mb-5">
@@ -84,17 +88,12 @@
                         {% endif %}
                         {{ order_form.country | as_crispy_field }}
                         {% if requires_shipping %}
+                        {% if user.is_authenticated %}
                         <div class="form-check form-check-inline float-right mr-0">
-                            {% if user.is_authenticated %}
-                                <label class="form-check-label" for="id-save-info">Save this delivery information to my profile</label>
-                                <input class="form-check-input ml-2 mr-0" type="checkbox" id="id-save-info" name="save-info" checked>
-                            {% else %}
-                                <label class="form-check-label" for="id-save-info">
-                                    <a class="text-info" href="{% url 'account_signup' %}">Create an account</a> or
-                                    <a class="text-info" href="{% url 'account_login' %}">login</a> to save this information
-                                </label>
-                            {% endif %}
+                            <label class="form-check-label" for="id-save-info">Save this delivery information to my profile</label>
+                            <input class="form-check-input ml-2 mr-0" type="checkbox" id="id-save-info" name="save-info" checked>
                         </div>
+                        {% endif %}
                         {% else %}
                         <p class="small text-muted mb-0">No shipment is needed. After verified payment we will arrange your service separately.</p>
                         {% endif %}
@@ -123,12 +122,7 @@
                                 <i class="fas fa-lock"></i>
                             </span>
                         </button>
-                        <p class="small text-danger my-0">
-                            <span class="icon">
-                                <i class="fas fa-exclamation-circle"></i>
-                            </span>
-                            <span>Order total: <strong>{{ grand_total|floatformat:2 }} SEK</strong></span>
-                        </p>
+                        <p class="ssm-checkout-charge my-2">Order total: <strong>{{ grand_total|floatformat:2 }} SEK</strong></p>
                     </div>
                 </form>
             </div>

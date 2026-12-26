@@ -42,8 +42,8 @@
             <a href="{% url 'profile' %}" class="dropdown-item"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>My Profile</a>
             <a href="{% url 'account_logout' %}" class="dropdown-item">Logout</a>
             {% else %}
-            <a href="{% url 'account_signup' %}" class="dropdown-item">Register</a>
-            <a href="{% url 'account_login' %}" class="dropdown-item">Login</a>
+            <a href="{% url 'account_signup' %}{% if request.resolver_match.url_name == 'checkout' or request.resolver_match.namespace == 'community' %}?next={{ request.get_full_path|urlencode }}{% endif %}" class="dropdown-item">Register</a>
+            <a href="{% url 'account_login' %}{% if request.resolver_match.url_name == 'checkout' or request.resolver_match.namespace == 'community' %}?next={{ request.get_full_path|urlencode }}{% endif %}" class="dropdown-item">Login</a>
             {% endif %}
         </div>
     </li>

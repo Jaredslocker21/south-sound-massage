@@ -11,6 +11,8 @@ class ProfileForm(forms.ModelForm):
         model = TherapistProfile
         fields = ['display_name', 'specialty', 'city', 'postal_code', 'country',
                   'qualifications', 'bio', 'website', 'booking_url', 'photo', 'directory_visible']
+        labels = {'display_name': 'Public name or nickname'}
+        help_texts = {'display_name': 'Choose the name displayed to the community. Your login name is unchanged.'}
         widgets = {
             'bio': forms.Textarea(attrs={'rows': 4}),
             'photo': forms.FileInput(attrs={'accept': 'image/jpeg,image/png,image/webp'}),

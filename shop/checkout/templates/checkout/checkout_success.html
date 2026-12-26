@@ -15,8 +15,10 @@
                 <hr>
                 <h2 class="logo-font mb-4">{% if order.payment_status == 'paid' %}Thank you{% else %}Order details{% endif %}</h2>
                 <hr>
+                {% if order.is_public_test %}<p role="status" class="alert alert-warning">Sandbox test order — no real payment or fulfillment.</p>{% endif %}
                 {% if order.payment_status == 'paid' %}
-                <p class="text-color">Your payment has been verified. Your order details are below. {% if not order.requires_shipping %}Your service has been purchased; South Sound will arrange your appointment separately. No shipping is required.{% endif %}</p>
+                {% if order.is_public_test %}<p class="text-color">Your Stripe test payment was verified. Your test order details are below.</p>{% else %}
+                <p class="text-color">Your payment has been verified. Your order details are below. {% if not order.requires_shipping %}Your service has been purchased; South Sound will arrange your appointment separately. No shipping is required.{% endif %}</p>{% endif %}
                 {% elif order.payment_status == 'pending' %}
                 <p role="status" class="alert alert-info">Your payment is not yet verified. <a href="{% url 'checkout_return' order.order_number %}">Check payment status</a>. Do not pay again if you have already been charged. If you did not complete payment, you can <a href="{% url 'checkout' %}">return to checkout</a>.</p>
                 {% elif order.payment_status == 'review' %}
@@ -191,6 +193,9 @@
         </div>
         <div class="row">
             <div class="col-12 col-lg-7 text-right">
+                {% if order.payment_status == 'paid' %}
+                    <a href="{% url 'payment_confirmation' order.order_number %}" class="btn btn-outline-secondary my-2">View / print payment confirmation</a>
+                {% endif %}
                 {% if from_profile %}
                     <a href="{% url 'profile' %}" class="btn btn-main rounded-0 my-2">
                         <span class="icon mr-2">

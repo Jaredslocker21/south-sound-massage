@@ -9,5 +9,6 @@ urlpatterns = [
     path('cache_checkout_data/',
          views.cache_checkout_data, name='cache_checkout_data'),
     path('return/<order_number>/', views.checkout_return, name='checkout_return'),
+    path('confirmation/<order_number>/', views.payment_confirmation, name='payment_confirmation'),
     path('wh/', webhook, name='webhook'),
 ]

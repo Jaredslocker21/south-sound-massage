@@ -1,0 +1,29 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #1c1832; background: #f5f4f7; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.confirmation { max-width: 760px; margin: 2rem auto; padding: clamp(1rem,5vw,3rem); background: white; border: 1px solid #e1dee6; overflow-wrap: anywhere; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.actions button { background: #49246d; color: #fff; border: 0; border-radius: 6px; padding: .8rem 1rem; font: inherit; cursor: pointer; }
+a { color: #49246d; }
+:focus-visible { outline: 2px solid #8e589a; outline-offset: 3px; }
+.wordmark { font: 2.4rem Georgia, serif; margin: 0; }
+.brand-caption { font-size: .7rem; text-transform: uppercase; letter-spacing: .2em; color: #49246d; margin: .25rem 0 1.8rem; }
+h1 { font: 1.8rem Georgia, serif; margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e1dee6; }
+.test-notice { background: #fff2cc; color: #704300; border: 1px solid #bd8c36; padding: .7rem; font-weight: 700; }
+.metadata, .totals { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: .5rem 1rem; font-size: .9rem; }
+dt { font-weight: 600; } dd { margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .9rem; }
+th, td { text-align: left; padding: .7rem .25rem; border-bottom: 1px solid #e1dee6; }
+th { font-weight: 600; }
+.number, .totals dd { text-align: right; font-variant-numeric: tabular-nums; }
+.totals { margin-left: auto; max-width: 26rem; }
+footer { margin-top: 2rem; color: #585262; font-size: .8rem; border-top: 1px solid #e1dee6; padding-top: .75rem; }
+@media(max-width: 480px) { .confirmation { margin: 0; border: none; } .metadata { grid-template-columns: 1fr; } .metadata dd { margin-bottom: .4rem; } }
+@media print {
+    :root { background: #fff; color: #111; }
+    .confirmation { margin: 0; padding: 0; max-width: none; border: 0; }
+    .actions { display: none; }
+    a { color: inherit; text-decoration: none; }
+    .test-notice { background: white; color: black; border: 2px solid black; }
+    tr, .metadata, .totals, footer { break-inside: avoid; }
+}

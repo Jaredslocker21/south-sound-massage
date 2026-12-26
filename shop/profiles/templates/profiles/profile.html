@@ -1,66 +1,71 @@
 {% extends "base.html" %}
 {% load static %}
-
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'profiles/css/profile.css' %}">
 {% endblock %}
-
-
 {% block body_class %}ssm-profile-page{% endblock %}
 {% block content %}
-    <div class="overlay"></div>
-    <div class="container">
-        <div class="row">
-            <div class="col">
-                <hr>
-                <h2 class="logo-font mb-4">My Profile</h2>
-                <hr>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 col-lg-6">
-                <p class="text-muted">Default Delivery Information</p>
-                <form class="mt-3" action="{% url 'profile' %}" method="POST" id="-update-form">
+<div class="overlay"></div>
+<div class="container ssm-customer-account">
+    <h2 class="logo-font my-4">My Profile</h2>
+    <div class="row">
+        <div class="col-12 col-lg-5">
+            <section class="ssm-account-panel">
+                <h3>Account details</h3>
+                <dl class="ssm-account-identity">
+                    <dt>Username</dt><dd>{{ user.username }}</dd>
+                    <dt>Email</dt><dd>{{ user.email|default:"Not set" }}</dd>
+                </dl>
+                <form action="{% url 'profile' %}" method="post">
                     {% csrf_token %}
-                    {{ form|crispy }}
-                    <button class="btn btn-main rounded-0 text-uppercase float-right">Update Information</button>
+                    <input type="hidden" name="section" value="name">
+                    {{ name_form|crispy }}
+                    <button class="btn btn-main" type="submit">Save name</button>
                 </form>
-            </div>
-            <div class="col-12 col-lg-6">
-                <p class="text-muted">Order History</p>
-                <div class="order-history table-responsive">
-                    <table class="table table-sm table-borderless">
-                        <thead>
-                            <tr>
-                                <th>Order Number</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                                <th>Order Total</th>
-                            </tr>
-                        </thead>
+                <div class="ssm-account-links">
+                    <a href="{% url 'account_email' %}">Manage email</a>
+                    <a href="{% url 'account_change_password' %}">Change password</a>
+                    <a href="{% url 'community:profile' %}">Community profile</a>
+                </div>
+            </section>
+            <section class="ssm-account-panel">
+                <h3>Delivery information</h3>
+                <form action="{% url 'profile' %}" method="POST" id="profile-update-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="section" value="delivery">
+                    {{ form|crispy }}
+                    <button class="btn btn-main" type="submit">Save delivery information</button>
+                </form>
+            </section>
+        </div>
+        <div class="col-12 col-lg-7">
+            <section class="ssm-account-panel">
+                <h3>Order history</h3>
+                {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-sm ssm-account-orders">
+                        <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="text-right">Total (SEK)</th></tr></thead>
                         <tbody>
-                            {% for order in orders %}
-                                <tr>
-                                    <td>
-                                        <a href="{% url 'order_history' order.order_number %}"
-                                        title="{{ order.order_number }}">
-                                            {{ order.order_number|truncatechars:6 }}
-                                        </a>
-                                    </td>
-                                    <td>{{ order.date }}</td>
-                                    <td>{{ order.get_payment_status_display }}</td>
-                                    <td>{{ order.grand_total }} SEK</td>
-                                </tr>
-                            {% endfor %}
+                        {% for order in orders %}
+                        <tr>
+                            <td><a href="{% url 'order_history' order.order_number %}" title="{{ order.order_number }}">{{ order.order_number|truncatechars:15 }}</a></td>
+                            <td><time datetime="{{ order.date|date:'c' }}">{{ order.date|date:"j M Y" }}</time></td>
+                            <td>{% if order.is_public_test %}<span class="ssm-test-label">Test</span> {% endif %}{{ order.get_payment_status_display }}{% if order.refunded_total %}<small class="d-block">{{ order.refund_status }}</small>{% endif %}</td>
+                            <td class="text-right">{{ order.grand_total|floatformat:2 }}</td>
+                        </tr>
+                        {% endfor %}
                         </tbody>
                     </table>
                 </div>
-            </div>
+                {% else %}
+                <p>No orders yet.</p><a href="{% url 'products' %}" class="btn btn-outline-secondary">Browse the shop</a>
+                {% endif %}
+            </section>
         </div>
     </div>
-    {% include 'includes/footer.html' %}
+</div>
+{% include 'includes/footer.html' %}
 {% endblock %}
-
 {% block postloadjs %}
     {{ block.super }}
     <script src="{% static 'profiles/js/countryfield.js' %}"></script>

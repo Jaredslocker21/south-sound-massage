@@ -5,15 +5,16 @@ from django import template
 from django.db.models import Count, Sum, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
-from checkout.models import Order, OrderLineItem
+from checkout.models import Order, OrderLineItem, orders_for_environment
+from django.conf import settings
 
 register = template.Library()
 ZERO = Decimal('0.00')
 
 
 def paid_orders():
-    return Order.objects.filter(payment_status=Order.PaymentStatus.PAID,
-                                payment_currency__iexact='sek')
+    return orders_for_environment(Order.objects.filter(payment_status=Order.PaymentStatus.PAID,
+                                payment_currency__iexact='sek'))
 
 
 def can_view_sales(user):
@@ -62,10 +63,10 @@ def sales_dashboard(context):
     best=list(line_items.values('product_id','product__name','product__sku')
               .annotate(units=Sum('quantity'),total=Sum('lineitem_total'))
               .order_by('-units','-total','product_id')[:8])
-    status=Order.objects.aggregate(review=Count('pk',filter=Q(payment_status='review')),
+    status=orders_for_environment(Order.objects.all()).aggregate(review=Count('pk',filter=Q(payment_status='review')),
                                   pending=Count('pk',filter=Q(payment_status='pending')),
                                   legacy=Count('pk',filter=Q(payment_status='legacy')))
-    return {'allowed':True,'days':days,'start':start,'today':today,'gross':gross,'orders':orders,
+    return {'allowed':True,'public_test_sales':settings.PUBLIC_CHECKOUT_TEST_MODE,'days':days,'start':start,'today':today,'gross':gross,'orders':orders,
             'goods':totals['goods'] or ZERO,'delivery':totals['delivery'] or ZERO,
             'refunds': totals['refunds'] or ZERO,'net_collected': gross - (totals['refunds'] or ZERO),
             'average': gross/orders if orders else ZERO, 'units':unit_count,'points':points,

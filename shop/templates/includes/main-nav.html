@@ -102,12 +102,12 @@
 
                         {% else %}
 
-                            <a href="{% url 'account_signup' %}"
+                            <a href="{% url 'account_signup' %}{% if request.resolver_match.url_name == 'checkout' or request.resolver_match.namespace == 'community' %}?next={{ request.get_full_path|urlencode }}{% endif %}"
                                class="dropdown-item">
                                 Register
                             </a>
 
-                            <a href="{% url 'account_login' %}"
+                            <a href="{% url 'account_login' %}{% if request.resolver_match.url_name == 'checkout' or request.resolver_match.namespace == 'community' %}?next={{ request.get_full_path|urlencode }}{% endif %}"
                                class="dropdown-item">
                                 Login
                             </a>

@@ -1,15 +1,20 @@
-Hello {{ order.full_name }}!
+{% if order.is_public_test %}SANDBOX TEST — no real payment and no fulfillment.
+
+{% endif %}Hello {{ order.full_name }}!
 
 This is a confirmation of your order at South Sound Massage & Supply. Your order information is below:
 
 Order Number: {{ order.order_number }}
 Order Date: {{ order.date }}
 
+Items:
+{% for item in order.lineitems.all %}{{ item.product.name }} × {{ item.quantity }} — {{ item.lineitem_total|floatformat:2 }} SEK
+{% endfor %}
 Order Total: {{ order.order_total }} SEK
 Delivery: {{ order.delivery_cost }} SEK
 Grand Total: {{ order.grand_total }} SEK
 
-{% if order.requires_shipping %}Delivery address: {{ order.street_address1 }} in {{ order.town_or_city }}, {{ order.country }}.{% else %}No shipping is required. We will arrange your appointment separately after payment.{% endif %}
+{% if order.is_public_test %}This is a test order; no items will be sent or appointments arranged.{% elif order.requires_shipping %}Delivery address: {{ order.street_address1 }} in {{ order.town_or_city }}, {{ order.country }}.{% else %}No shipping is required. We will arrange your appointment separately after payment.{% endif %}
 
 We've got your phone number on file as {{ order.phone_number }}.
 

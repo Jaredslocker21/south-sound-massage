@@ -1,7 +1,7 @@
 {% if allowed %}
 <section class="ssm-sales" aria-labelledby="ssm-sales-title">
     <div class="ssm-sales-heading">
-      <div><h2 id="ssm-sales-title">Sales overview</h2><p>{{ start|date:"j M Y" }} – {{ today|date:"j M Y" }} · SEK · Verified paid orders by order date</p></div>
+      <div><h2 id="ssm-sales-title">{% if public_test_sales %}Sandbox sales overview — no real money{% else %}Sales overview{% endif %}</h2><p>{{ start|date:"j M Y" }} – {{ today|date:"j M Y" }} · SEK · Verified paid orders by order date</p></div>
       <nav class="ssm-sales-range" aria-label="Sales reporting period">
         <a href="?sales_period=7" {% if days == 7 %}aria-current="page"{% endif %}>7 days</a>
         <a href="?sales_period=30" {% if days == 30 %}aria-current="page"{% endif %}>30 days</a>
@@ -9,9 +9,9 @@
       </nav>
     </div>
     <div class="ssm-sales-status">
-      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=review"><strong>{{ status.review }}</strong> Payment reviews</a>
-      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=pending"><strong>{{ status.pending }}</strong> Awaiting payment</a>
-      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=legacy"><strong>{{ status.legacy }}</strong> Unverified historical orders</a>
+      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=review&amp;environment={% if public_test_sales %}test{% else %}normal{% endif %}"><strong>{{ status.review }}</strong> Payment reviews</a>
+      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=pending&amp;environment={% if public_test_sales %}test{% else %}normal{% endif %}"><strong>{{ status.pending }}</strong> Awaiting payment</a>
+      <a href="{% url 'admin:checkout_order_changelist' %}?payment_status__exact=legacy&amp;environment={% if public_test_sales %}test{% else %}normal{% endif %}"><strong>{{ status.legacy }}</strong> Unverified historical orders</a>
       <a href="{% url 'admin:checkout_order_changelist' %}">All orders / CSV export</a>
     </div>
     <div class="ssm-sales-metrics">
@@ -53,6 +53,6 @@
         </tbody></table></details>
         <div class="ssm-sales-split"><span>Product sales: <strong>{{ goods|floatformat:2 }} SEK</strong></span><span>Delivery: <strong>{{ delivery|floatformat:2 }} SEK</strong></span></div>
     </div>
-    <p class="ssm-sales-note">Reporting uses the order creation date in the shop's local timezone and confirmed SEK order totals. Historical orders and payments awaiting review are excluded. Test payments are not distinguished from live payments in the stored orders; keep test data in development. Successful recorded refunds are included in refunded and net collected totals. Fees, VAT breakdown and profit are not tracked; it is not accounting revenue or net income.</p>
+    <p class="ssm-sales-note">Reporting uses the order creation date in the shop's local timezone and confirmed SEK order totals. Historical orders and payments awaiting review are excluded. Tagged TEST- orders appear only in sandbox reporting and are excluded from normal sales and CSV export. Older untagged orders are not automatically reclassified. Successful recorded refunds are included in refunded and net collected totals. Fees, VAT breakdown and profit are not tracked; it is not accounting revenue or net income.</p>
 </section>
 {% endif %}
