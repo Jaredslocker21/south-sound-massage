@@ -64,7 +64,17 @@
                 </div>
             </div>
             <div class="col-12 col-lg-6">
-                {% if stripe_test_mode %}<p class="alert alert-info" role="status"><strong>Stripe sandbox</strong> · Test payments only. No real money is charged.</p>{% endif %}
+                {% if stripe_test_mode %}
+                    <div class="alert alert-info" role="status">
+                        <p class="mb-2"><strong>Stripe sandbox</strong> · Test payments only. No real money is charged.</p>
+                        <ul class="list-unstyled mb-2">
+                            <li>Successful payment: <strong>4242 4242 4242 4242</strong></li>
+                            <li>3D Secure verification: <strong>4000 0025 0000 3155</strong></li>
+                            <li>Declined payment: <strong>4000 0000 0000 0002</strong></li>
+                        </ul>
+                        <p class="mb-0">Expiry: any future date (e.g. 12/34). CVC: 123. Do not use a real card.</p>
+                    </div>
+                {% endif %}
                 <p class="text-muted">Complete your contact details and choose your payment method.</p>
                 {% if not user.is_authenticated %}
                     {% url 'checkout' as checkout_url %}
