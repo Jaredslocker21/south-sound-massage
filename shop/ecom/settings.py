@@ -336,8 +336,7 @@ from .public_checkout_test import load_public_checkout_test
 _public_hosting = os.getenv('PUBLIC_HOSTING', 'False').lower() == 'true'
 _public_test = load_public_checkout_test(BASE_DIR.parent, _public_hosting)
 PUBLIC_CHECKOUT_TEST_MODE = _public_test is not None
-SSM_PUBLIC_TEST_ACCESS_SECRET = _public_test[1] if _public_test else ''
-_stripe_configuration = _public_test[0] if _public_test else load_stripe_configuration(
+_stripe_configuration = _public_test if _public_test else load_stripe_configuration(
     BASE_DIR.parent, public_hosting=_public_hosting
 )
 STRIPE_PUBLIC_KEY = _stripe_configuration.public_key
@@ -411,7 +410,7 @@ if PUBLIC_HOSTING:
 
 # Explicit temporary public Stripe sandbox. Keep DATABASES and MEDIA_ROOT unchanged.
 if PUBLIC_CHECKOUT_TEST_MODE:
-    MIDDLEWARE.insert(1, 'ecom.public_checkout_test.PublicCheckoutTestGate')
+    MIDDLEWARE.insert(1, 'ecom.public_checkout_test.PublicCheckoutTestHeaders')
     TEMPLATES[0]['OPTIONS']['context_processors'].append(
         'ecom.public_checkout_test.test_context')
     SESSION_COOKIE_NAME = 'ssm_public_test_session'
