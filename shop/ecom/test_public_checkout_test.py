@@ -1,10 +1,9 @@
-import base64
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpResponse
 from django.test import SimpleTestCase, RequestFactory, override_settings
-from .public_checkout_test import load_public_checkout_test, PublicCheckoutTestGate
+from .public_checkout_test import load_public_checkout_test, PublicCheckoutTestHeaders
 
 
 class PublicCheckoutTestConfigurationTests(SimpleTestCase):
@@ -14,24 +13,38 @@ class PublicCheckoutTestConfigurationTests(SimpleTestCase):
             directory.mkdir()
             path = directory / 'public-checkout-test.env'
             self.assertIsNone(load_public_checkout_test(root, True))
-            path.write_text('SSM_PUBLIC_TEST_ACCESS_SECRET=' + 'a'*40 +
-                            '\nSTRIPE_PUBLIC_KEY=pk_test_example\nSTRIPE_SECRET_KEY=sk_test_example\nSTRIPE_WH_SECRET=whsec_example\n')
+            keys = ('STRIPE_PUBLIC_KEY=pk_test_example\n'
+                    'STRIPE_SECRET_KEY=sk_test_example\n'
+                    'STRIPE_WH_SECRET=whsec_example\n')
+            path.write_text(keys)
             self.assertIsNone(load_public_checkout_test(root, False))
-            config, access = load_public_checkout_test(root, True)
-            self.assertEqual(config.public_key, 'pk_test_example')
-            self.assertEqual(len(access), 40)
-            path.write_text(path.read_text().replace('sk_test_', 'sk_live_'))
+            self.assertEqual(load_public_checkout_test(root, True).public_key, 'pk_test_example')
+            # The existing private file may still have the obsolete field.
+            path.write_text(keys + 'SSM_PUBLIC_TEST_ACCESS_SECRET=legacy\n')
+            self.assertEqual(load_public_checkout_test(root, True).public_key, 'pk_test_example')
+            path.write_text(keys.replace('sk_test_', 'sk_live_'))
             with self.assertRaises(ImproperlyConfigured):
                 load_public_checkout_test(root, True)
 
-    @override_settings(PUBLIC_CHECKOUT_TEST_MODE=True, SSM_PUBLIC_TEST_ACCESS_SECRET='a'*40)
-    def test_gate_requires_password_except_signed_webhook_path(self):
-        gate = PublicCheckoutTestGate(lambda r: HttpResponse('passed'))
+    @override_settings(PUBLIC_CHECKOUT_TEST_MODE=True)
+    def test_normal_requests_reach_django_without_extra_password(self):
+        middleware = PublicCheckoutTestHeaders(lambda r: HttpResponse('passed'))
         rf = RequestFactory()
-        self.assertEqual(gate(rf.get('/')).status_code, 401)
-        self.assertEqual(gate(rf.get('/checkout/wh/')).status_code, 401)
-        auth = 'Basic ' + base64.b64encode(('tester:'+'a'*40).encode()).decode()
-        response = gate(rf.get('/', HTTP_AUTHORIZATION=auth))
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response['Cache-Control'], 'private, no-store')
-        self.assertEqual(gate(rf.post('/checkout/wh/')).status_code, 200)
+        for request in (
+            rf.get('/'), rf.get('/accounts/login/'), rf.post('/accounts/login/'),
+            rf.get('/admin/'), rf.get('/checkout/'), rf.post('/checkout/'),
+            rf.post('/checkout/wh/'),
+        ):
+            with self.subTest(path=request.path, method=request.method):
+                response = middleware(request)
+                self.assertEqual(response.status_code, 200)
+                self.assertNotIn('WWW-Authenticate', response)
+                self.assertEqual(response['Cache-Control'], 'private, no-store')
+                self.assertEqual(response['X-Robots-Tag'], 'noindex, nofollow')
+
+    @override_settings(PUBLIC_CHECKOUT_TEST_MODE=False)
+    def test_normal_mode_does_not_change_headers(self):
+        middleware = PublicCheckoutTestHeaders(lambda r: HttpResponse('passed'))
+        response = middleware(RequestFactory().get('/'))
+        self.assertNotIn('X-Robots-Tag', response)
+        self.assertNotIn('Cache-Control', response)
